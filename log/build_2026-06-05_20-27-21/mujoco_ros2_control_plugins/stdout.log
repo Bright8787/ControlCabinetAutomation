@@ -1,0 +1,87 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ros2_control_cmake: 0.2.1 (/opt/ros/humble/share/ros2_control_cmake/cmake)
+-- Compiler warnings enabled for GNU
+-- Detected GCC Version: 11.4.0 (Major: 11, Minor: 4)
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found realtime_tools: 2.15.0 (/opt/ros/humble/share/realtime_tools/cmake)
+-- Found pluginlib: 5.1.4 (/opt/ros/humble/share/pluginlib/cmake)
+-- Found visualization_msgs: 4.9.1 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found mujoco_ros2_control_msgs: 0.0.3 (/root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake)
+-- Found ament_cmake_gtest: 1.3.14 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/ws_moveit/build/mujoco_ros2_control_plugins
+[ 44%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[ 44%] [32mBuilding CXX object CMakeFiles/mujoco_ros2_control_plugins.dir/src/heartbeat_publisher_plugin.cpp.o[0m
+[ 44%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[ 44%] [32mBuilding CXX object CMakeFiles/mujoco_ros2_control_plugins.dir/src/external_wrench_plugin.cpp.o[0m
+[ 55%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[ 55%] Built target gtest_main
+[ 66%] [32m[1mLinking CXX static library libgtest.a[0m
+[ 66%] Built target gtest
+[ 77%] [32m[1mLinking CXX shared library libmujoco_ros2_control_plugins.so[0m
+[ 77%] Built target mujoco_ros2_control_plugins
+[ 88%] [32mBuilding CXX object CMakeFiles/test_external_wrench_plugin.dir/test/test_external_wrench_plugin.cpp.o[0m
+[100%] [32m[1mLinking CXX executable test_external_wrench_plugin[0m
+[100%] Built target test_external_wrench_plugin
+-- Install configuration: ""
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/lib/libmujoco_ros2_control_plugins.so
+-- Set runtime path of "/root/ws_moveit/install/mujoco_ros2_control_plugins/lib/libmujoco_ros2_control_plugins.so" to ""
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/include
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/include/mujoco_ros2_control_plugins
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/include/mujoco_ros2_control_plugins/mujoco_ros2_control_plugins_base.hpp
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/include/mujoco_ros2_control_plugins/heartbeat_publisher_plugin.hpp
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/include/mujoco_ros2_control_plugins/external_wrench_plugin.hpp
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/mujoco_ros2_control_plugins.xml
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/library_path.sh
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/library_path.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/ament_index/resource_index/package_run_dependencies/mujoco_ros2_control_plugins
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/ament_index/resource_index/parent_prefix_path/mujoco_ros2_control_plugins
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/ament_prefix_path.sh
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/ament_prefix_path.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/path.sh
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/environment/path.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/local_setup.bash
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/local_setup.sh
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/local_setup.zsh
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/local_setup.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/package.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/ament_index/resource_index/packages/mujoco_ros2_control_plugins
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/ament_index/resource_index/mujoco_ros2_control_plugins__pluginlib__plugin/mujoco_ros2_control_plugins
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/export_mujoco_ros2_control_pluginsExport.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/export_mujoco_ros2_control_pluginsExport-noconfig.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/mujoco_ros2_control_pluginsConfig.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/cmake/mujoco_ros2_control_pluginsConfig-version.cmake
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control_plugins/share/mujoco_ros2_control_plugins/package.xml

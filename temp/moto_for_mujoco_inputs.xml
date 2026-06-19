@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<mujoco_inputs>
+  <raw_inputs>
+    <compiler inertiafromgeom="true"/>
+    <option timestep="0.002" gravity="0 0 -9.81"/>
+    <actuator>
+      <position name="joint_1_s_act" joint="joint_1_s" kp="500"/>
+      <position name="joint_2_l_act" joint="joint_2_l" kp="500"/>
+      <position name="joint_3_u_act" joint="joint_3_u" kp="500"/>
+      <position name="joint_4_r_act" joint="joint_4_r" kp="500"/>
+      <position name="joint_5_b_act" joint="joint_5_b" kp="500"/>
+      <position name="joint_6_t_act" joint="joint_6_t" kp="500"/>
+    </actuator>
+  </raw_inputs>
+</mujoco_inputs>

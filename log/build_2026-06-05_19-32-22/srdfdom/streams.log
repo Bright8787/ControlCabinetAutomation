@@ -1,0 +1,76 @@
+[0.127s] Invoking command in '/root/ws_moveit/build/srdfdom': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/srdfdom -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/srdfdom
+[0.495s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.495s] -- Found urdf: 2.6.1 (/opt/ros/humble/share/urdf/cmake)
+[0.577s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[0.717s] -- Found ament_cmake_gtest: 1.3.14 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+[0.722s] -- Found ament_cmake_pytest: 1.3.14 (/opt/ros/humble/share/ament_cmake_pytest/cmake)
+[1.599s] -- Locale nl_NL not available. Locale test will not be meaningful.
+[1.600s] -- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[1.618s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.686s] -- Configuring done
+[1.758s] -- Generating done
+[1.773s] -- Build files have been written to: /root/ws_moveit/build/srdfdom
+[1.803s] Invoked command in '/root/ws_moveit/build/srdfdom' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/srdfdom -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/srdfdom
+[1.803s] Invoking command in '/root/ws_moveit/build/srdfdom': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/srdfdom -- -j12 -l12
+[2.155s] [35m[1mConsolidate compiler generated dependencies of target srdfdom[0m
+[2.155s] [35m[1mConsolidate compiler generated dependencies of target gtest_main[0m
+[2.155s] [35m[1mConsolidate compiler generated dependencies of target gtest[0m
+[2.155s] [  0%] Built target ament_cmake_python_copy_srdfdom
+[2.156s] [ 18%] Built target gtest_main
+[2.156s] [ 36%] Built target gtest
+[2.156s] [ 63%] Built target srdfdom
+[2.156s] [35m[1mConsolidate compiler generated dependencies of target test_cpp_C[0m
+[2.156s] [35m[1mConsolidate compiler generated dependencies of target test_cpp_nl_NL.UTF-8[0m
+[2.156s] [ 81%] Built target test_cpp_C
+[2.156s] [100%] Built target test_cpp_nl_NL.UTF-8
+[2.520s] running egg_info
+[2.521s] writing srdfdom.egg-info/PKG-INFO
+[2.522s] writing dependency_links to srdfdom.egg-info/dependency_links.txt
+[2.522s] writing top-level names to srdfdom.egg-info/top_level.txt
+[2.529s] reading manifest file 'srdfdom.egg-info/SOURCES.txt'
+[2.530s] writing manifest file 'srdfdom.egg-info/SOURCES.txt'
+[2.589s] [100%] Built target ament_cmake_python_build_srdfdom_egg
+[2.697s] Invoked command in '/root/ws_moveit/build/srdfdom' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/srdfdom -- -j12 -l12
+[2.701s] Invoking command in '/root/ws_moveit/build/srdfdom': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/srdfdom
+[2.887s] -- Install configuration: "Release"
+[2.888s] -- Up-to-date: /root/ws_moveit/install/srdfdom/lib/libsrdfdom.so.2.0.9
+[2.889s] -- Up-to-date: /root/ws_moveit/install/srdfdom/lib/libsrdfdom.so
+[2.889s] -- Up-to-date: /root/ws_moveit/install/srdfdom/include/srdfdom
+[2.891s] -- Up-to-date: /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom
+[2.891s] -- Up-to-date: /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+[2.891s] -- Up-to-date: /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h
+[2.891s] -- Up-to-date: /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h
+[2.891s] -- Up-to-date: /root/ws_moveit/install/srdfdom/lib/srdfdom/display_srdf
+[2.892s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/pythonpath.sh
+[2.892s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/pythonpath.dsv
+[2.892s] -- Up-to-date: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom-2.0.9-py3.10.egg-info
+[2.893s] -- Installing: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom-2.0.9-py3.10.egg-info/SOURCES.txt
+[2.893s] -- Installing: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom-2.0.9-py3.10.egg-info/dependency_links.txt
+[2.893s] -- Installing: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom-2.0.9-py3.10.egg-info/PKG-INFO
+[2.894s] -- Installing: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom-2.0.9-py3.10.egg-info/top_level.txt
+[2.894s] -- Up-to-date: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom
+[2.894s] -- Up-to-date: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom/srdf.py
+[2.894s] -- Up-to-date: /root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom/__init__.py
+[2.894s] Listing '/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages/srdfdom'...
+[2.894s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/library_path.sh
+[2.895s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/library_path.dsv
+[2.895s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/ament_index/resource_index/package_run_dependencies/srdfdom
+[2.895s] -- Installing: /root/ws_moveit/install/srdfdom/share/ament_index/resource_index/parent_prefix_path/srdfdom
+[2.895s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/ament_prefix_path.sh
+[2.895s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/ament_prefix_path.dsv
+[2.895s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/path.sh
+[2.895s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/environment/path.dsv
+[2.895s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/local_setup.bash
+[2.895s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/local_setup.sh
+[2.896s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/local_setup.zsh
+[2.896s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/local_setup.dsv
+[2.896s] -- Installing: /root/ws_moveit/install/srdfdom/share/srdfdom/package.dsv
+[2.896s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/ament_index/resource_index/packages/srdfdom
+[2.896s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/srdfdomTargetsExport.cmake
+[2.896s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/srdfdomTargetsExport-release.cmake
+[2.896s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/ament_cmake_export_targets-extras.cmake
+[2.897s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/ament_cmake_export_dependencies-extras.cmake
+[2.897s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/srdfdomConfig.cmake
+[2.897s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/cmake/srdfdomConfig-version.cmake
+[2.897s] -- Up-to-date: /root/ws_moveit/install/srdfdom/share/srdfdom/package.xml
+[2.898s] Invoked command in '/root/ws_moveit/build/srdfdom' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/srdfdom

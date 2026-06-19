@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "mujoco_ros2_control_msgs__rs",
+		"source" : "/root/ws_moveit/build/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs__rs"
+	}
+}

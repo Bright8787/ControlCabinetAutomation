@@ -1,0 +1,16 @@
+/root/ws_moveit/install/yaskawa_moveit/lib/yaskawa_moveit/yaskawa_moveit
+/root/ws_moveit/install/yaskawa_moveit/share/ament_index/resource_index/package_run_dependencies/yaskawa_moveit
+/root/ws_moveit/install/yaskawa_moveit/share/ament_index/resource_index/parent_prefix_path/yaskawa_moveit
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/environment/ament_prefix_path.sh
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/environment/ament_prefix_path.dsv
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/environment/path.sh
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/environment/path.dsv
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/local_setup.bash
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/local_setup.sh
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/local_setup.zsh
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/local_setup.dsv
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/package.dsv
+/root/ws_moveit/install/yaskawa_moveit/share/ament_index/resource_index/packages/yaskawa_moveit
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/cmake/yaskawa_moveitConfig.cmake
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/cmake/yaskawa_moveitConfig-version.cmake
+/root/ws_moveit/install/yaskawa_moveit/share/yaskawa_moveit/package.xml

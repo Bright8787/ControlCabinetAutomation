@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<mujoco_inputs>
+  <raw_inputs>
+    <option timestep="0.002" gravity="0 0 -9.81"/>
+    <actuator>
+      <position name="joint_1_s" joint="joint_1_s" kp="500"/>
+      <position name="joint_2_l" joint="joint_2_l" kp="500"/>
+      <position name="joint_3_u" joint="joint_3_u" kp="500"/>
+      <position name="joint_4_r" joint="joint_4_r" kp="500"/>
+      <position name="joint_5_b" joint="joint_5_b" kp="500"/>
+      <position name="joint_6_t" joint="joint_6_t" kp="500"/>
+    </actuator>
+  </raw_inputs>
+</mujoco_inputs>

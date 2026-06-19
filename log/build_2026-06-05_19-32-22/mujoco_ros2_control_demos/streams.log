@@ -1,0 +1,59 @@
+[0.408s] Invoking command in '/root/ws_moveit/build/mujoco_ros2_control_demos': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_demos -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/mujoco_ros2_control_demos
+[0.672s] -- The C compiler identification is GNU 11.4.0
+[0.846s] -- The CXX compiler identification is GNU 11.4.0
+[0.858s] -- Detecting C compiler ABI info
+[1.050s] -- Detecting C compiler ABI info - done
+[1.051s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.051s] -- Detecting C compile features
+[1.053s] -- Detecting C compile features - done
+[1.063s] -- Detecting CXX compiler ABI info
+[1.273s] -- Detecting CXX compiler ABI info - done
+[1.279s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.279s] -- Detecting CXX compile features
+[1.283s] -- Detecting CXX compile features - done
+[1.328s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.724s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[2.238s] -- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+[2.509s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[2.553s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[2.611s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[2.686s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.807s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.142s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[3.173s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[3.485s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[3.549s] -- Found FastRTPS: /opt/ros/humble/include  
+[3.637s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[3.684s] -- Looking for pthread.h
+[3.858s] -- Looking for pthread.h - found
+[3.858s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[4.052s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[4.056s] -- Found Threads: TRUE  
+[4.280s] -- Found rclcpp_action: 16.0.19 (/opt/ros/humble/share/rclcpp_action/cmake)
+[4.436s] -- Found control_msgs: 4.9.0 (/opt/ros/humble/share/control_msgs/cmake)
+[4.940s] -- Configuring done
+[5.032s] -- Generating done
+[5.113s] -- Build files have been written to: /root/ws_moveit/build/mujoco_ros2_control_demos
+[5.364s] Invoked command in '/root/ws_moveit/build/mujoco_ros2_control_demos' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_demos -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/mujoco_ros2_control_demos
+[5.369s] Invoking command in '/root/ws_moveit/build/mujoco_ros2_control_demos': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/mujoco_ros2_control_demos -- -j12 -l12
+[5.560s] [  7%] [32mBuilding CXX object CMakeFiles/example_tricycle_drive.dir/examples/example_tricycle_drive.cpp.o[0m
+[5.577s] [ 14%] [32mBuilding CXX object CMakeFiles/example_velocity.dir/examples/example_velocity.cpp.o[0m
+[5.587s] [ 21%] [32mBuilding CXX object CMakeFiles/example_gripper.dir/examples/example_gripper.cpp.o[0m
+[5.592s] [ 28%] [32mBuilding CXX object CMakeFiles/example_position.dir/examples/example_position.cpp.o[0m
+[5.602s] [ 35%] [32mBuilding CXX object CMakeFiles/example_camera.dir/examples/example_camera.cpp.o[0m
+[5.606s] [ 42%] [32mBuilding CXX object CMakeFiles/example_diff_drive.dir/examples/example_diff_drive.cpp.o[0m
+[5.616s] [ 50%] [32mBuilding CXX object CMakeFiles/example_effort.dir/examples/example_effort.cpp.o[0m
+[12.657s] [ 57%] [32m[1mLinking CXX executable example_tricycle_drive[0m
+[12.761s] [ 64%] [32m[1mLinking CXX executable example_gripper[0m
+[12.770s] [ 71%] [32m[1mLinking CXX executable example_diff_drive[0m
+[12.889s] [ 78%] [32m[1mLinking CXX executable example_effort[0m
+[12.904s] [ 85%] [32m[1mLinking CXX executable example_velocity[0m
+[13.052s] [ 92%] [32m[1mLinking CXX executable example_camera[0m
+[13.125s] [ 92%] Built target example_tricycle_drive
+[13.133s] [ 92%] Built target example_diff_drive
+[13.144s] [ 92%] Built target example_gripper
+[13.211s] [ 92%] Built target example_velocity
+[13.219s] [ 92%] Built target example_effort
+[13.317s] [ 92%] Built target example_camera
+[13.432s] [100%] [32m[1mLinking CXX executable example_position[0m
+[13.613s] [100%] Built target example_position

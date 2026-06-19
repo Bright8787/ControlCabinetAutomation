@@ -1,0 +1,5 @@
+gmake[2]: *** [robot_model/CMakeFiles/moveit_robot_model.dir/build.make:202: robot_model/CMakeFiles/moveit_robot_model.dir/src/robot_model.cpp.o] Interrupt
+gmake[2]: *** [distance_field/CMakeFiles/test_distance_field.dir/build.make:76: distance_field/CMakeFiles/test_distance_field.dir/test/test_distance_field.cpp.o] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:1008: distance_field/CMakeFiles/test_distance_field.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:1593: robot_model/CMakeFiles/moveit_robot_model.dir/all] Interrupt
+gmake: *** [Makefile:146: all] Interrupt

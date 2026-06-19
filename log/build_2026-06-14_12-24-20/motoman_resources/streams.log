@@ -1,0 +1,23 @@
+[0.451s] Invoking command in '/root/ws_moveit/build/motoman_resources': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/motoman_resources -- -j12 -l12
+[0.572s] Invoked command in '/root/ws_moveit/build/motoman_resources' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/motoman_resources -- -j12 -l12
+[0.662s] Invoking command in '/root/ws_moveit/build/motoman_resources': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/motoman_resources
+[0.719s] -- Install configuration: "Release"
+[0.719s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/ament_index/resource_index/package_run_dependencies/motoman_resources
+[0.719s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/ament_index/resource_index/parent_prefix_path/motoman_resources
+[0.739s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/environment/ament_prefix_path.sh
+[0.740s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/environment/ament_prefix_path.dsv
+[0.740s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/environment/path.sh
+[0.740s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/environment/path.dsv
+[0.740s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/local_setup.bash
+[0.741s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/local_setup.sh
+[0.741s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/local_setup.zsh
+[0.741s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/local_setup.dsv
+[0.741s] -- Installing: /root/ws_moveit/install/motoman_resources/share/motoman_resources/package.dsv
+[0.741s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/ament_index/resource_index/packages/motoman_resources
+[0.741s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/cmake/motoman_resourcesConfig.cmake
+[0.742s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/cmake/motoman_resourcesConfig-version.cmake
+[0.742s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/package.xml
+[0.742s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/urdf
+[0.742s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/urdf/common_colors.xacro
+[0.742s] -- Up-to-date: /root/ws_moveit/install/motoman_resources/share/motoman_resources/urdf/common_materials.xacro
+[0.916s] Invoked command in '/root/ws_moveit/build/motoman_resources' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/motoman_resources

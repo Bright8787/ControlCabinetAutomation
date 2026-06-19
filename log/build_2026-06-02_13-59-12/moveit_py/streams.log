@@ -1,0 +1,163 @@
+[0.062s] Invoking command in '/root/ws_moveit/build/moveit_py': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /root/ws_moveit/src/moveit2/moveit_py -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_py
+[0.134s] -- The C compiler identification is GNU 11.4.0
+[0.208s] -- The CXX compiler identification is GNU 11.4.0
+[0.216s] -- Detecting C compiler ABI info
+[0.310s] -- Detecting C compiler ABI info - done
+[0.322s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.323s] -- Detecting C compile features
+[0.323s] -- Detecting C compile features - done
+[0.329s] -- Detecting CXX compiler ABI info
+[0.451s] -- Detecting CXX compiler ABI info - done
+[0.464s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.464s] -- Detecting CXX compile features
+[0.465s] -- Detecting CXX compile features - done
+[0.470s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.673s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.825s] -- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+[0.901s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.914s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.928s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.948s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.974s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.057s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.063s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.196s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.229s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.284s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.301s] -- Looking for pthread.h
+[1.414s] -- Looking for pthread.h - found
+[1.415s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.533s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.534s] -- Found Threads: TRUE  
+[1.614s] -- Found rclpy: 3.3.21 (/opt/ros/humble/share/rclpy/cmake)
+[1.617s] -- Found geometry_msgs: 4.9.1 (/opt/ros/humble/share/geometry_msgs/cmake)
+[1.635s] -- Found moveit_ros_planning: 2.5.9 (/root/ws_moveit/install/moveit_ros_planning/share/moveit_ros_planning/cmake)
+[1.686s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system filesystem date_time program_options thread chrono 
+[1.955s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: chrono date_time filesystem iostreams program_options regex serialization system thread 
+[2.018s] -- Found parameter_traits: 0.7.1 (/opt/ros/humble/share/parameter_traits/cmake)
+[2.046s] -- Found rclcpp_lifecycle: 16.0.19 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+[2.085s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: filesystem 
+[2.218s] -- library: /usr/lib/x86_64-linux-gnu/libcurl.so
+[2.320s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[2.320s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[2.512s] -- Found moveit_ros_planning_interface: 2.5.9 (/root/ws_moveit/install/moveit_ros_planning_interface/share/moveit_ros_planning_interface/cmake)
+[2.518s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: date_time filesystem program_options system thread 
+[2.542s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: thread system filesystem regex date_time program_options 
+[2.578s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system filesystem date_time program_options thread 
+[2.843s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development Development.Module Development.Embed 
+[2.850s] -- Found pybind11_vendor: 2.4.2 (/opt/ros/humble/share/pybind11_vendor/cmake)
+[2.919s] -- Performing Test HAS_FLTO
+[3.143s] -- Performing Test HAS_FLTO - Success
+[3.144s] -- Found pybind11: /usr/include (found version "2.9.1")
+[3.277s] -- Found ament_cmake_pytest: 1.3.14 (/opt/ros/humble/share/ament_cmake_pytest/cmake)
+[4.697s] -- Configuring done
+[4.956s] -- Generating done
+[4.991s] -- Build files have been written to: /root/ws_moveit/build/moveit_py
+[5.030s] Invoked command in '/root/ws_moveit/build/moveit_py' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /root/ws_moveit/src/moveit2/moveit_py -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_py
+[5.042s] Invoking command in '/root/ws_moveit/build/moveit_py': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /root/ws_moveit/build/moveit_py -- -j12 -l12
+[5.304s] [  4%] [32mBuilding CXX object src/moveit/moveit_py_utils/CMakeFiles/moveit_py_utils.dir/src/copy_ros_msg.cpp.o[0m
+[5.325s] [  8%] [32mBuilding CXX object src/moveit/moveit_py_utils/CMakeFiles/moveit_py_utils.dir/src/ros_msg_typecasters.cpp.o[0m
+[5.349s] [  8%] Built target ament_cmake_python_copy_moveit
+[7.098s] running egg_info
+[7.098s] creating moveit.egg-info
+[7.099s] writing moveit.egg-info/PKG-INFO
+[7.099s] writing dependency_links to moveit.egg-info/dependency_links.txt
+[7.100s] writing top-level names to moveit.egg-info/top_level.txt
+[7.100s] writing manifest file 'moveit.egg-info/SOURCES.txt'
+[7.110s] reading manifest file 'moveit.egg-info/SOURCES.txt'
+[7.116s] writing manifest file 'moveit.egg-info/SOURCES.txt'
+[7.320s] [  8%] Built target ament_cmake_python_build_moveit_egg
+[47.707s] [ 12%] [32m[1mLinking CXX shared library libmoveit_py_utils.so[0m
+[50.842s] [ 12%] Built target moveit_py_utils
+[50.959s] [ 16%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/core.cpp.o[0m
+[80.999s] [ 20%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/robot_model/joint_model_group.cpp.o[0m
+[93.002s] [ 25%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/robot_model/robot_model.cpp.o[0m
+[105.220s] [ 29%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/robot_state/robot_state.cpp.o[0m
+[124.229s] [ 33%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/robot_trajectory/robot_trajectory.cpp.o[0m
+[124.251s] [ 37%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/robot_model/joint_model.cpp.o[0m
+[124.256s] [ 41%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/transforms/transforms.cpp.o[0m
+[124.266s] [ 50%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/planning_scene/planning_scene.cpp.o[0m
+[124.269s] [ 50%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/planning_interface/planning_response.cpp.o[0m
+[169.600s] [ 54%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/kinematic_constraints/utils.cpp.o[0m
+[186.956s] [ 58%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/collision_detection/world.cpp.o[0m
+[186.956s] [ 62%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/controller_manager/controller_manager.cpp.o[0m
+[193.757s] [ 70%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/collision_detection/collision_common.cpp.o[0m
+[193.757s] [ 70%] [32mBuilding CXX object CMakeFiles/core.dir/src/moveit/moveit_core/collision_detection/collision_matrix.cpp.o[0m
+[211.156s] [ 75%] [32m[1mLinking CXX shared module test_moveit/core.cpython-310-x86_64-linux-gnu.so[0m
+[213.483s] lto-wrapper: warning: using serial compilation of 9 LTRANS jobs
+[233.432s] [ 75%] Built target core
+[233.484s] [ 79%] [32mBuilding CXX object CMakeFiles/planning.dir/src/moveit/moveit_ros/planning_scene_monitor/planning_scene_monitor.cpp.o[0m
+[233.485s] [ 83%] [32mBuilding CXX object CMakeFiles/planning.dir/src/moveit/moveit_ros/moveit_cpp/moveit_cpp.cpp.o[0m
+[233.486s] [ 87%] [32mBuilding CXX object CMakeFiles/planning.dir/src/moveit/planning.cpp.o[0m
+[233.488s] [ 91%] [32mBuilding CXX object CMakeFiles/planning.dir/src/moveit/moveit_ros/moveit_cpp/planning_component.cpp.o[0m
+[233.491s] [ 95%] [32mBuilding CXX object CMakeFiles/planning.dir/src/moveit/moveit_ros/trajectory_execution_manager/trajectory_execution_manager.cpp.o[0m
+[291.469s] [100%] [32m[1mLinking CXX shared module test_moveit/planning.cpython-310-x86_64-linux-gnu.so[0m
+[292.986s] lto-wrapper: warning: using serial compilation of 6 LTRANS jobs
+[305.430s] [100%] Built target planning
+[305.450s] Invoked command in '/root/ws_moveit/build/moveit_py' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /root/ws_moveit/build/moveit_py -- -j12 -l12
+[305.453s] Invoking command in '/root/ws_moveit/build/moveit_py': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /root/ws_moveit/build/moveit_py
+[305.464s] -- Install configuration: "Release"
+[305.465s] -- Installing: /root/ws_moveit/install/moveit_py/lib/libmoveit_py_utils.so.
+[305.466s] -- Set runtime path of "/root/ws_moveit/install/moveit_py/lib/libmoveit_py_utils.so." to ""
+[305.466s] -- Installing: /root/ws_moveit/install/moveit_py/lib/libmoveit_py_utils.so
+[305.466s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py
+[305.467s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py
+[305.467s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils
+[305.467s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils/ros_msg_typecasters.h
+[305.468s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils/ros_msg_typecasters.hpp
+[305.468s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils/rclpy_time_typecaster.hpp
+[305.468s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils/copy_ros_msg.h
+[305.469s] -- Installing: /root/ws_moveit/install/moveit_py/include/moveit_py/moveit_py/moveit_py_utils/copy_ros_msg.hpp
+[305.470s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/pythonpath.sh
+[305.470s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/pythonpath.dsv
+[305.471s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit-2.5.9-py3.10.egg-info
+[305.472s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit-2.5.9-py3.10.egg-info/SOURCES.txt
+[305.472s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit-2.5.9-py3.10.egg-info/dependency_links.txt
+[305.472s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit-2.5.9-py3.10.egg-info/PKG-INFO
+[305.473s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit-2.5.9-py3.10.egg-info/top_level.txt
+[305.473s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit
+[305.474s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/utils.py
+[305.474s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/utils.pyi
+[305.474s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/planning.pyi
+[305.474s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core
+[305.475s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/controller_manager.pyi
+[305.475s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/robot_model.pyi
+[305.475s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/planning_interface.pyi
+[305.475s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/kinematic_constraints.pyi
+[305.476s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/__init__.pyi
+[305.476s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/collision_detection.pyi
+[305.476s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/robot_state.pyi
+[305.477s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/planning_scene.pyi
+[305.477s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core/robot_trajectory.pyi
+[305.477s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/__init__.py
+[305.477s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/README.md
+[305.528s] Listing '/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit'...
+[305.528s] Compiling '/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/__init__.py'...
+[305.529s] Listing '/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core'...
+[305.529s] Compiling '/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/utils.py'...
+[305.537s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core.cpython-310-x86_64-linux-gnu.so
+[305.539s] -- Set runtime path of "/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/core.cpython-310-x86_64-linux-gnu.so" to ""
+[305.539s] -- Installing: /root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/planning.cpython-310-x86_64-linux-gnu.so
+[305.540s] -- Set runtime path of "/root/ws_moveit/install/moveit_py/local/lib/python3.10/dist-packages/moveit/planning.cpython-310-x86_64-linux-gnu.so" to ""
+[305.540s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/library_path.sh
+[305.541s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/library_path.dsv
+[305.542s] -- Installing: /root/ws_moveit/install/moveit_py/share/ament_index/resource_index/package_run_dependencies/moveit_py
+[305.543s] -- Installing: /root/ws_moveit/install/moveit_py/share/ament_index/resource_index/parent_prefix_path/moveit_py
+[305.543s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/ament_prefix_path.sh
+[305.543s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/ament_prefix_path.dsv
+[305.544s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/path.sh
+[305.544s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/environment/path.dsv
+[305.544s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/local_setup.bash
+[305.545s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/local_setup.sh
+[305.545s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/local_setup.zsh
+[305.545s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/local_setup.dsv
+[305.546s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/package.dsv
+[305.547s] -- Installing: /root/ws_moveit/install/moveit_py/share/ament_index/resource_index/packages/moveit_py
+[305.548s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/moveit_py_utilsTargetsExport.cmake
+[305.548s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/moveit_py_utilsTargetsExport-release.cmake
+[305.549s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/ament_cmake_export_targets-extras.cmake
+[305.549s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/ament_cmake_export_dependencies-extras.cmake
+[305.549s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/moveit_pyConfig.cmake
+[305.550s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/cmake/moveit_pyConfig-version.cmake
+[305.550s] -- Installing: /root/ws_moveit/install/moveit_py/share/moveit_py/package.xml
+[305.554s] Invoked command in '/root/ws_moveit/build/moveit_py' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /root/ws_moveit/build/moveit_py

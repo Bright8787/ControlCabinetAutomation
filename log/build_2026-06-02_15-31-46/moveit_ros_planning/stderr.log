@@ -1,0 +1,24 @@
+[0mmoveit_ros_planning: You did not request a specific build type: Choosing 'Release' for maximum performance[0m
+gmake[2]: *** [trajectory_execution_manager/CMakeFiles/moveit_trajectory_execution_manager.dir/build.make:76: trajectory_execution_manager/CMakeFiles/moveit_trajectory_execution_manager.dir/src/trajectory_execution_manager.cpp.o] Interrupt
+gmake[2]: *** [planning_components_tools/CMakeFiles/moveit_publish_scene_from_text.dir/build.make:76: planning_components_tools/CMakeFiles/moveit_publish_scene_from_text.dir/src/publish_scene_from_text.cpp.o] Interrupt
+gmake[2]: *** [planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/build.make:76: planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_monitor_tests.cpp.o] Interrupt
+gmake[2]: *** [planning_components_tools/CMakeFiles/moveit_visualize_robot_collision_volume.dir/build.make:76: planning_components_tools/CMakeFiles/moveit_visualize_robot_collision_volume.dir/src/visualize_robot_collision_volume.cpp.o] Interrupt
+gmake[2]: *** wait: No child processes.  Stop.
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** wait: No child processes.  Stop.
+gmake[2]: *** [planning_scene_monitor/CMakeFiles/planning_scene_monitor_test.dir/build.make:76: planning_scene_monitor/CMakeFiles/planning_scene_monitor_test.dir/test/planning_scene_monitor_test.cpp.o] Interrupt
+gmake[2]: *** [planning_scene_monitor/CMakeFiles/demo_scene.dir/build.make:76: planning_scene_monitor/CMakeFiles/demo_scene.dir/demos/demo_scene.cpp.o] Interrupt
+gmake[2]: *** [planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/build.make:76: planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_state_monitor_tests.cpp.o] Interrupt
+gmake[2]: *** [planning_components_tools/CMakeFiles/moveit_evaluate_collision_checking_speed.dir/build.make:76: planning_components_tools/CMakeFiles/moveit_evaluate_collision_checking_speed.dir/src/evaluate_collision_checking_speed.cpp.o] Interrupt
+gmake[2]: *** [planning_components_tools/CMakeFiles/moveit_print_planning_scene_info.dir/build.make:76: planning_components_tools/CMakeFiles/moveit_print_planning_scene_info.dir/src/print_planning_scene_info.cpp.o] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:937: planning_components_tools/CMakeFiles/moveit_display_random_state.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:1057: trajectory_execution_manager/CMakeFiles/moveit_trajectory_execution_manager.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:681: planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:745: planning_scene_monitor/CMakeFiles/planning_scene_monitor_test.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:649: planning_scene_monitor/CMakeFiles/demo_scene.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:713: planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:907: planning_components_tools/CMakeFiles/moveit_print_planning_scene_info.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:967: planning_components_tools/CMakeFiles/moveit_visualize_robot_collision_volume.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:997: planning_components_tools/CMakeFiles/moveit_evaluate_collision_checking_speed.dir/all] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:1027: planning_components_tools/CMakeFiles/moveit_publish_scene_from_text.dir/all] Interrupt
+gmake: *** [Makefile:146: all] Interrupt

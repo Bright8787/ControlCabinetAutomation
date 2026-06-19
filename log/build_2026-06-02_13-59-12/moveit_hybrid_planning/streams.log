@@ -1,0 +1,197 @@
+[0.053s] Invoking command in '/root/ws_moveit/build/moveit_hybrid_planning': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /root/ws_moveit/src/moveit2/moveit_ros/hybrid_planning -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_hybrid_planning
+[0.131s] -- The C compiler identification is GNU 11.4.0
+[0.204s] -- The CXX compiler identification is GNU 11.4.0
+[0.215s] -- Detecting C compiler ABI info
+[0.310s] -- Detecting C compiler ABI info - done
+[0.319s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.319s] -- Detecting C compile features
+[0.320s] -- Detecting C compile features - done
+[0.325s] -- Detecting CXX compiler ABI info
+[0.448s] -- Detecting CXX compiler ABI info - done
+[0.457s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.458s] -- Detecting CXX compile features
+[0.458s] -- Detecting CXX compile features - done
+[0.462s] -- Found moveit_common: 2.5.9 (/root/ws_moveit/install/moveit_common/share/moveit_common/cmake)
+[0.467s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.670s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.910s] -- Found moveit_core: 2.5.9 (/root/ws_moveit/install/moveit_core/share/moveit_core/cmake)
+[1.254s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: chrono date_time filesystem iostreams program_options regex serialization system thread 
+[1.342s] -- Found parameter_traits: 0.7.1 (/opt/ros/humble/share/parameter_traits/cmake)
+[1.430s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.444s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.471s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.493s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.526s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.604s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.610s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.748s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.781s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.842s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.860s] -- Found Threads: TRUE  
+[1.960s] -- Found rclcpp_lifecycle: 16.0.19 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+[1.997s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: filesystem 
+[2.152s] -- library: /usr/lib/x86_64-linux-gnu/libcurl.so
+[2.249s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[2.249s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[2.638s] -- Found moveit_ros_planning: 2.5.9 (/root/ws_moveit/install/moveit_ros_planning/share/moveit_ros_planning/cmake)
+[2.644s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system filesystem date_time program_options thread chrono 
+[2.672s] -- Found moveit_ros_planning_interface: 2.5.9 (/root/ws_moveit/install/moveit_ros_planning_interface/share/moveit_ros_planning_interface/cmake)
+[2.678s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: date_time filesystem program_options system thread 
+[2.698s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: thread system filesystem regex date_time program_options 
+[2.732s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system filesystem date_time program_options thread 
+[2.956s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[2.961s] -- Found ament_cmake_gtest: 1.3.14 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+[2.966s] -- Found ros_testing: 0.4.0 (/opt/ros/humble/share/ros_testing/cmake)
+[2.969s] -- Found launch_testing_ament_cmake: 1.0.14 (/opt/ros/humble/share/launch_testing_ament_cmake/cmake)
+[2.974s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[3.007s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[3.014s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[3.014s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[3.014s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[3.014s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[3.044s] -- Found PythonExtra: .so  
+[3.052s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: filesystem 
+[3.122s] -- Configuring done
+[3.466s] -- Generating done
+[3.555s] -- Build files have been written to: /root/ws_moveit/build/moveit_hybrid_planning
+[3.595s] Invoked command in '/root/ws_moveit/build/moveit_hybrid_planning' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /root/ws_moveit/src/moveit2/moveit_ros/hybrid_planning -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_hybrid_planning
+[3.596s] Invoking command in '/root/ws_moveit/build/moveit_hybrid_planning': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /root/ws_moveit/build/moveit_hybrid_planning -- -j12 -l12
+[3.684s] [  5%] [32mBuilding CXX object hybrid_planning_manager/hybrid_planning_manager_component/CMakeFiles/moveit_hybrid_planning_manager.dir/src/hybrid_planning_manager.cpp.o[0m
+[3.686s] [ 15%] [32mBuilding CXX object local_planner/local_planner_component/CMakeFiles/moveit_local_planner_component.dir/src/local_planner_component.cpp.o[0m
+[3.687s] [ 15%] [32mBuilding CXX object local_planner/local_constraint_solver_plugins/CMakeFiles/forward_trajectory_plugin.dir/src/forward_trajectory.cpp.o[0m
+[3.689s] [ 25%] [32mBuilding CXX object local_planner/trajectory_operator_plugins/CMakeFiles/simple_sampler_plugin.dir/src/simple_sampler.cpp.o[0m
+[3.691s] [ 25%] [32mBuilding CXX object global_planner/global_planner_plugins/CMakeFiles/motion_planning_pipeline_plugin.dir/src/moveit_planning_pipeline.cpp.o[0m
+[3.691s] [ 30%] [32mBuilding CXX object global_planner/global_planner_component/CMakeFiles/moveit_global_planner_component.dir/src/global_planner_component.cpp.o[0m
+[52.574s] [ 35%] [32m[1mLinking CXX shared library libsimple_sampler_plugin.so[0m
+[53.774s] [ 35%] Built target simple_sampler_plugin
+[65.101s] [ 40%] [32m[1mLinking CXX shared library libforward_trajectory_plugin.so[0m
+[65.839s] [ 40%] Built target forward_trajectory_plugin
+[71.599s] [ 45%] [32m[1mLinking CXX shared library libmotion_planning_pipeline_plugin.so[0m
+[72.436s] [ 45%] Built target motion_planning_pipeline_plugin
+[83.885s] [ 50%] [32m[1mLinking CXX shared library libmoveit_global_planner_component.so[0m
+[84.761s] [ 50%] Built target moveit_global_planner_component
+[88.768s] [ 55%] [32m[1mLinking CXX shared library libmoveit_hybrid_planning_manager.so[0m
+[89.981s] [ 55%] Built target moveit_hybrid_planning_manager
+[98.091s] [ 60%] [32m[1mLinking CXX shared library libmoveit_local_planner_component.so[0m
+[98.687s] [ 60%] Built target moveit_local_planner_component
+[98.726s] [ 65%] [32mBuilding CXX object hybrid_planning_manager/planner_logic_plugins/CMakeFiles/single_plan_execution_plugin.dir/src/single_plan_execution.cpp.o[0m
+[106.992s] [ 70%] [32m[1mLinking CXX shared library libsingle_plan_execution_plugin.so[0m
+[107.394s] [ 70%] Built target single_plan_execution_plugin
+[107.432s] [ 75%] [32mBuilding CXX object hybrid_planning_manager/planner_logic_plugins/CMakeFiles/replan_invalidated_trajectory_plugin.dir/src/replan_invalidated_trajectory.cpp.o[0m
+[116.019s] [ 80%] [32m[1mLinking CXX shared library libreplan_invalidated_trajectory_plugin.so[0m
+[116.418s] [ 80%] Built target replan_invalidated_trajectory_plugin
+[116.457s] [ 90%] [32mBuilding CXX object test/CMakeFiles/hybrid_planning_demo_node.dir/hybrid_planning_demo_node.cpp.o[0m
+[116.458s] [ 90%] [32mBuilding CXX object test/CMakeFiles/cancel_action.dir/cancel_action.cpp.o[0m
+[122.624s] [ 95%] [32m[1mLinking CXX executable cancel_action[0m
+[123.163s] [ 95%] Built target cancel_action
+[181.869s] [100%] [32m[1mLinking CXX executable hybrid_planning_demo_node[0m
+[182.568s] [100%] Built target hybrid_planning_demo_node
+[182.592s] Invoked command in '/root/ws_moveit/build/moveit_hybrid_planning' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /root/ws_moveit/build/moveit_hybrid_planning -- -j12 -l12
+[182.596s] Invoking command in '/root/ws_moveit/build/moveit_hybrid_planning': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /root/ws_moveit/build/moveit_hybrid_planning
+[182.611s] -- Install configuration: "Release"
+[182.614s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_global_planner_component.so.2.5.9
+[182.616s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_global_planner_component.so.2.5.9" to ""
+[182.617s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_global_planner_component.so
+[182.617s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_hybrid_planning_manager.so.2.5.9
+[182.620s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_hybrid_planning_manager.so.2.5.9" to ""
+[182.620s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_hybrid_planning_manager.so
+[182.620s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_local_planner_component.so.2.5.9
+[182.624s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_local_planner_component.so.2.5.9" to ""
+[182.625s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmoveit_local_planner_component.so
+[182.625s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libforward_trajectory_plugin.so.2.5.9
+[182.626s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libforward_trajectory_plugin.so.2.5.9" to ""
+[182.626s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libforward_trajectory_plugin.so
+[182.626s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmotion_planning_pipeline_plugin.so.2.5.9
+[182.627s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libmotion_planning_pipeline_plugin.so.2.5.9" to ""
+[182.628s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libmotion_planning_pipeline_plugin.so
+[182.628s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libreplan_invalidated_trajectory_plugin.so.2.5.9
+[182.629s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libreplan_invalidated_trajectory_plugin.so.2.5.9" to ""
+[182.629s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libreplan_invalidated_trajectory_plugin.so
+[182.629s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libsimple_sampler_plugin.so.2.5.9
+[182.630s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libsimple_sampler_plugin.so.2.5.9" to ""
+[182.631s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libsimple_sampler_plugin.so
+[182.631s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libsingle_plan_execution_plugin.so.2.5.9
+[182.632s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/libsingle_plan_execution_plugin.so.2.5.9" to ""
+[182.632s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/libsingle_plan_execution_plugin.so
+[182.633s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/moveit_hybrid_planning/cancel_action
+[182.634s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/moveit_hybrid_planning/cancel_action" to ""
+[182.635s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/lib/moveit_hybrid_planning/hybrid_planning_demo_node
+[182.637s] -- Set runtime path of "/root/ws_moveit/install/moveit_hybrid_planning/lib/moveit_hybrid_planning/hybrid_planning_demo_node" to ""
+[182.637s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.637s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.638s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/global_planner
+[182.638s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/global_planner/global_planner_interface.h
+[182.638s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/global_planner/global_planner_component.h
+[182.639s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.639s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.639s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/global_planner
+[182.640s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/global_planner/moveit_planning_pipeline.h
+[182.640s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.640s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.640s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/hybrid_planning_manager
+[182.641s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/hybrid_planning_manager/planner_logic_interface.h
+[182.641s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/hybrid_planning_manager/moveit_error_code_interface.h
+[182.642s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/hybrid_planning_manager/hybrid_planning_events.h
+[182.642s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/hybrid_planning_manager/hybrid_planning_manager.h
+[182.643s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.643s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.643s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/planner_logic_plugins
+[182.644s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/planner_logic_plugins/replan_invalidated_trajectory.h
+[182.644s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/planner_logic_plugins/single_plan_execution.h
+[182.645s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.645s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.645s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_planner
+[182.645s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_planner/local_planner_component.h
+[182.646s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_planner/feedback_types.h
+[182.646s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_planner/local_constraint_solver_interface.h
+[182.647s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_planner/trajectory_operator_interface.h
+[182.648s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.648s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.648s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/trajectory_operator_plugins
+[182.648s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/trajectory_operator_plugins/simple_sampler.h
+[182.649s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include
+[182.649s] -- Up-to-date: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit
+[182.650s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_constraint_solver_plugins
+[182.651s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/include/moveit/local_constraint_solver_plugins/forward_trajectory.h
+[182.651s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/launch
+[182.654s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/launch/test_basic_integration.test.py
+[182.655s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/launch/hybrid_planning_common.py
+[182.655s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/launch/hybrid_planning_demo.launch.py
+[182.656s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config
+[182.658s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/hybrid_planning_demo.rviz
+[182.658s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/global_planner.yaml
+[182.659s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/demo_controller.yaml
+[182.659s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/common_hybrid_planning_params.yaml
+[182.660s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/hybrid_planning_manager.yaml
+[182.661s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/config/local_planner.yaml
+[182.662s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/single_plan_execution_plugin.xml
+[182.663s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/moveit_planning_pipeline_plugin.xml
+[182.664s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/simple_sampler_plugin.xml
+[182.666s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/replan_invalidated_trajectory_plugin.xml
+[182.667s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/forward_trajectory_plugin.xml
+[182.668s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/library_path.sh
+[182.668s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/library_path.dsv
+[182.669s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/ament_index/resource_index/package_run_dependencies/moveit_hybrid_planning
+[182.670s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/ament_index/resource_index/parent_prefix_path/moveit_hybrid_planning
+[182.670s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/ament_prefix_path.sh
+[182.671s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/ament_prefix_path.dsv
+[182.671s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/path.sh
+[182.671s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/environment/path.dsv
+[182.672s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/local_setup.bash
+[182.672s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/local_setup.sh
+[182.672s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/local_setup.zsh
+[182.673s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/local_setup.dsv
+[182.673s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/package.dsv
+[182.675s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/ament_index/resource_index/packages/moveit_hybrid_planning
+[182.676s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/ament_index/resource_index/moveit_hybrid_planning__pluginlib__plugin/moveit_hybrid_planning
+[182.676s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/ament_index/resource_index/rclcpp_components/moveit_hybrid_planning
+[182.677s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/export_moveit_hybrid_planningExport.cmake
+[182.678s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/export_moveit_hybrid_planningExport-release.cmake
+[182.678s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/ament_cmake_export_include_directories-extras.cmake
+[182.679s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/ament_cmake_export_libraries-extras.cmake
+[182.679s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/ament_cmake_export_dependencies-extras.cmake
+[182.679s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/ament_cmake_export_targets-extras.cmake
+[182.680s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/moveit_hybrid_planningConfig.cmake
+[182.681s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/cmake/moveit_hybrid_planningConfig-version.cmake
+[182.681s] -- Installing: /root/ws_moveit/install/moveit_hybrid_planning/share/moveit_hybrid_planning/package.xml
+[182.687s] Invoked command in '/root/ws_moveit/build/moveit_hybrid_planning' returned '0': AMENT_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/root/ws_moveit/install/launch_param_builder:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/root/ws_moveit/install/moveit_ros_planning_interface:/root/ws_moveit/install/moveit_ros_move_group:/root/ws_moveit/install/moveit_ros_warehouse:/root/ws_moveit/install/moveit_planners_ompl:/root/ws_moveit/install/moveit_kinematics:/root/ws_moveit/install/moveit_ros_planning:/root/ws_moveit/install/moveit_simple_controller_manager:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor:/root/ws_moveit/install/moveit_core:/root/ws_moveit/install/moveit_resources_panda_moveit_config:/root/ws_moveit/install/moveit_resources_fanuc_moveit_config:/root/ws_moveit/install/srdfdom:/root/ws_moveit/install/moveit_resources_pr2_description:/root/ws_moveit/install/moveit_resources_panda_description:/root/ws_moveit/install/moveit_resources_fanuc_description:/root/ws_moveit/install/moveit_common:/opt/ros/humble LD_LIBRARY_PATH=/root/ws_moveit/install/moveit_ros_planning_interface/lib:/root/ws_moveit/install/moveit_ros_move_group/lib:/root/ws_moveit/install/moveit_ros_warehouse/lib:/root/ws_moveit/install/moveit_planners_ompl/lib:/root/ws_moveit/install/moveit_kinematics/lib:/root/ws_moveit/install/moveit_ros_planning/lib:/root/ws_moveit/install/moveit_simple_controller_manager/lib:/root/ws_moveit/install/moveit_ros_occupancy_map_monitor/lib:/root/ws_moveit/install/moveit_core/lib:/root/ws_moveit/install/srdfdom/lib:${LD_LIBRARY_PATH} PATH=/root/ws_moveit/install/moveit_core/bin:${PATH} PYTHONPATH=/root/ws_moveit/install/moveit_configs_utils/lib/python3.10/site-packages:/root/ws_moveit/install/srdfdom/local/lib/python3.10/dist-packages:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /root/ws_moveit/build/moveit_hybrid_planning

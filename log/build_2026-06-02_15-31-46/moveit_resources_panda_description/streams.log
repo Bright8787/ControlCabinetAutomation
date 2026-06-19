@@ -1,0 +1,64 @@
+[0.111s] Invoking command in '/root/ws_moveit/build/moveit_resources_panda_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/moveit_resources/panda_description -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_resources_panda_description
+[0.605s] -- The C compiler identification is GNU 11.4.0
+[0.605s] -- The CXX compiler identification is GNU 11.4.0
+[0.605s] -- Detecting C compiler ABI info
+[0.606s] -- Detecting C compiler ABI info - done
+[0.606s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.606s] -- Detecting C compile features
+[0.606s] -- Detecting C compile features - done
+[0.606s] -- Detecting CXX compiler ABI info
+[0.727s] -- Detecting CXX compiler ABI info - done
+[0.741s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.742s] -- Detecting CXX compile features
+[0.743s] -- Detecting CXX compile features - done
+[0.761s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.114s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.616s] -- Configuring done
+[1.628s] -- Generating done
+[1.633s] -- Build files have been written to: /root/ws_moveit/build/moveit_resources_panda_description
+[1.640s] Invoked command in '/root/ws_moveit/build/moveit_resources_panda_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/moveit_resources/panda_description -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/moveit_resources_panda_description
+[1.644s] Invoking command in '/root/ws_moveit/build/moveit_resources_panda_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/moveit_resources_panda_description -- -j12 -l12
+[1.758s] Invoked command in '/root/ws_moveit/build/moveit_resources_panda_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/moveit_resources_panda_description -- -j12 -l12
+[1.759s] Invoking command in '/root/ws_moveit/build/moveit_resources_panda_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/moveit_resources_panda_description
+[1.848s] -- Install configuration: ""
+[1.850s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/ament_index/resource_index/package_run_dependencies/moveit_resources_panda_description
+[1.852s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/ament_index/resource_index/parent_prefix_path/moveit_resources_panda_description
+[1.855s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/environment/ament_prefix_path.sh
+[1.855s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/environment/ament_prefix_path.dsv
+[1.856s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/environment/path.sh
+[1.856s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/environment/path.dsv
+[1.856s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/local_setup.bash
+[1.856s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/local_setup.sh
+[1.857s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/local_setup.zsh
+[1.857s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/local_setup.dsv
+[1.857s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/package.dsv
+[1.858s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/ament_index/resource_index/packages/moveit_resources_panda_description
+[1.859s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/cmake/moveit_resources_panda_descriptionConfig.cmake
+[1.859s] -- Installing: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/cmake/moveit_resources_panda_descriptionConfig-version.cmake
+[1.859s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/package.xml
+[1.859s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes
+[1.860s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual
+[1.861s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link1.dae
+[1.861s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link0.dae
+[1.863s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link2.dae
+[1.865s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link3.dae
+[1.866s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link4.dae
+[1.866s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link6.dae
+[1.867s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link7.dae
+[1.867s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/hand.dae
+[1.868s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/finger.dae
+[1.868s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/visual/link5.dae
+[1.869s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision
+[1.869s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link0.stl
+[1.870s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link4.stl
+[1.870s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link7.stl
+[1.870s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link1.stl
+[1.870s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/finger.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link5.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link3.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link6.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/hand.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/meshes/collision/link2.stl
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/urdf
+[1.871s] -- Up-to-date: /root/ws_moveit/install/moveit_resources_panda_description/share/moveit_resources_panda_description/urdf/panda.urdf
+[1.873s] Invoked command in '/root/ws_moveit/build/moveit_resources_panda_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/moveit_resources_panda_description

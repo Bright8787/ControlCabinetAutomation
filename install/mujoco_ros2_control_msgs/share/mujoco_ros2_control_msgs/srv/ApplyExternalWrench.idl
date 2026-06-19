@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from mujoco_ros2_control_msgs/srv/ApplyExternalWrench.srv
+// generated code does not contain a copyright notice
+
+#include "mujoco_ros2_control_msgs/msg/ExternalWrenchArray.idl"
+
+module mujoco_ros2_control_msgs {
+  module srv {
+    @verbatim (language="comment", text=
+      "Apply one or more external wrenches to named bodies in the MuJoCo simulation." "\n"
+      "" "\n"
+      "Each ExternalWrench in the array identifies its target body via" "\n"
+      "wrench.header.frame_id (must match the MJCF body name).  All wrenches" "\n"
+      "in a single call are validated atomically: if any body name is unknown" "\n"
+      "the entire request is rejected and nothing is applied." "\n"
+      "" "\n"
+      "The service call blocks until the longest wrench duration in the array" "\n"
+      "has elapsed, then returns the response.")
+    struct ApplyExternalWrench_Request {
+      @verbatim (language="comment", text=
+        "Array of wrenches to apply simultaneously.")
+      mujoco_ros2_control_msgs::msg::ExternalWrenchArray wrenches;
+    };
+    struct ApplyExternalWrench_Response {
+      @verbatim (language="comment", text=
+        "True if all wrenches were accepted and scheduled.")
+      boolean success;
+
+      @verbatim (language="comment", text=
+        "Human-readable status message (e.g. error description when success is false).")
+      string message;
+    };
+  };
+};

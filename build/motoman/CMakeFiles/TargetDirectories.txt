@@ -1,0 +1,8 @@
+/root/ws_moveit/build/motoman/CMakeFiles/uninstall.dir
+/root/ws_moveit/build/motoman/CMakeFiles/motoman_uninstall.dir
+/root/ws_moveit/build/motoman/CMakeFiles/test.dir
+/root/ws_moveit/build/motoman/CMakeFiles/edit_cache.dir
+/root/ws_moveit/build/motoman/CMakeFiles/rebuild_cache.dir
+/root/ws_moveit/build/motoman/CMakeFiles/list_install_components.dir
+/root/ws_moveit/build/motoman/CMakeFiles/install.dir
+/root/ws_moveit/build/motoman/CMakeFiles/install/local.dir

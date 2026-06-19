@@ -1,0 +1,27 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench__type_support.cpp.o.d"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench_array__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench_array__type_support.cpp.o.d"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/apply_external_wrench__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/apply_external_wrench__type_support.cpp.o.d"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/reset_world__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/reset_world__type_support.cpp.o.d"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/set_pause__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/set_pause__type_support.cpp.o.d"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/step_simulation__type_support.cpp.o"
+  "CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/step_simulation__type_support.cpp.o.d"
+  "libmujoco_ros2_control_msgs__rosidl_typesupport_c.pdb"
+  "libmujoco_ros2_control_msgs__rosidl_typesupport_c.so"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench__type_support.cpp"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/msg/external_wrench_array__type_support.cpp"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/apply_external_wrench__type_support.cpp"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/reset_world__type_support.cpp"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/set_pause__type_support.cpp"
+  "rosidl_typesupport_c/mujoco_ros2_control_msgs/srv/step_simulation__type_support.cpp"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/mujoco_ros2_control_msgs__rosidl_typesupport_c.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,86 @@
+[ 12%] Built target platform_ui_adapter
+[ 20%] Built target lodepng
+[ 37%] Built target gtest
+[ 37%] Built target gtest_main
+[ 45%] Built target ros2_control_node
+[ 45%] Built target ament_cmake_python_copy_mujoco_ros2_control
+[ 54%] Built target mujoco_simulate
+[ 75%] Built target mujoco_ros2_control
+[ 91%] Built target test_plugin
+[ 91%] Built target test_mujoco_simluation
+[100%] Built target test_headless_init
+running install_scripts
+running egg_info
+writing mujoco_ros2_control.egg-info/PKG-INFO
+writing dependency_links to mujoco_ros2_control.egg-info/dependency_links.txt
+writing top-level names to mujoco_ros2_control.egg-info/top_level.txt
+reading manifest file 'mujoco_ros2_control.egg-info/SOURCES.txt'
+writing manifest file 'mujoco_ros2_control.egg-info/SOURCES.txt'
+running egg_info
+writing mujoco_ros2_control.egg-info/PKG-INFO
+writing dependency_links to mujoco_ros2_control.egg-info/dependency_links.txt
+writing top-level names to mujoco_ros2_control.egg-info/top_level.txt
+reading manifest file 'mujoco_ros2_control.egg-info/SOURCES.txt'
+writing manifest file 'mujoco_ros2_control.egg-info/SOURCES.txt'
+[100%] Built target ament_cmake_python_build_mujoco_ros2_control_egg
+[100%] Built target ament_cmake_python_build_mujoco_ros2_control_scripts
+-- Install configuration: ""
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/liblodepng.a
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/libsimulate.a
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/libmujoco_ros2_control.so
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/mujoco_lidar.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/mujoco_simulation.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/data.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/mujoco_cameras.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/mujoco_system_interface.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/include/mujoco_ros2_control/utils.hpp
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/mujoco_ros2_control/ros2_control_node
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/mujoco_ros2_control/find_missing_inertias.py
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/mujoco_ros2_control/make_mjcf_from_robot_description.py
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/mujoco_ros2_control/robot_description_to_mjcf.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/resources
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/resources/scene.xml
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/resources/mujoco_logo.png
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/find_missing_inertias.py
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/make_mjcf_from_robot_description.py
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/robot_description_to_mjcf.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/requirements.txt
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/requirements.txt
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/mujoco_system_interface_plugin.xml
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/pythonpath.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/pythonpath.dsv
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control-0.0.3-py3.10.egg-info
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control-0.0.3-py3.10.egg-info/SOURCES.txt
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control-0.0.3-py3.10.egg-info/dependency_links.txt
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control-0.0.3-py3.10.egg-info/PKG-INFO
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control-0.0.3-py3.10.egg-info/top_level.txt
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/lib/mujoco_ros2_control/
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control/__init__.py
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control/urdf_to_mujoco_utils.py
+Listing '/root/ws_moveit/install/mujoco_ros2_control/local/lib/python3.10/dist-packages/mujoco_ros2_control'...
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/library_path.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/library_path.dsv
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/ament_index/resource_index/package_run_dependencies/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/ament_index/resource_index/parent_prefix_path/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/ament_prefix_path.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/ament_prefix_path.dsv
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/path.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/environment/path.dsv
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/local_setup.bash
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/local_setup.sh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/local_setup.zsh
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/local_setup.dsv
+-- Installing: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/package.dsv
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/ament_index/resource_index/packages/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/mujoco_ros2_control
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport-noconfig.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/mujoco_ros2_controlConfig.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/mujoco_ros2_controlConfig-version.cmake
+-- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/package.xml

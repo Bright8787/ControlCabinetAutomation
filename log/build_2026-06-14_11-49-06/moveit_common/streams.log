@@ -1,0 +1,23 @@
+[0.157s] Invoking command in '/root/ws_moveit/build/moveit_common': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/moveit_common -- -j12 -l12
+[0.549s] Invoked command in '/root/ws_moveit/build/moveit_common' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/moveit_common -- -j12 -l12
+[0.552s] Invoking command in '/root/ws_moveit/build/moveit_common': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/moveit_common
+[0.655s] -- Install configuration: "Release"
+[0.665s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/ament_index/resource_index/package_run_dependencies/moveit_common
+[0.665s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/ament_index/resource_index/parent_prefix_path/moveit_common
+[0.665s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/environment/ament_prefix_path.sh
+[0.665s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/environment/ament_prefix_path.dsv
+[0.665s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/environment/path.sh
+[0.666s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/environment/path.dsv
+[0.674s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/local_setup.bash
+[0.674s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/local_setup.sh
+[0.675s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/local_setup.zsh
+[0.675s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/local_setup.dsv
+[0.676s] -- Installing: /root/ws_moveit/install/moveit_common/share/moveit_common/package.dsv
+[0.676s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/ament_index/resource_index/packages/moveit_common
+[0.676s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/cmake/moveit_common-extras.cmake
+[0.676s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/cmake/moveit_commonConfig.cmake
+[0.676s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/cmake/moveit_commonConfig-version.cmake
+[0.677s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/package.xml
+[0.677s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/cmake
+[0.677s] -- Up-to-date: /root/ws_moveit/install/moveit_common/share/moveit_common/cmake/moveit_package.cmake
+[0.743s] Invoked command in '/root/ws_moveit/build/moveit_common' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/moveit_common

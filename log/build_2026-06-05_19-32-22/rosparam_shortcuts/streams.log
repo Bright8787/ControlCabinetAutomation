@@ -1,0 +1,80 @@
+[0.419s] Invoking command in '/root/ws_moveit/build/rosparam_shortcuts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/rosparam_shortcuts -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/rosparam_shortcuts
+[0.509s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.730s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[0.736s] -- Found geometry_msgs: 4.9.1 (/opt/ros/humble/share/geometry_msgs/cmake)
+[0.789s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.794s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.805s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.846s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.890s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.040s] -- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+[1.074s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.089s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.443s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.584s] -- Found tf2_eigen: 0.25.20 (/opt/ros/humble/share/tf2_eigen/cmake)
+[1.931s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.931s] -- Found ament_cmake_gtest: 1.3.14 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+[1.932s] -- Found ros_testing: 0.4.0 (/opt/ros/humble/share/ros_testing/cmake)
+[1.933s] -- Found launch_testing_ament_cmake: 1.0.14 (/opt/ros/humble/share/launch_testing_ament_cmake/cmake)
+[1.936s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[2.004s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[2.005s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[2.005s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[2.152s] -- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[2.218s] -- Added test 'copyright' to check source files copyright and LICENSE
+[2.228s] -- Added test 'lint_cmake' to check CMake code style
+[2.232s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[2.233s] -- Added test 'xmllint' to check XML markup files
+[2.237s] -- Configuring done
+[2.337s] -- Generating done
+[2.344s] -- Build files have been written to: /root/ws_moveit/build/rosparam_shortcuts
+[2.529s] Invoked command in '/root/ws_moveit/build/rosparam_shortcuts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake /root/ws_moveit/src/rosparam_shortcuts -DCMAKE_INSTALL_PREFIX=/root/ws_moveit/install/rosparam_shortcuts
+[2.530s] Invoking command in '/root/ws_moveit/build/rosparam_shortcuts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/rosparam_shortcuts -- -j12 -l12
+[2.660s] [35m[1mConsolidate compiler generated dependencies of target gtest_main[0m
+[2.664s] [35m[1mConsolidate compiler generated dependencies of target gtest[0m
+[2.669s] [35m[1mConsolidate compiler generated dependencies of target rosparam_shortcuts[0m
+[2.712s] [ 15%] Built target gtest
+[2.714s] [ 30%] Built target gtest_main
+[2.838s] [ 53%] Built target rosparam_shortcuts
+[2.897s] [35m[1mConsolidate compiler generated dependencies of target test_node_parameters[0m
+[2.897s] [35m[1mConsolidate compiler generated dependencies of target rosparam_shortcuts_node_parameters_example[0m
+[2.898s] [35m[1mConsolidate compiler generated dependencies of target rosparam_shortcuts_example[0m
+[2.964s] [ 69%] Built target rosparam_shortcuts_example
+[2.964s] [ 84%] Built target rosparam_shortcuts_node_parameters_example
+[2.984s] [100%] Built target test_node_parameters
+[3.016s] Invoked command in '/root/ws_moveit/build/rosparam_shortcuts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/rosparam_shortcuts -- -j12 -l12
+[3.018s] Invoking command in '/root/ws_moveit/build/rosparam_shortcuts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/rosparam_shortcuts
+[3.113s] -- Install configuration: "Release"
+[3.114s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/lib/librosparam_shortcuts.so
+[3.114s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/lib/rosparam_shortcuts/example
+[3.114s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/lib/rosparam_shortcuts/node_parameters_example
+[3.118s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/include
+[3.119s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/include/rosparam_shortcuts
+[3.122s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/include/rosparam_shortcuts/node_parameters.h
+[3.123s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/include/rosparam_shortcuts/rosparam_shortcuts.h
+[3.124s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/launch
+[3.124s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/launch/example.launch.py
+[3.124s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/config
+[3.124s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/config/example.yaml
+[3.125s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/library_path.sh
+[3.125s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/library_path.dsv
+[3.125s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/package_run_dependencies/rosparam_shortcuts
+[3.125s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/parent_prefix_path/rosparam_shortcuts
+[3.126s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/ament_prefix_path.sh
+[3.126s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/ament_prefix_path.dsv
+[3.126s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/path.sh
+[3.127s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/path.dsv
+[3.127s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.bash
+[3.127s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.sh
+[3.127s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.zsh
+[3.127s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.dsv
+[3.127s] -- Installing: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/package.dsv
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/packages/rosparam_shortcuts
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport.cmake
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport-release.cmake
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/ament_cmake_export_targets-extras.cmake
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/ament_cmake_export_dependencies-extras.cmake
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/rosparam_shortcutsConfig.cmake
+[3.128s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/rosparam_shortcutsConfig-version.cmake
+[3.129s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/package.xml
+[3.130s] Invoked command in '/root/ws_moveit/build/rosparam_shortcuts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/rosparam_shortcuts

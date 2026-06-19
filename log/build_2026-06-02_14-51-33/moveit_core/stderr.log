@@ -1,0 +1,12 @@
+gmake[2]: *** [robot_state/CMakeFiles/moveit_robot_state.dir/build.make:90: robot_state/CMakeFiles/moveit_robot_state.dir/src/conversions.cpp.o] Interrupt
+gmake[2]: *** [utils/CMakeFiles/moveit_test_utils.dir/build.make:76: utils/CMakeFiles/moveit_test_utils.dir/src/robot_model_test_utils.cpp.o] Interrupt
+gmake[2]: *** [online_signal_smoothing/CMakeFiles/moveit_butterworth_filter.dir/build.make:76: online_signal_smoothing/CMakeFiles/moveit_butterworth_filter.dir/src/butterworth_filter.cpp.o] Interrupt
+gmake[2]: *** [robot_state/CMakeFiles/moveit_robot_state.dir/build.make:104: robot_state/CMakeFiles/moveit_robot_state.dir/src/robot_state.cpp.o] Interrupt
+gmake[2]: *** [robot_state/CMakeFiles/moveit_robot_state.dir/build.make:118: robot_state/CMakeFiles/moveit_robot_state.dir/src/cartesian_interpolator.cpp.o] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:2130: utils/CMakeFiles/moveit_test_utils.dir/all] Interrupt
+gmake[2]: *** [robot_state/CMakeFiles/moveit_robot_state.dir/build.make:76: robot_state/CMakeFiles/moveit_robot_state.dir/src/attached_body.cpp.o] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:1653: robot_state/CMakeFiles/moveit_robot_state.dir/all] Interrupt
+gmake[1]: *** wait: No child processes.  Stop.
+gmake[1]: *** Waiting for unfinished jobs....
+gmake[1]: *** wait: No child processes.  Stop.
+gmake: *** [Makefile:146: all] Error 2
