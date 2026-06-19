@@ -424,7 +424,7 @@ CMakeFiles/trajectory_generation_common.dir/src/trajectory_functions.cpp.o: \
  /usr/include/c++/11/backward/auto_ptr.h \
  /usr/include/c++/11/pstl/glue_memory_defs.h \
  /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
  /usr/include/c++/11/map /usr/include/c++/11/bits/stl_tree.h \
  /usr/include/c++/11/bits/stl_map.h \
  /usr/include/c++/11/bits/stl_multimap.h /usr/include/tinyxml2.h \
@@ -442,7 +442,7 @@ CMakeFiles/trajectory_generation_common.dir/src/trajectory_functions.cpp.o: \
  /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
  /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
  /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \

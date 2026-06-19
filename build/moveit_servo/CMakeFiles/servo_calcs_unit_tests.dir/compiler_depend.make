@@ -338,8 +338,8 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
   /opt/ros/humble/src/gtest_vendor/include/gtest/gtest-typed-test.h \
   /opt/ros/humble/src/gtest_vendor/include/gtest/gtest_pred_impl.h \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
@@ -390,7 +390,7 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
   /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
@@ -2201,8 +2201,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
 
-/usr/include/boost/mpl/key_type_fwd.hpp:
-
 /usr/include/boost/mpl/count_fwd.hpp:
 
 /usr/include/boost/mpl/has_key_fwd.hpp:
@@ -3529,6 +3527,18 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 
 /opt/ros/humble/include/rmw/rmw/get_topic_names_and_types.h:
 
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
+/usr/include/boost/type_traits/is_member_function_pointer.hpp:
+
+/usr/include/c++/11/bits/uniform_int_dist.h:
+
+/usr/include/boost/mpl/next_prior.hpp:
+
+/usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
+
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
 /usr/include/c++/11/bits/std_mutex.h:
@@ -3605,13 +3615,15 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
+/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+
 /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h:
 
 /usr/include/c++/11/bits/stl_map.h:
 
 /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_runtime_cpp/message_initialization.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /usr/include/boost/utility/declval.hpp:
 
@@ -4103,8 +4115,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 
 /usr/include/c++/11/bits/sstream.tcc:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /usr/include/c++/11/tr1/poly_hermite.tcc:
 
 /usr/include/c++/11/bits/memoryfwd.h:
@@ -4114,6 +4124,8 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/list_parameters_result__builder.hpp:
 
 /usr/include/asm-generic/posix_types.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h:
 
@@ -4368,10 +4380,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__traits.hpp:
 
 /opt/ros/humble/include/rcl/rcl/allocator.h:
-
-/opt/ros/humble/include/rcpputils/rcpputils/thread_safety_annotations.hpp:
-
-/usr/include/c++/11/bits/atomic_base.h:
 
 /usr/include/features.h:
 
@@ -4693,8 +4701,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
-
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
 /usr/include/c++/11/ext/aligned_buffer.h:
@@ -4846,14 +4852,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 /usr/include/c++/11/pstl/glue_algorithm_defs.h:
 
 /usr/include/c++/11/stdexcept:
-
-/usr/include/boost/type_traits/is_member_function_pointer.hpp:
-
-/usr/include/c++/11/bits/uniform_int_dist.h:
-
-/usr/include/boost/mpl/next_prior.hpp:
-
-/usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
@@ -5102,8 +5100,6 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 /usr/include/eigen3/Eigen/src/Core/util/MKL_support.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 
@@ -6038,6 +6034,10 @@ CMakeFiles/servo_calcs_unit_tests.dir/test/servo_calcs_unit_tests.cpp.o: /root/w
 /usr/include/boost/mpl/aux_/preprocessed/gcc/full_lambda.hpp:
 
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/topic_statistics_collector.hpp:
+
+/usr/include/c++/11/bits/atomic_base.h:
+
+/opt/ros/humble/include/rcpputils/rcpputils/thread_safety_annotations.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/ArithmeticSequence.h:
 

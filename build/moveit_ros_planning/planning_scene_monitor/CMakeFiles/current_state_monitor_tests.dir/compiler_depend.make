@@ -1486,7 +1486,7 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
   /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
   /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /opt/ros/humble/include/urdf/urdf/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
@@ -1501,7 +1501,7 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1783,8 +1783,10 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__builder.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp:
 
@@ -2066,8 +2068,6 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose__type_support.hpp:
 
 /opt/ros/humble/include/urdf/urdf/visibility_control.hpp:
@@ -2089,6 +2089,8 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
 /usr/include/eigen3/Eigen/src/plugins/MatrixCwiseUnaryOps.h:
 
 /usr/include/tinyxml2.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h:
 
@@ -3724,8 +3726,6 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
 
 /usr/include/boost/mpl/aux_/config/pp_counter.hpp:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
@@ -5166,6 +5166,8 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
 
 /usr/include/boost/parameter/aux_/tagged_argument_fwd.hpp:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /usr/include/boost/mpl/key_type_fwd.hpp:
 
 /usr/include/boost/type_traits/is_destructible.hpp:
@@ -5329,8 +5331,6 @@ planning_scene_monitor/CMakeFiles/current_state_monitor_tests.dir/test/current_s
 /usr/include/boost/preprocessor/control/while.hpp:
 
 /opt/ros/humble/include/rmw/rmw/events_statuses/requested_deadline_missed.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
 
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 

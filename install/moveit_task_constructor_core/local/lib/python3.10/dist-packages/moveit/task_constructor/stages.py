@@ -1,3 +1,1 @@
-from pymoveit_mtc.stages import *
-
-__doc__ = "Provides wrappers for :doc:`stage C++ classes <pymoveit_mtc.stages>`."
+/root/ws_moveit/src/moveit_task_constructor/core/python/moveit/task_constructor/stages.py

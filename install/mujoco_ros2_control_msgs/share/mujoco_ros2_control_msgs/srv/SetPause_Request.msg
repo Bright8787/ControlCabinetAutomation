@@ -1,1 +1,1 @@
-bool paused
+/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_cmake/srv/SetPause_Request.msg

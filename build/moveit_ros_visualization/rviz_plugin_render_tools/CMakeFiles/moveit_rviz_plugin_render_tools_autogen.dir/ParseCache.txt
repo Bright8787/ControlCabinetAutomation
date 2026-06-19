@@ -366,8 +366,8 @@
  mdp:/opt/ros/humble/include/tracetools/tracetools/tracetools.h
  mdp:/opt/ros/humble/include/tracetools/tracetools/utils.hpp
  mdp:/opt/ros/humble/include/tracetools/tracetools/visibility_control.hpp
- mdp:/root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h
- mdp:/root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h
+ mdp:/root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h
+ mdp:/root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h
  mdp:/usr/include/alloca.h
  mdp:/usr/include/asm-generic/errno-base.h
  mdp:/usr/include/asm-generic/errno.h

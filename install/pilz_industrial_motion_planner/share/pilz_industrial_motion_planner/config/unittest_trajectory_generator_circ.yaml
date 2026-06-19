@@ -1,7 +1,1 @@
-planning_group : "manipulator"
-target_link : "prbt_tcp"
-cartesian_position_tolerance : 1.0e-3
-angular_acc_tolerance : 1.0e-3
-rot_axis_norm_tolerance : 1.0e-6
-acceleration_tolerance : 1.0e-3
-other_tolerance : 1.0e-6
+/root/ws_moveit/src/moveit2/moveit_planners/pilz_industrial_motion_planner/test/unit_tests/config/unittest_trajectory_generator_circ.yaml

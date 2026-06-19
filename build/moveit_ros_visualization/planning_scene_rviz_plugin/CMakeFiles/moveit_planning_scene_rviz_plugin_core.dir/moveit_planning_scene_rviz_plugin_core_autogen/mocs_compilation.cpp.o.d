@@ -808,9 +808,9 @@ planning_scene_rviz_plugin/CMakeFiles/moveit_planning_scene_rviz_plugin_core.dir
  /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
  /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
  /usr/include/tinyxml2.h /usr/include/c++/11/climits \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
  /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \

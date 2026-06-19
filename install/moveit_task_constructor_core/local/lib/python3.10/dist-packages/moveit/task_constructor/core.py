@@ -1,3 +1,1 @@
-from pymoveit_mtc.core import *
-
-__doc__ = "Provides wrappers for :doc:`core C++ classes <pymoveit_mtc.core>`."
+/root/ws_moveit/src/moveit_task_constructor/core/python/moveit/task_constructor/core.py

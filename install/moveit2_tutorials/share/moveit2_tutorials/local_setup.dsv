@@ -1,2 +1,1 @@
-source;share/moveit2_tutorials/environment/ament_prefix_path.sh
-source;share/moveit2_tutorials/environment/path.sh
+/root/ws_moveit/build/moveit2_tutorials/ament_cmake_environment_hooks/local_setup.dsv

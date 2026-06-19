@@ -1,0 +1,40 @@
+[0.425s] Invoking command in '/root/ws_moveit/build/rosparam_shortcuts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/rosparam_shortcuts -- -j12 -l12
+[0.692s] [ 23%] Built target rosparam_shortcuts
+[0.693s] [ 38%] Built target gtest_main
+[0.693s] [ 53%] Built target gtest
+[0.759s] [ 69%] Built target rosparam_shortcuts_example
+[0.774s] [ 84%] Built target rosparam_shortcuts_node_parameters_example
+[0.781s] [100%] Built target test_node_parameters
+[1.108s] Invoked command in '/root/ws_moveit/build/rosparam_shortcuts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/rosparam_shortcuts -- -j12 -l12
+[1.109s] Invoking command in '/root/ws_moveit/build/rosparam_shortcuts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/rosparam_shortcuts
+[1.125s] -- Install configuration: ""
+[1.125s] -- Execute custom install script
+[1.126s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/lib/rosparam_shortcuts/example
+[1.127s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/lib/rosparam_shortcuts/node_parameters_example
+[1.127s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/include/rosparam_shortcuts/node_parameters.h
+[1.128s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/include/rosparam_shortcuts/rosparam_shortcuts.h
+[1.128s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/launch/example.launch.py
+[1.128s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/config/example.yaml
+[1.129s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/library_path.sh
+[1.130s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/library_path.dsv
+[1.131s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/package_run_dependencies/rosparam_shortcuts
+[1.132s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/parent_prefix_path/rosparam_shortcuts
+[1.132s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/ament_prefix_path.sh
+[1.133s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/ament_prefix_path.dsv
+[1.134s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/path.sh
+[1.135s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/environment/path.dsv
+[1.136s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.bash
+[1.136s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.sh
+[1.137s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.zsh
+[1.137s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/local_setup.dsv
+[1.138s] -- Symlinking: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/package.dsv
+[1.141s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/ament_index/resource_index/packages/rosparam_shortcuts
+[1.142s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/ament_cmake_export_targets-extras.cmake
+[1.143s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.143s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/rosparam_shortcutsConfig.cmake
+[1.143s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/rosparam_shortcutsConfig-version.cmake
+[1.144s] -- Up-to-date symlink: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/package.xml
+[1.144s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/lib/librosparam_shortcuts.so
+[1.145s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport.cmake
+[1.145s] -- Up-to-date: /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport-noconfig.cmake
+[1.237s] Invoked command in '/root/ws_moveit/build/rosparam_shortcuts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/rosparam_shortcuts

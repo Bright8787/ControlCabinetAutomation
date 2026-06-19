@@ -1,7 +1,1 @@
-setup.py
-mujoco_ros2_control/__init__.py
-mujoco_ros2_control/urdf_to_mujoco_utils.py
-mujoco_ros2_control.egg-info/PKG-INFO
-mujoco_ros2_control.egg-info/SOURCES.txt
-mujoco_ros2_control.egg-info/dependency_links.txt
-mujoco_ros2_control.egg-info/top_level.txt
+/root/ws_moveit/build/mujoco_ros2_control/ament_cmake_python/mujoco_ros2_control/mujoco_ros2_control.egg-info/SOURCES.txt

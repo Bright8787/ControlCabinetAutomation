@@ -572,7 +572,7 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
   /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
   /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /opt/ros/humble/include/urdf/urdf/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
@@ -588,7 +588,7 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1180,7 +1180,7 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
   /opt/ros/humble/include/shape_msgs/shape_msgs/msg/detail/plane__traits.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/robot_state__type_support.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_planners/ompl/ompl_interface/include/moveit/ompl_interface/parameterization/joint_space/constrained_planning_state_space.h \
   /root/ws_moveit/src/moveit2/moveit_planners/ompl/ompl_interface/include/moveit/ompl_interface/parameterization/model_based_state_space.h \
   /opt/ros/humble/include/ompl-1.7/ompl/base/StateSpace.h \
@@ -1707,6 +1707,8 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
 
 /root/ws_moveit/src/moveit2/moveit_planners/ompl/ompl_interface/include/moveit/ompl_interface/parameterization/joint_space/constrained_planning_state_space.h:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
+
 /opt/ros/humble/include/shape_msgs/shape_msgs/msg/detail/plane__traits.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point32__traits.hpp:
@@ -1812,6 +1814,8 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
 /usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /usr/include/eigen3/Eigen/src/Core/Reverse.h:
 
@@ -2887,6 +2891,10 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__traits.hpp:
 
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
 /usr/include/x86_64-linux-gnu/bits/stat.h:
 
 /opt/ros/humble/include/geometric_shapes/geometric_shapes/check_isometry.h:
@@ -3279,11 +3287,7 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
 
 /opt/ros/humble/include/statistics_msgs/statistics_msgs/msg/detail/metrics_message__type_support.hpp:
 
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /opt/ros/humble/include/urdf/urdf/model.h:
 
@@ -3301,11 +3305,7 @@ ompl_interface/CMakeFiles/test_constrained_planning_state_space.dir/test/test_co
 
 /opt/ros/humble/include/rmw/rmw/events_statuses/incompatible_qos.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
 
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 

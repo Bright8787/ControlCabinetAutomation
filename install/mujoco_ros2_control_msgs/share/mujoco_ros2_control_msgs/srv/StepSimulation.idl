@@ -1,17 +1,1 @@
-// generated from rosidl_adapter/resource/srv.idl.em
-// with input from mujoco_ros2_control_msgs/srv/StepSimulation.srv
-// generated code does not contain a copyright notice
-
-
-module mujoco_ros2_control_msgs {
-  module srv {
-    struct StepSimulation_Request {
-      uint32 steps;
-    };
-    struct StepSimulation_Response {
-      boolean success;
-
-      string message;
-    };
-  };
-};
+/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs/srv/StepSimulation.idl

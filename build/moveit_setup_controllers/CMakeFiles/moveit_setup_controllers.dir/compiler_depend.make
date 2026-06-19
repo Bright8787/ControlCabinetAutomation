@@ -721,8 +721,8 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_con
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1350,7 +1350,7 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_con
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
@@ -2561,8 +2561,8 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_con
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -3228,7 +3228,7 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_con
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controller_edit_widget.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox \
@@ -4298,8 +4298,8 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_urd
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -4968,7 +4968,7 @@ CMakeFiles/moveit_setup_controllers.dir/include/moveit_setup_controllers/moc_urd
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTextEdit \
@@ -5706,8 +5706,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/control_xacro_config.cpp.o: /root/ws
   /root/ws_moveit/install/moveit_setup_framework/include/moveit_setup_framework/data/srdf_config.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -6335,7 +6335,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/control_xacro_config.cpp.o: /root/ws
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /opt/ros/humble/include/pluginlib/pluginlib/class_list_macros.hpp
 
 CMakeFiles/moveit_setup_controllers.dir/src/controller_edit_widget.cpp.o: /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/src/controller_edit_widget.cpp \
@@ -7187,8 +7187,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/controller_edit_widget.cpp.o: /root/
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -7816,7 +7816,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/controller_edit_widget.cpp.o: /root/
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h
@@ -8540,8 +8540,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers.cpp.o: /root/ws_moveit/s
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -9169,7 +9169,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers.cpp.o: /root/ws_moveit/s
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp
 
 CMakeFiles/moveit_setup_controllers.dir/src/controllers_config.cpp.o: /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/src/controllers_config.cpp \
@@ -9890,8 +9890,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers_config.cpp.o: /root/ws_m
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -10519,7 +10519,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers_config.cpp.o: /root/ws_m
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
 CMakeFiles/moveit_setup_controllers.dir/src/controllers_widget.cpp.o: /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/src/controllers_widget.cpp \
   /usr/include/stdc-predef.h \
@@ -11616,8 +11616,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers_widget.cpp.o: /root/ws_m
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -12283,7 +12283,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/controllers_widget.cpp.o: /root/ws_m
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controller_edit_widget.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox \
@@ -13756,8 +13756,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/moveit_controllers_config.cpp.o: /ro
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -14385,7 +14385,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/moveit_controllers_config.cpp.o: /ro
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /opt/ros/humble/include/pluginlib/pluginlib/class_list_macros.hpp
 
 CMakeFiles/moveit_setup_controllers.dir/src/moveit_controllers_widget.cpp.o: /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/src/moveit_controllers_widget.cpp \
@@ -15483,8 +15483,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/moveit_controllers_widget.cpp.o: /ro
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -16150,7 +16150,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/moveit_controllers_widget.cpp.o: /ro
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controller_edit_widget.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox \
@@ -16884,8 +16884,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/ros2_controllers_config.cpp.o: /root
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -17513,7 +17513,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/ros2_controllers_config.cpp.o: /root
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/control_xacro_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/modified_urdf_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/included_xacro_config.hpp \
@@ -18614,8 +18614,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/ros2_controllers_widget.cpp.o: /root
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -19281,7 +19281,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/ros2_controllers_widget.cpp.o: /root
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controllers_config.hpp \
   /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/include/moveit_setup_controllers/controller_edit_widget.hpp \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox \
@@ -20021,8 +20021,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/urdf_modifications.cpp.o: /root/ws_m
   /root/ws_moveit/install/moveit_setup_framework/include/moveit_setup_framework/data/srdf_config.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -20650,7 +20650,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/urdf_modifications.cpp.o: /root/ws_m
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
 CMakeFiles/moveit_setup_controllers.dir/src/urdf_modifications_widget.cpp.o: /root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_controllers/src/urdf_modifications_widget.cpp \
   /usr/include/stdc-predef.h \
@@ -21710,8 +21710,8 @@ CMakeFiles/moveit_setup_controllers.dir/src/urdf_modifications_widget.cpp.o: /ro
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -22380,7 +22380,7 @@ CMakeFiles/moveit_setup_controllers.dir/src/urdf_modifications_widget.cpp.o: /ro
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTextEdit \
@@ -22762,8 +22762,6 @@ include/moveit_setup_controllers/moc_urdf_modifications_widget.cpp:
 
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector3.h:
 
-/opt/ros/humble/include/rviz_common/rviz_common/render_panel.hpp:
-
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFormLayout:
 
 /root/ws_moveit/install/moveit_setup_framework/include/moveit_setup_framework/qt/rviz_panel.hpp:
@@ -22935,6 +22933,10 @@ include/moveit_setup_controllers/moc_controllers_widget.cpp:
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h:
+
+/opt/ros/humble/include/rviz_common/rviz_common/render_panel.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h:
 
@@ -23349,6 +23351,10 @@ include/moveit_setup_controllers/moc_controllers_widget.cpp:
 /usr/include/eigen3/Eigen/src/Core/ConditionEstimator.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/message_info.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/subscription_base.hpp:
 
@@ -23998,6 +24004,8 @@ include/moveit_setup_controllers/moc_controllers_widget.cpp:
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
 
 /usr/include/c++/11/bits/regex_scanner.tcc:
@@ -24253,8 +24261,6 @@ include/moveit_setup_controllers/moc_controller_edit_widget.cpp:
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
 
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
@@ -25150,6 +25156,8 @@ moveit_setup_controllers_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/11/fstream:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreAny.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__type_support.hpp:
@@ -25224,12 +25232,6 @@ moveit_setup_controllers_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/11/bits/stl_stack.h:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /usr/include/c++/11/bits/regex_constants.h:
 
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreHardwareVertexBuffer.h:
@@ -25277,8 +25279,6 @@ moveit_setup_controllers_autogen/mocs_compilation.cpp:
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 

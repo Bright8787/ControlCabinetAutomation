@@ -52,7 +52,3 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   include("/root/ws_moveit/build/pilz_industrial_motion_planner/test/integration_tests/cmake_install.cmake")
 endif()
 
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/pilz_industrial_motion_planner" TYPE DIRECTORY FILES "/root/ws_moveit/src/moveit2/moveit_planners/pilz_industrial_motion_planner/test/test_data")
-endif()
-

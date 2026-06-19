@@ -724,8 +724,8 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1353,7 +1353,7 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp \
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h \
   /root/ws_moveit/install/moveit_setup_srdf_plugins/include/moveit_setup_srdf_plugins/compute_default_collisions.hpp \
   /usr/include/boost/thread/thread.hpp \
   /usr/include/boost/thread/thread_only.hpp \
@@ -2539,6 +2539,8 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
 
 /usr/include/boost/date_time/filetime_functions.hpp:
 
+/usr/include/boost/thread/xtime.hpp:
+
 /usr/include/boost/thread/pthread/mutex.hpp:
 
 /usr/include/boost/type_traits/common_type.hpp:
@@ -2885,8 +2887,6 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
 
 /usr/include/boost/date_time/constrained_value.hpp:
 
-/usr/include/boost/date_time/gregorian/greg_weekday.hpp:
-
 /usr/include/boost/date_time/gregorian/greg_calendar.hpp:
 
 /usr/include/boost/preprocessor/repetition/for.hpp:
@@ -3060,6 +3060,8 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
 /usr/include/boost/thread/pthread/thread_data.hpp:
 
 /usr/include/boost/thread/thread_only.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h:
 
@@ -3494,6 +3496,10 @@ CMakeFiles/moveit_setup_assistant_updater.dir/src/collisions_updater.cpp.o: /roo
 /usr/include/boost/thread/pthread/shared_mutex.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/message_info.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 
 /usr/include/boost/config/no_tr1/complex.hpp:
 
@@ -4651,6 +4657,10 @@ moveit_setup_assistant_updater_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
 
+/usr/include/boost/date_time/gregorian/greg_weekday.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /usr/include/boost/mpl/next_prior.hpp:
 
 /usr/include/boost/predef/compiler/llvm.h:
@@ -5123,8 +5133,6 @@ moveit_setup_assistant_updater_autogen/mocs_compilation.cpp:
 
 /opt/ros/humble/include/rcl/rcl/types.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
-
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h:
@@ -5501,6 +5509,8 @@ moveit_setup_assistant_updater_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/11/fstream:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__type_support.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h:
@@ -5579,12 +5589,6 @@ moveit_setup_assistant_updater_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/11/bits/stl_stack.h:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /usr/include/c++/11/bits/regex_constants.h:
 
 /usr/include/c++/11/bits/regex_automaton.h:
@@ -5636,10 +5640,6 @@ moveit_setup_assistant_updater_autogen/mocs_compilation.cpp:
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h:
-
-/usr/include/boost/thread/xtime.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 

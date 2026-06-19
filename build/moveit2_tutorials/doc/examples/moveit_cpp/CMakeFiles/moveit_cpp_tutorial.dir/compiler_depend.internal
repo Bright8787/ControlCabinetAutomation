@@ -779,7 +779,7 @@ doc/examples/moveit_cpp/CMakeFiles/moveit_cpp_tutorial.dir/src/moveit_cpp_tutori
  /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h
  /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h
  /usr/include/tinyxml2.h
  /usr/include/c++/11/climits
  /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h
@@ -804,7 +804,7 @@ doc/examples/moveit_cpp/CMakeFiles/moveit_cpp_tutorial.dir/src/moveit_cpp_tutori
  /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h
  /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h
  /opt/ros/humble/include/urdf/urdf/visibility_control.hpp
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h
  /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp
@@ -2003,7 +2003,7 @@ doc/examples/moveit_cpp/CMakeFiles/moveit_cpp_tutorial.dir/src/moveit_cpp_tutori
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__functions.h
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/rosidl_generator_c__visibility_control.h
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__type_support.h
- /root/ws_moveit/install/moveit_visual_tools/include/moveit_visual_tools/moveit_visual_tools.h
+ /root/ws_moveit/src/moveit_visual_tools/include/moveit_visual_tools/moveit_visual_tools.h
  /opt/ros/humble/include/rviz_visual_tools/rviz_visual_tools.hpp
  /opt/ros/humble/include/rviz_visual_tools/remote_control.hpp
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/joy.hpp

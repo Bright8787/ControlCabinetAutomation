@@ -1,7 +1,7 @@
 /root/ws_moveit/build/moveit_task_constructor_visualization/motion_planning_tasks/src/motion_planning_tasks_rviz_plugin_autogen/EWIEGA46WW/moc_meta_task_list_model.cpp: /root/ws_moveit/src/moveit_task_constructor/visualization/motion_planning_tasks/src/meta_task_list_model.h \
   /root/ws_moveit/build/moveit_task_constructor_visualization/motion_planning_tasks/src/motion_planning_tasks_rviz_plugin_autogen/moc_predefs.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/src/moveit_task_constructor/visualization/motion_planning_tasks/utils/tree_merge_proxy_model.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \

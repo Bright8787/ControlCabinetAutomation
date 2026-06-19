@@ -426,8 +426,8 @@
   /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreStdHeaders.h \
   /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector.h \
   /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector3.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/src/moveit2/moveit_ros/visualization/rviz_plugin_render_tools/include/moveit/rviz_plugin_render_tools/trajectory_visualization.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \

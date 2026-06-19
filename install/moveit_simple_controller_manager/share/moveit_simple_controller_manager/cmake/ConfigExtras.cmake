@@ -1,3 +1,1 @@
-# Extras module needed for dependencies to find boost components
-
-find_package(Boost REQUIRED thread)
+/root/ws_moveit/src/moveit2/moveit_plugins/moveit_simple_controller_manager/ConfigExtras.cmake

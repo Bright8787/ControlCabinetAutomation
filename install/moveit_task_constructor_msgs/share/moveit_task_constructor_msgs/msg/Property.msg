@@ -1,4 +1,1 @@
-string name
-string description
-string type
-string value
+/root/ws_moveit/src/moveit_task_constructor/msgs/msg/Property.msg

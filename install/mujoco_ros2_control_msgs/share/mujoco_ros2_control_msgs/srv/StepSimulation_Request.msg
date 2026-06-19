@@ -1,1 +1,1 @@
-uint32 steps
+/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_cmake/srv/StepSimulation_Request.msg

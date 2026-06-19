@@ -1220,7 +1220,7 @@ CMakeFiles/moveit_warehouse_import_from_text.dir/src/import_from_text.cpp.o: /ro
   /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
@@ -1245,7 +1245,7 @@ CMakeFiles/moveit_warehouse_import_from_text.dir/src/import_from_text.cpp.o: /ro
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2453,8 +2453,6 @@ CMakeFiles/moveit_warehouse_import_from_text.dir/src/import_from_text.cpp.o: /ro
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
 
-/usr/include/boost/mpl/key_type_fwd.hpp:
-
 /usr/include/boost/range/functions.hpp:
 
 /usr/include/boost/mpl/count_fwd.hpp:
@@ -3339,7 +3337,9 @@ CMakeFiles/moveit_warehouse_import_from_text.dir/src/import_from_text.cpp.o: /ro
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
@@ -3378,6 +3378,8 @@ CMakeFiles/moveit_warehouse_import_from_text.dir/src/import_from_text.cpp.o: /ro
 /usr/include/eigen3/Eigen/src/plugins/MatrixCwiseUnaryOps.h:
 
 /usr/include/tinyxml2.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h:
 
@@ -5110,8 +5112,6 @@ moveit_warehouse_export.h:
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h:
 
 /usr/include/c++/11/cstdio:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 

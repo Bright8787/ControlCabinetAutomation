@@ -1,7 +1,7 @@
 /root/ws_moveit/build/srdfdom/CMakeFiles/uninstall.dir
 /root/ws_moveit/build/srdfdom/CMakeFiles/srdfdom_uninstall.dir
 /root/ws_moveit/build/srdfdom/CMakeFiles/srdfdom.dir
-/root/ws_moveit/build/srdfdom/CMakeFiles/ament_cmake_python_copy_srdfdom.dir
+/root/ws_moveit/build/srdfdom/CMakeFiles/ament_cmake_python_symlink_srdfdom.dir
 /root/ws_moveit/build/srdfdom/CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir
 /root/ws_moveit/build/srdfdom/CMakeFiles/test_cpp_C.dir
 /root/ws_moveit/build/srdfdom/CMakeFiles/test_cpp_nl_NL.UTF-8.dir

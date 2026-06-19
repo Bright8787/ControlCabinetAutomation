@@ -430,8 +430,8 @@
  mdp:/opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreStdHeaders.h
  mdp:/opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector.h
  mdp:/opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector3.h
- mdp:/root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h
- mdp:/root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h
+ mdp:/root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h
+ mdp:/root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h
  mdp:/root/ws_moveit/src/moveit2/moveit_ros/visualization/rviz_plugin_render_tools/include/moveit/rviz_plugin_render_tools/trajectory_visualization.h
  mdp:/usr/include/alloca.h
  mdp:/usr/include/asm-generic/errno-base.h

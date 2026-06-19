@@ -895,10 +895,10 @@ planning_scene_rviz_plugin/CMakeFiles/moveit_planning_scene_rviz_plugin.dir/src/
   /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2229,8 +2229,6 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_core_export.h:
 /usr/include/boost/mpl/at_fwd.hpp:
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
-
-/usr/include/boost/mpl/key_type_fwd.hpp:
 
 /usr/include/boost/mpl/count_fwd.hpp:
 
@@ -3574,6 +3572,8 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_core_export.h:
 
 /usr/include/c++/11/fstream:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /usr/include/c++/11/bits/stl_vector.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_stat.h:
@@ -3651,6 +3651,10 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_core_export.h:
 /usr/include/boost/type_traits/is_member_function_pointer.hpp:
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
+
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /usr/include/boost/mpl/assert.hpp:
 
@@ -5686,6 +5690,10 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_autogen/mocs_compil
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter_map.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+
 /usr/include/boost/core/ref.hpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdarg.h:
@@ -6100,17 +6108,9 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_autogen/mocs_compil
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/polygon__struct.hpp:
 
 /usr/include/c++/11/climits:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 

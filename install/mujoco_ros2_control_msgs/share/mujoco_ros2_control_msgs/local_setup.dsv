@@ -1,4 +1,1 @@
-source;share/mujoco_ros2_control_msgs/environment/ament_prefix_path.sh
-source;share/mujoco_ros2_control_msgs/environment/library_path.sh
-source;share/mujoco_ros2_control_msgs/environment/path.sh
-source;share/mujoco_ros2_control_msgs/environment/pythonpath.sh
+/root/ws_moveit/build/mujoco_ros2_control_msgs/ament_cmake_environment_hooks/local_setup.dsv

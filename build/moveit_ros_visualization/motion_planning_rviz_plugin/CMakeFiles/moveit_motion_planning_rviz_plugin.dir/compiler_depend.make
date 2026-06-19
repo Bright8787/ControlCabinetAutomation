@@ -903,10 +903,10 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin.dir/sr
   /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2789,11 +2789,7 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin.dir/sr
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/joint_limits__builder.hpp:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /usr/include/c++/11/climits:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
 
@@ -4391,8 +4387,6 @@ motion_planning_rviz_plugin/moveit_motion_planning_rviz_plugin_autogen/mocs_comp
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h:
 
-/opt/ros/humble/include/rcl_action/rcl_action/action_server.h:
-
 /usr/include/c++/11/system_error:
 
 /usr/include/c++/11/cstddef:
@@ -5083,6 +5077,8 @@ motion_planning_rviz_plugin/moveit_motion_planning_rviz_plugin_autogen/mocs_comp
 
 /usr/include/boost/mpl/assert.hpp:
 
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
 /usr/include/c++/11/bits/uniform_int_dist.h:
 
 /usr/include/boost/type_traits/is_member_function_pointer.hpp:
@@ -5200,6 +5196,10 @@ motion_planning_rviz_plugin/moveit_motion_planning_rviz_plugin_autogen/mocs_comp
 /usr/include/x86_64-linux-gnu/bits/struct_stat.h:
 
 /usr/include/c++/11/bits/stl_vector.h:
+
+/opt/ros/humble/include/rcl_action/rcl_action/action_server.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /usr/include/c++/11/fstream:
 
@@ -6993,8 +6993,6 @@ motion_planning_rviz_plugin/moveit_motion_planning_rviz_plugin_autogen/mocs_comp
 
 /usr/include/boost/mpl/count_fwd.hpp:
 
-/usr/include/boost/mpl/key_type_fwd.hpp:
-
 /usr/include/boost/type_traits/is_integral.hpp:
 
 /usr/include/boost/mpl/aux_/config/forwarding.hpp:
@@ -7284,6 +7282,8 @@ planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_core_export.h:
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreRenderOperation.h:
 
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/srv/get_interactive_markers.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp:
 

@@ -1085,8 +1085,8 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
@@ -1405,8 +1405,10 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__builder.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__type_support.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__builder.hpp:
 
@@ -2634,8 +2636,6 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
-
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h:
@@ -3090,6 +3090,8 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
 
 /usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /opt/ros/humble/include/rmw/rmw/get_topic_names_and_types.h:
 
 /usr/include/x86_64-linux-gnu/bits/local_lim.h:
@@ -3237,8 +3239,6 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
 /root/ws_moveit/install/moveit_core/include/moveit/robot_state/attached_body.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter_map.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
@@ -4154,7 +4154,7 @@ test/CMakeFiles/test_kinematics_plugin.dir/test_kinematics_plugin.cpp.o: /root/w
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/utils.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
 

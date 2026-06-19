@@ -1,2 +1,1 @@
-class World:
-    def __init__(self, *args, **kwargs) -> None: ...
+/root/ws_moveit/src/moveit2/moveit_py/moveit/core/__init__.pyi

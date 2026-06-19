@@ -402,7 +402,7 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /usr/include/c++/11/cstring \
@@ -419,7 +419,7 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1824,8 +1824,10 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
   /usr/include/c++/11/bits/stl_deque.h \
   /usr/include/c++/11/bits/deque.tcc \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /usr/include/c++/11/bits/deque.tcc:
 
@@ -2016,8 +2018,6 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 /usr/include/boost/mpl/at_fwd.hpp:
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
-
-/usr/include/boost/mpl/key_type_fwd.hpp:
 
 /usr/include/boost/mpl/count_fwd.hpp:
 
@@ -2907,6 +2907,18 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
+/usr/include/boost/type_traits/is_member_function_pointer.hpp:
+
+/usr/include/c++/11/bits/uniform_int_dist.h:
+
+/usr/include/boost/mpl/next_prior.hpp:
+
+/usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
+
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
 /usr/include/c++/11/bits/std_mutex.h:
@@ -2924,6 +2936,8 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h:
 
 /opt/ros/humble/include/rmw/rmw/get_topic_names_and_types.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h:
 
@@ -3509,8 +3523,6 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 
 /usr/include/boost/mpl/aux_/value_wknd.hpp:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /usr/include/c++/11/tr1/poly_hermite.tcc:
 
 /usr/include/c++/11/bits/memoryfwd.h:
@@ -4035,8 +4047,6 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
-
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
 /usr/include/c++/11/ext/aligned_buffer.h:
@@ -4245,14 +4255,6 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 
 /usr/include/c++/11/stdexcept:
 
-/usr/include/boost/type_traits/is_member_function_pointer.hpp:
-
-/usr/include/c++/11/bits/uniform_int_dist.h:
-
-/usr/include/boost/mpl/next_prior.hpp:
-
-/usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
-
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
 /usr/include/c++/11/bits/exception.h:
@@ -4448,8 +4450,6 @@ planning_scene_monitor/CMakeFiles/trajectory_monitor_tests.dir/test/trajectory_m
 /usr/include/eigen3/Eigen/src/Core/util/MKL_support.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 

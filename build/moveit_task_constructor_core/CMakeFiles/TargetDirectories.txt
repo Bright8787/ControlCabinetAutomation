@@ -1,6 +1,6 @@
 /root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/uninstall.dir
 /root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/moveit_task_constructor_core_uninstall.dir
-/root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/ament_cmake_python_copy_moveit.dir
+/root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/ament_cmake_python_symlink_moveit.dir
 /root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/ament_cmake_python_build_moveit_egg.dir
 /root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/test.dir
 /root/ws_moveit/build/moveit_task_constructor_core/CMakeFiles/edit_cache.dir

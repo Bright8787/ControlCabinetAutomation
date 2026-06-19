@@ -1,0 +1,71 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/ws_moveit/build/motoman_hc10_support
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/ament_index/resource_index/package_run_dependencies/motoman_hc10_support
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/ament_index/resource_index/parent_prefix_path/motoman_hc10_support
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/environment/ament_prefix_path.sh
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/environment/ament_prefix_path.dsv
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/environment/path.sh
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/environment/path.dsv
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/local_setup.bash
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/local_setup.sh
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/local_setup.zsh
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/local_setup.dsv
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/package.dsv
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/ament_index/resource_index/packages/motoman_hc10_support
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/cmake/motoman_hc10_supportConfig.cmake
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/cmake/motoman_hc10_supportConfig-version.cmake
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/package.xml
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/base_link.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_1_s.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_2_l.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_3_u.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_4_r.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_5_b.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/collision/link_6_t.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/base_link.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_1_s.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_2_l.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_3_u.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_4_r.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_5_b.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10/visual/link_6_t.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt/collision/link_6_t.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt/visual/link_6_t.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/base_link.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_1_s.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_2_l.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_3_u.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_4_r.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_5_b.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/collision/link_6_t.stl
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/base_link.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_1_s.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_2_l.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_3_u.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_4_r.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_5_b.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/meshes/hc10dt_b10/visual/link_6_t.dae
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10.xacro
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10_macro.xacro
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10dt.xacro
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10dt_b10.xacro
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10dt_b10_macro.xacro
+-- Symlinking: /root/ws_moveit/install/motoman_hc10_support/share/motoman_hc10_support/urdf/hc10dt_macro.xacro

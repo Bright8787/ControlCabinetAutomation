@@ -1,5 +1,1 @@
-<?xml version="1.0" ?>
-<robot name="motoman_mh110" xmlns:xacro="http://ros.org/wiki/xacro">
-  <xacro:include filename="$(find motoman_mh110_support)/urdf/mh110_macro.xacro" />
-  <xacro:motoman_mh110 prefix=""/>
-</robot>
+/root/ws_moveit/src/motoman/motoman_mh110_support/urdf/mh110.xacro

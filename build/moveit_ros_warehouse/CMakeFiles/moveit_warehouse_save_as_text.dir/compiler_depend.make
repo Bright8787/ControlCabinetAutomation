@@ -1585,7 +1585,7 @@ CMakeFiles/moveit_warehouse_save_as_text.dir/src/save_as_text.cpp.o: /root/ws_mo
   /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /opt/ros/humble/include/urdf/urdf/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
@@ -1600,7 +1600,7 @@ CMakeFiles/moveit_warehouse_save_as_text.dir/src/save_as_text.cpp.o: /root/ws_mo
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2219,8 +2219,6 @@ CMakeFiles/moveit_warehouse_save_as_text.dir/src/save_as_text.cpp.o: /root/ws_mo
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
 
-/usr/include/boost/mpl/key_type_fwd.hpp:
-
 /usr/include/boost/mpl/has_key_fwd.hpp:
 
 /usr/include/boost/mp11/integer_sequence.hpp:
@@ -2775,7 +2773,9 @@ CMakeFiles/moveit_warehouse_save_as_text.dir/src/save_as_text.cpp.o: /root/ws_mo
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
@@ -2788,6 +2788,8 @@ CMakeFiles/moveit_warehouse_save_as_text.dir/src/save_as_text.cpp.o: /root/ws_mo
 /opt/ros/humble/include/urdfdom_headers/urdf_model/joint.h:
 
 /opt/ros/humble/include/urdf/urdf/model.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h:
 
@@ -5048,8 +5050,6 @@ moveit_warehouse_export.h:
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h:
 
 /usr/include/c++/11/cstdio:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 

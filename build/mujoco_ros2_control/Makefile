@@ -263,17 +263,17 @@ ros2_control_node/fast:
 .PHONY : ros2_control_node/fast
 
 #=============================================================================
-# Target rules for targets named ament_cmake_python_copy_mujoco_ros2_control
+# Target rules for targets named ament_cmake_python_symlink_mujoco_ros2_control
 
 # Build rule for target.
-ament_cmake_python_copy_mujoco_ros2_control: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ament_cmake_python_copy_mujoco_ros2_control
-.PHONY : ament_cmake_python_copy_mujoco_ros2_control
+ament_cmake_python_symlink_mujoco_ros2_control: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ament_cmake_python_symlink_mujoco_ros2_control
+.PHONY : ament_cmake_python_symlink_mujoco_ros2_control
 
 # fast build rule for target.
-ament_cmake_python_copy_mujoco_ros2_control/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build
-.PHONY : ament_cmake_python_copy_mujoco_ros2_control/fast
+ament_cmake_python_symlink_mujoco_ros2_control/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build
+.PHONY : ament_cmake_python_symlink_mujoco_ros2_control/fast
 
 #=============================================================================
 # Target rules for targets named ament_cmake_python_build_mujoco_ros2_control_egg
@@ -621,7 +621,7 @@ help:
 	@echo "... test"
 	@echo "... ament_cmake_python_build_mujoco_ros2_control_egg"
 	@echo "... ament_cmake_python_build_mujoco_ros2_control_scripts"
-	@echo "... ament_cmake_python_copy_mujoco_ros2_control"
+	@echo "... ament_cmake_python_symlink_mujoco_ros2_control"
 	@echo "... mujoco_ros2_control_uninstall"
 	@echo "... uninstall"
 	@echo "... gtest"

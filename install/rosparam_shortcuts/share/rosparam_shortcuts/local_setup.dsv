@@ -1,3 +1,1 @@
-source;share/rosparam_shortcuts/environment/ament_prefix_path.sh
-source;share/rosparam_shortcuts/environment/library_path.sh
-source;share/rosparam_shortcuts/environment/path.sh
+/root/ws_moveit/build/rosparam_shortcuts/ament_cmake_environment_hooks/local_setup.dsv

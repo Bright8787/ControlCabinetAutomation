@@ -356,8 +356,8 @@
   /opt/ros/humble/include/tracetools/tracetools/tracetools.h \
   /opt/ros/humble/include/tracetools/tracetools/utils.hpp \
   /opt/ros/humble/include/tracetools/tracetools/visibility_control.hpp \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \

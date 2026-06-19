@@ -1,3 +1,1 @@
-source;share/mujoco_ros2_control_plugins/environment/ament_prefix_path.sh
-source;share/mujoco_ros2_control_plugins/environment/library_path.sh
-source;share/mujoco_ros2_control_plugins/environment/path.sh
+/root/ws_moveit/build/mujoco_ros2_control_plugins/ament_cmake_environment_hooks/local_setup.dsv

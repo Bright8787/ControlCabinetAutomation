@@ -1,1 +1,1 @@
-mujoco_ros2_control
+/root/ws_moveit/build/mujoco_ros2_control/ament_cmake_python/mujoco_ros2_control/mujoco_ros2_control.egg-info/top_level.txt

@@ -325,7 +325,7 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin_core.d
  /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
  /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
  /usr/include/tinyxml2.h /usr/include/c++/11/climits \
  /usr/include/c++/11/cstring /opt/ros/humble/include/urdf/urdf/model.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
@@ -381,7 +381,7 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin_core.d
  /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
  /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
  /usr/include/c++/11/iostream \

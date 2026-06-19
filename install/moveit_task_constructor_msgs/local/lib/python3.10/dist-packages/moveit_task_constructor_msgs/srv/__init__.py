@@ -1,1 +1,1 @@
-from moveit_task_constructor_msgs.srv._get_solution import GetSolution  # noqa: F401
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_py/moveit_task_constructor_msgs/srv/__init__.py

@@ -85,7 +85,7 @@ clean: CMakeFiles/platform_ui_adapter.dir/clean
 clean: CMakeFiles/mujoco_simulate.dir/clean
 clean: CMakeFiles/mujoco_ros2_control.dir/clean
 clean: CMakeFiles/ros2_control_node.dir/clean
-clean: CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/clean
+clean: CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/clean
 clean: CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/clean
 clean: CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/clean
 clean: tests/clean
@@ -314,36 +314,36 @@ CMakeFiles/ros2_control_node.dir/clean:
 .PHONY : CMakeFiles/ros2_control_node.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir
+# Target rules for target CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir
 
 # All Build rule for target.
-CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/mujoco_ros2_control/CMakeFiles --progress-num= "Built target ament_cmake_python_copy_mujoco_ros2_control"
-.PHONY : CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/all
+CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/mujoco_ros2_control/CMakeFiles --progress-num= "Built target ament_cmake_python_symlink_mujoco_ros2_control"
+.PHONY : CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/rule: cmake_check_build_system
+CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /root/ws_moveit/build/mujoco_ros2_control/CMakeFiles 0
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /root/ws_moveit/build/mujoco_ros2_control/CMakeFiles 0
-.PHONY : CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/rule
+.PHONY : CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/rule
 
 # Convenience name for target.
-ament_cmake_python_copy_mujoco_ros2_control: CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/rule
-.PHONY : ament_cmake_python_copy_mujoco_ros2_control
+ament_cmake_python_symlink_mujoco_ros2_control: CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/rule
+.PHONY : ament_cmake_python_symlink_mujoco_ros2_control
 
 # clean rule for target.
-CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/clean
-.PHONY : CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/clean
+CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/build.make CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/clean
+.PHONY : CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir
 
 # All Build rule for target.
-CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/all: CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/all
+CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/all: CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/build.make CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/build.make CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/mujoco_ros2_control/CMakeFiles --progress-num= "Built target ament_cmake_python_build_mujoco_ros2_control_egg"
@@ -369,7 +369,7 @@ CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_egg.dir/clean:
 # Target rules for target CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir
 
 # All Build rule for target.
-CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/all: CMakeFiles/ament_cmake_python_copy_mujoco_ros2_control.dir/all
+CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/all: CMakeFiles/ament_cmake_python_symlink_mujoco_ros2_control.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/build.make CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/build.make CMakeFiles/ament_cmake_python_build_mujoco_ros2_control_scripts.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/mujoco_ros2_control/CMakeFiles --progress-num= "Built target ament_cmake_python_build_mujoco_ros2_control_scripts"

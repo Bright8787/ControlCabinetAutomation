@@ -1,6 +1,1 @@
-<library path="moveit_ompl_planner_plugin">
-  <class name="ompl_interface/OMPLPlanner" type="ompl_interface::OMPLPlannerManager" base_class_type="planning_interface::PlannerManager">
-    <description>
-    </description>
-  </class>
-</library>
+/root/ws_moveit/src/moveit2/moveit_planners/ompl/ompl_interface_plugin_description.xml

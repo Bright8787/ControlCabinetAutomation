@@ -1047,7 +1047,7 @@ collision_detection_bullet/CMakeFiles/moveit_collision_detection_bullet.dir/src/
  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h \
  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h \
  /root/ws_moveit/src/moveit2/moveit_core/exceptions/include/moveit/exceptions/exceptions.h \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
  /usr/include/tinyxml2.h /opt/ros/humble/include/urdf/urdf/model.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_model/link.h \
@@ -1061,7 +1061,7 @@ collision_detection_bullet/CMakeFiles/moveit_collision_detection_bullet.dir/src/
  /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
  /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
  /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
  /root/ws_moveit/src/moveit2/moveit_core/robot_model/include/moveit/robot_model/joint_model_group.h \
  /root/ws_moveit/src/moveit2/moveit_core/robot_model/include/moveit/robot_model/joint_model.h \
  /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \

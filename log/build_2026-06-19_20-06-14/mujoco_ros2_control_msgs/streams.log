@@ -1,0 +1,224 @@
+[0.753s] Invoking command in '/root/ws_moveit/build/mujoco_ros2_control_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/mujoco_ros2_control_msgs -- -j12 -l12
+[1.114s] [  1%] Built target mujoco_ros2_control_msgs__cpp
+[1.138s] [  2%] Built target mujoco_ros2_control_msgs__rs
+[1.139s] [ 13%] Built target mujoco_ros2_control_msgs__rosidl_generator_c
+[1.289s] [ 13%] Built target ament_cmake_python_symlink_mujoco_ros2_control_msgs
+[1.359s] [ 25%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_c
+[1.380s] [ 36%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_introspection_c
+[1.406s] [ 47%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_cpp
+[1.574s] [ 58%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cpp
+[1.654s] [ 69%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_introspection_cpp
+[1.660s] [ 80%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_c
+[1.664s] [ 80%] Built target mujoco_ros2_control_msgs
+[1.667s] [ 81%] Built target mujoco_ros2_control_msgs__py
+[1.803s] [ 91%] Built target mujoco_ros2_control_msgs__rosidl_generator_py
+[1.956s] [ 94%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_introspection_c__pyext
+[1.971s] [ 97%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_c__pyext
+[1.972s] [100%] Built target mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_c__pyext
+[2.202s] running egg_info
+[2.203s] writing mujoco_ros2_control_msgs.egg-info/PKG-INFO
+[2.204s] writing dependency_links to mujoco_ros2_control_msgs.egg-info/dependency_links.txt
+[2.211s] writing top-level names to mujoco_ros2_control_msgs.egg-info/top_level.txt
+[2.229s] reading manifest file 'mujoco_ros2_control_msgs.egg-info/SOURCES.txt'
+[2.234s] writing manifest file 'mujoco_ros2_control_msgs.egg-info/SOURCES.txt'
+[2.296s] [100%] Built target ament_cmake_python_build_mujoco_ros2_control_msgs_egg
+[2.553s] Invoked command in '/root/ws_moveit/build/mujoco_ros2_control_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --build /root/ws_moveit/build/mujoco_ros2_control_msgs -- -j12 -l12
+[2.556s] Invoking command in '/root/ws_moveit/build/mujoco_ros2_control_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/mujoco_ros2_control_msgs
+[2.610s] -- Install configuration: ""
+[2.611s] -- Execute custom install script
+[2.612s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/ament_index/resource_index/rosidl_interfaces/mujoco_ros2_control_msgs
+[2.623s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__functions.h
+[2.627s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__struct.h
+[2.631s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__type_support.h
+[2.632s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__functions.h
+[2.632s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__struct.h
+[2.632s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__type_support.h
+[2.632s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/external_wrench.h
+[2.632s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/external_wrench_array.h
+[2.633s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/rosidl_generator_c__visibility_control.h
+[2.633s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/apply_external_wrench.h
+[2.633s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__functions.h
+[2.636s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__struct.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__type_support.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__functions.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__struct.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__type_support.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__functions.h
+[2.637s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__struct.h
+[2.638s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__type_support.h
+[2.638s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__functions.h
+[2.638s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__struct.h
+[2.639s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__type_support.h
+[2.639s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/reset_world.h
+[2.639s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/set_pause.h
+[2.671s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/step_simulation.h
+[2.672s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/library_path.sh
+[2.672s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/library_path.dsv
+[2.672s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__rosidl_typesupport_fastrtps_c.h
+[2.672s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__rosidl_typesupport_fastrtps_c.h
+[2.673s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[2.673s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__rosidl_typesupport_fastrtps_c.h
+[2.673s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__rosidl_typesupport_fastrtps_c.h
+[2.673s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__rosidl_typesupport_fastrtps_c.h
+[2.674s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__rosidl_typesupport_fastrtps_c.h
+[2.677s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__builder.hpp
+[2.677s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__struct.hpp
+[2.678s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__traits.hpp
+[2.678s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__type_support.hpp
+[2.679s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__builder.hpp
+[2.682s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__struct.hpp
+[2.682s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__traits.hpp
+[2.682s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__type_support.hpp
+[2.683s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/external_wrench.hpp
+[2.683s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/external_wrench_array.hpp
+[2.685s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[2.686s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/apply_external_wrench.hpp
+[2.686s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__builder.hpp
+[2.686s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__struct.hpp
+[2.699s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__traits.hpp
+[2.704s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__type_support.hpp
+[2.705s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__builder.hpp
+[2.705s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__struct.hpp
+[2.706s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__traits.hpp
+[2.708s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__type_support.hpp
+[2.709s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__builder.hpp
+[2.719s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__struct.hpp
+[2.723s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__traits.hpp
+[2.727s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__type_support.hpp
+[2.728s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__builder.hpp
+[2.729s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__struct.hpp
+[2.730s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__traits.hpp
+[2.730s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__type_support.hpp
+[2.731s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/reset_world.hpp
+[2.733s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/set_pause.hpp
+[2.740s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/step_simulation.hpp
+[2.744s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__rosidl_typesupport_fastrtps_cpp.hpp
+[2.745s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__rosidl_typesupport_fastrtps_cpp.hpp
+[2.747s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[2.749s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__rosidl_typesupport_fastrtps_cpp.hpp
+[2.750s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__rosidl_typesupport_fastrtps_cpp.hpp
+[2.751s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__rosidl_typesupport_fastrtps_cpp.hpp
+[2.754s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__rosidl_typesupport_fastrtps_cpp.hpp
+[2.754s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__rosidl_typesupport_introspection_c.h
+[2.758s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__rosidl_typesupport_introspection_c.h
+[2.758s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[2.759s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__rosidl_typesupport_introspection_c.h
+[2.773s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__rosidl_typesupport_introspection_c.h
+[2.773s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__rosidl_typesupport_introspection_c.h
+[2.773s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__rosidl_typesupport_introspection_c.h
+[2.774s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench__rosidl_typesupport_introspection_cpp.hpp
+[2.775s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__rosidl_typesupport_introspection_cpp.hpp
+[2.775s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/apply_external_wrench__rosidl_typesupport_introspection_cpp.hpp
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/reset_world__rosidl_typesupport_introspection_cpp.hpp
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/set_pause__rosidl_typesupport_introspection_cpp.hpp
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/include/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs/srv/detail/step_simulation__rosidl_typesupport_introspection_cpp.hpp
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/pythonpath.sh
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/pythonpath.dsv
+[2.776s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs-0.0.3-py3.10.egg-info/PKG-INFO
+[2.777s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs-0.0.3-py3.10.egg-info/SOURCES.txt
+[2.777s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs-0.0.3-py3.10.egg-info/dependency_links.txt
+[2.777s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs-0.0.3-py3.10.egg-info/top_level.txt
+[2.777s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/__init__.py
+[2.780s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/_mujoco_ros2_control_msgs_s.ep.rosidl_typesupport_c.c
+[2.780s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/_mujoco_ros2_control_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[2.785s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/_mujoco_ros2_control_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[2.785s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/libmujoco_ros2_control_msgs__rosidl_generator_py.so
+[2.788s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg/__init__.py
+[2.793s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg/_external_wrench.py
+[2.810s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg/_external_wrench_array.py
+[2.811s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg/_external_wrench_array_s.c
+[2.811s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg/_external_wrench_s.c
+[2.821s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[2.823s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[2.824s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[2.825s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/__init__.py
+[2.825s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_apply_external_wrench.py
+[2.827s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_apply_external_wrench_s.c
+[2.828s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_reset_world.py
+[2.828s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_reset_world_s.c
+[2.829s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_set_pause.py
+[2.829s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_set_pause_s.c
+[2.830s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_step_simulation.py
+[2.830s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv/_step_simulation_s.c
+[2.830s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[2.862s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[2.863s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/mujoco_ros2_control_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[2.863s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/ament_index/resource_index/rust_packages/mujoco_ros2_control_msgs
+[2.863s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/Cargo.toml
+[2.863s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/build.rs
+[2.864s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/src/lib.rs
+[2.864s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/src/msg.rs
+[2.865s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/src/msg/rmw.rs
+[2.865s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/src/srv.rs
+[2.865s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/rust/src/srv/rmw.rs
+[2.866s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/msg/ExternalWrench.idl
+[2.867s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/msg/ExternalWrenchArray.idl
+[2.867s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ResetWorld.idl
+[2.868s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/SetPause.idl
+[2.868s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/StepSimulation.idl
+[2.868s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ApplyExternalWrench.idl
+[2.869s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/msg/ExternalWrench.msg
+[2.869s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/msg/ExternalWrenchArray.msg
+[2.869s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ResetWorld.srv
+[2.870s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ResetWorld_Request.msg
+[2.871s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ResetWorld_Response.msg
+[2.871s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/SetPause.srv
+[2.872s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/SetPause_Request.msg
+[2.873s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/SetPause_Response.msg
+[2.873s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/StepSimulation.srv
+[2.874s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/StepSimulation_Request.msg
+[2.874s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/StepSimulation_Response.msg
+[2.930s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ApplyExternalWrench.srv
+[2.930s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ApplyExternalWrench_Request.msg
+[2.931s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/srv/ApplyExternalWrench_Response.msg
+[2.931s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/ament_index/resource_index/package_run_dependencies/mujoco_ros2_control_msgs
+[2.932s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/ament_index/resource_index/parent_prefix_path/mujoco_ros2_control_msgs
+[2.932s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/ament_prefix_path.sh
+[2.933s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/ament_prefix_path.dsv
+[2.933s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/path.sh
+[2.934s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/environment/path.dsv
+[2.948s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/local_setup.bash
+[2.949s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/local_setup.sh
+[2.950s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/local_setup.zsh
+[2.950s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/local_setup.dsv
+[2.951s] -- Symlinking: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/package.dsv
+[3.012s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/ament_index/resource_index/packages/mujoco_ros2_control_msgs
+[3.040s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/rosidl_cmake-extras.cmake
+[3.040s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[3.041s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[3.041s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[3.041s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[3.041s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[3.041s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[3.042s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgsConfig.cmake
+[3.042s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgsConfig-version.cmake
+[3.042s] -- Up-to-date symlink: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/package.xml
+[3.042s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_generator_c.so
+[3.045s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_c.so
+[3.045s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cpp.so
+[3.045s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_introspection_c.so
+[3.046s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_c.so
+[3.046s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_introspection_cpp.so
+[3.046s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_typesupport_cpp.so
+[3.142s] Listing '/root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs'...
+[3.143s] Listing '/root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/msg'...
+[3.143s] Listing '/root/ws_moveit/install/mujoco_ros2_control_msgs/local/lib/python3.10/dist-packages/mujoco_ros2_control_msgs/srv'...
+[3.144s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/lib/libmujoco_ros2_control_msgs__rosidl_generator_py.so
+[3.144s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_generator_cExport.cmake
+[3.145s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_generator_cExport-noconfig.cmake
+[3.145s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[3.146s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[3.147s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_generator_cppExport.cmake
+[3.147s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[3.148s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[3.148s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_introspection_cExport.cmake
+[3.149s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[3.150s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_cExport.cmake
+[3.150s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[3.151s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[3.153s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[3.154s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_cppExport.cmake
+[3.155s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/mujoco_ros2_control_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[3.156s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_generator_pyExport.cmake
+[3.156s] -- Up-to-date: /root/ws_moveit/install/mujoco_ros2_control_msgs/share/mujoco_ros2_control_msgs/cmake/export_mujoco_ros2_control_msgs__rosidl_generator_pyExport-noconfig.cmake
+[3.451s] Invoked command in '/root/ws_moveit/build/mujoco_ros2_control_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/ws_moveit/install/moveit_configs_utils:/root/ws_moveit/install/launch_param_builder:/opt/ros/humble /usr/bin/cmake --install /root/ws_moveit/build/mujoco_ros2_control_msgs

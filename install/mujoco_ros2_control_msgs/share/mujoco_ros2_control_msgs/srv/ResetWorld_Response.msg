@@ -1,3 +1,1 @@
-
-bool success
-string message
+/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_cmake/srv/ResetWorld_Response.msg

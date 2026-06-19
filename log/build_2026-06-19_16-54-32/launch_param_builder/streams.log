@@ -1,0 +1,33 @@
+[1.095s] Invoking command in '/root/ws_moveit/build/launch_param_builder': PYTHONPATH=/root/ws_moveit/build/launch_param_builder/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/ws_moveit/build/launch_param_builder/build --no-deps symlink_data
+[1.609s] running develop
+[1.761s] running egg_info
+[1.762s] creating launch_param_builder.egg-info
+[1.762s] writing launch_param_builder.egg-info/PKG-INFO
+[1.763s] writing dependency_links to launch_param_builder.egg-info/dependency_links.txt
+[1.763s] writing entry points to launch_param_builder.egg-info/entry_points.txt
+[1.763s] writing requirements to launch_param_builder.egg-info/requires.txt
+[1.764s] writing top-level names to launch_param_builder.egg-info/top_level.txt
+[1.764s] writing manifest file 'launch_param_builder.egg-info/SOURCES.txt'
+[1.776s] reading manifest file 'launch_param_builder.egg-info/SOURCES.txt'
+[1.777s] writing manifest file 'launch_param_builder.egg-info/SOURCES.txt'
+[1.777s] running build_ext
+[1.777s] Creating /root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages/launch-param-builder.egg-link (link to .)
+[1.778s] 
+[1.778s] Installed /root/ws_moveit/build/launch_param_builder
+[1.778s] running symlink_data
+[1.778s] creating /root/ws_moveit/install/launch_param_builder/share/ament_index
+[1.778s] creating /root/ws_moveit/install/launch_param_builder/share/ament_index/resource_index
+[1.780s] creating /root/ws_moveit/install/launch_param_builder/share/ament_index/resource_index/packages
+[1.780s] symbolically linking /root/ws_moveit/build/launch_param_builder/resource/launch_param_builder -> /root/ws_moveit/install/launch_param_builder/share/ament_index/resource_index/packages
+[1.781s] creating /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/launch
+[1.782s] symbolically linking /root/ws_moveit/build/launch_param_builder/example/launch_param_builder_example.launch.py -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/launch
+[1.784s] creating /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.785s] symbolically linking /root/ws_moveit/build/launch_param_builder/test/data/param_file_to_inject.yaml -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.785s] symbolically linking /root/ws_moveit/build/launch_param_builder/test/data/parameters.yaml -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.785s] symbolically linking /root/ws_moveit/build/launch_param_builder/test/data/parameter.xacro -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.785s] symbolically linking /root/ws_moveit/build/launch_param_builder/test/data/parameters_injection.yaml -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.786s] symbolically linking /root/ws_moveit/build/launch_param_builder/test/data/parameter_file -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder/config
+[1.786s] symbolically linking /root/ws_moveit/build/launch_param_builder/package.xml -> /root/ws_moveit/install/launch_param_builder/share/launch_param_builder
+[1.787s] creating /root/ws_moveit/install/launch_param_builder/lib/launch_param_builder
+[1.787s] symbolically linking /root/ws_moveit/build/launch_param_builder/example/example_node.py -> /root/ws_moveit/install/launch_param_builder/lib/launch_param_builder
+[1.854s] Invoked command in '/root/ws_moveit/build/launch_param_builder' returned '0': PYTHONPATH=/root/ws_moveit/build/launch_param_builder/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/ws_moveit/install/launch_param_builder/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/ws_moveit/build/launch_param_builder/build --no-deps symlink_data

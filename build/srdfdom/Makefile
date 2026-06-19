@@ -211,17 +211,17 @@ srdfdom/fast:
 .PHONY : srdfdom/fast
 
 #=============================================================================
-# Target rules for targets named ament_cmake_python_copy_srdfdom
+# Target rules for targets named ament_cmake_python_symlink_srdfdom
 
 # Build rule for target.
-ament_cmake_python_copy_srdfdom: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ament_cmake_python_copy_srdfdom
-.PHONY : ament_cmake_python_copy_srdfdom
+ament_cmake_python_symlink_srdfdom: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ament_cmake_python_symlink_srdfdom
+.PHONY : ament_cmake_python_symlink_srdfdom
 
 # fast build rule for target.
-ament_cmake_python_copy_srdfdom/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build
-.PHONY : ament_cmake_python_copy_srdfdom/fast
+ament_cmake_python_symlink_srdfdom/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build
+.PHONY : ament_cmake_python_symlink_srdfdom/fast
 
 #=============================================================================
 # Target rules for targets named ament_cmake_python_build_srdfdom_egg
@@ -377,7 +377,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... ament_cmake_python_build_srdfdom_egg"
-	@echo "... ament_cmake_python_copy_srdfdom"
+	@echo "... ament_cmake_python_symlink_srdfdom"
 	@echo "... srdfdom_uninstall"
 	@echo "... uninstall"
 	@echo "... gtest"

@@ -1341,7 +1341,7 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
   /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /opt/ros/humble/include/urdf/urdf/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
@@ -1356,7 +1356,7 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1773,8 +1773,10 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
   /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
   /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/robot_model_test_utils.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+  /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
 
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit_planning_scene_export.h:
 
@@ -2230,7 +2232,7 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
@@ -2247,6 +2249,8 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
 /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h:
 
 /opt/ros/humble/include/urdf/urdf/model.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h:
 
@@ -3760,8 +3764,6 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__struct.hpp:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h:
-
 /opt/ros/humble/include/rmw/rmw/serialized_message.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
@@ -3881,8 +3883,6 @@ test/CMakeFiles/benchmark_ik.dir/benchmark_ik.cpp.o: /root/ws_moveit/src/moveit2
 /usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
 /usr/include/c++/11/cstdint:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 

@@ -7,7 +7,7 @@ moveit_setup_assistant_config:
   package_settings:
     author_name: Purin Kitsakul
     author_email: p.kitsakul@fraunhofer.ipk
-    generated_timestamp: 1780417586
+    generated_timestamp: 1781883379
   control_xacro:
     command:
       - position

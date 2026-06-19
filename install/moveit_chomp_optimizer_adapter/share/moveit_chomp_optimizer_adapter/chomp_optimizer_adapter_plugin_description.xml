@@ -1,9 +1,1 @@
-<library path="moveit_chomp_optimizer_adapter">
-
-  <class name="chomp/OptimizerAdapter" type="chomp::OptimizerAdapter"
-         base_class_type="planning_request_adapter::PlanningRequestAdapter">
-    <description>
-    </description>
-  </class>
-
-</library>
+/root/ws_moveit/src/moveit2/moveit_planners/chomp/chomp_optimizer_adapter/chomp_optimizer_adapter_plugin_description.xml

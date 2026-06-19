@@ -1,1 +1,1 @@
-srdfdom
+/root/ws_moveit/build/srdfdom/ament_cmake_python/srdfdom/srdfdom.egg-info/top_level.txt

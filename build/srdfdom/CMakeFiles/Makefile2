@@ -78,7 +78,7 @@ preinstall: gtest/preinstall
 clean: CMakeFiles/uninstall.dir/clean
 clean: CMakeFiles/srdfdom_uninstall.dir/clean
 clean: CMakeFiles/srdfdom.dir/clean
-clean: CMakeFiles/ament_cmake_python_copy_srdfdom.dir/clean
+clean: CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/clean
 clean: CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/clean
 clean: CMakeFiles/test_cpp_C.dir/clean
 clean: CMakeFiles/test_cpp_nl_NL.UTF-8.dir/clean
@@ -180,36 +180,36 @@ CMakeFiles/srdfdom.dir/clean:
 .PHONY : CMakeFiles/srdfdom.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/ament_cmake_python_copy_srdfdom.dir
+# Target rules for target CMakeFiles/ament_cmake_python_symlink_srdfdom.dir
 
 # All Build rule for target.
-CMakeFiles/ament_cmake_python_copy_srdfdom.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_copy_srdfdom.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/srdfdom/CMakeFiles --progress-num= "Built target ament_cmake_python_copy_srdfdom"
-.PHONY : CMakeFiles/ament_cmake_python_copy_srdfdom.dir/all
+CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/srdfdom/CMakeFiles --progress-num= "Built target ament_cmake_python_symlink_srdfdom"
+.PHONY : CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/ament_cmake_python_copy_srdfdom.dir/rule: cmake_check_build_system
+CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /root/ws_moveit/build/srdfdom/CMakeFiles 0
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ament_cmake_python_copy_srdfdom.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /root/ws_moveit/build/srdfdom/CMakeFiles 0
-.PHONY : CMakeFiles/ament_cmake_python_copy_srdfdom.dir/rule
+.PHONY : CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/rule
 
 # Convenience name for target.
-ament_cmake_python_copy_srdfdom: CMakeFiles/ament_cmake_python_copy_srdfdom.dir/rule
-.PHONY : ament_cmake_python_copy_srdfdom
+ament_cmake_python_symlink_srdfdom: CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/rule
+.PHONY : ament_cmake_python_symlink_srdfdom
 
 # clean rule for target.
-CMakeFiles/ament_cmake_python_copy_srdfdom.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_copy_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_copy_srdfdom.dir/clean
-.PHONY : CMakeFiles/ament_cmake_python_copy_srdfdom.dir/clean
+CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/build.make CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/clean
+.PHONY : CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir
 
 # All Build rule for target.
-CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/all: CMakeFiles/ament_cmake_python_copy_srdfdom.dir/all
+CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/all: CMakeFiles/ament_cmake_python_symlink_srdfdom.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/build.make CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/build.make CMakeFiles/ament_cmake_python_build_srdfdom_egg.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/ws_moveit/build/srdfdom/CMakeFiles --progress-num= "Built target ament_cmake_python_build_srdfdom_egg"

@@ -1,9 +1,1 @@
-planning_group : "manipulator"
-target_link : "prbt_flange"
-random_trial_number : 100
-joint_position_tolerance : 1.0e-3
-joint_velocity_tolerance : 0.3
-pose_norm_tolerance : 1.0e-6
-rot_axis_norm_tolerance : 1.0e-6
-other_tolerance : 1.0e-6
-velocity_scaling_factor : 0.1
+/root/ws_moveit/src/moveit2/moveit_planners/pilz_industrial_motion_planner/test/unit_tests/config/unittest_trajectory_generator_common.yaml

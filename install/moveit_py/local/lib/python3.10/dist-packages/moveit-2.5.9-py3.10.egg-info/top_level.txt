@@ -1,1 +1,1 @@
-moveit
+/root/ws_moveit/build/moveit_py/ament_cmake_python/moveit/moveit.egg-info/top_level.txt

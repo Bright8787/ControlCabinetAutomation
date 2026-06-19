@@ -194,7 +194,7 @@ planning_scene/CMakeFiles/test_multi_threaded.dir/test/test_multi_threaded.cpp.o
  /usr/include/x86_64-linux-gnu/bits/types/error_t.h
  /usr/include/c++/11/bits/charconv.h
  /usr/include/c++/11/bits/basic_string.tcc
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h
  /usr/include/c++/11/map
  /usr/include/c++/11/bits/stl_tree.h
  /usr/include/c++/11/bits/node_handle.h
@@ -293,7 +293,7 @@ planning_scene/CMakeFiles/test_multi_threaded.dir/test/test_multi_threaded.cpp.o
  /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h
  /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h
  /opt/ros/humble/include/urdf/urdf/visibility_control.hpp
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h
  /root/ws_moveit/src/moveit2/moveit_core/robot_model/include/moveit/robot_model/joint_model_group.h
  /root/ws_moveit/src/moveit2/moveit_core/robot_model/include/moveit/robot_model/joint_model.h
  /usr/include/c++/11/iostream
@@ -1070,7 +1070,7 @@ planning_scene/CMakeFiles/test_multi_threaded.dir/test/test_multi_threaded.cpp.o
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__traits.hpp
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp
  /root/ws_moveit/src/moveit2/moveit_core/utils/include/moveit/utils/robot_model_test_utils.h
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/srdf_writer.h
+ /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h
  /root/ws_moveit/src/moveit2/moveit_core/planning_scene/include/moveit/planning_scene/planning_scene.h
  /root/ws_moveit/src/moveit2/moveit_core/collision_detection/include/moveit/collision_detection/collision_detector_allocator.h
  /root/ws_moveit/src/moveit2/moveit_core/collision_detection/include/moveit/collision_detection/collision_env.h

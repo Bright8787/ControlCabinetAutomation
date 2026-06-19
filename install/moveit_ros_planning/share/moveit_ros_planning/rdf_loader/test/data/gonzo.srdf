@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<robot name="gonzo">
-  <group name="group0">
-    <chain base_link="base_link" tip_link="nose"/>
-  </group>
-</robot>
+/root/ws_moveit/src/moveit2/moveit_ros/planning/rdf_loader/test/data/gonzo.srdf

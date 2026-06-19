@@ -818,9 +818,9 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin_core.d
  /root/ws_moveit/install/moveit_core/include/moveit/planning_scene/planning_scene.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
  /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
  /usr/include/tinyxml2.h /usr/include/c++/11/climits \
- /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+ /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
  /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
  /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2334,7 +2334,7 @@ motion_planning_rviz_plugin/CMakeFiles/moveit_motion_planning_rviz_plugin_core.d
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
  /root/ws_moveit/install/moveit_ros_robot_interaction/include/moveit/robot_interaction/kinematic_options_map.h \
  /root/ws_moveit/install/moveit_ros_robot_interaction/include/moveit/robot_interaction/kinematic_options.h \
- /root/ws_moveit/install/moveit_ros_robot_interaction/include/moveit_robot_interaction_export.h \
+ /root/ws_moveit/build/moveit_ros_robot_interaction/moveit_robot_interaction_export.h \
  /root/ws_moveit/src/moveit2/moveit_ros/visualization/rviz_plugin_render_tools/include/moveit/rviz_plugin_render_tools/planning_link_updater.h \
  /opt/ros/humble/include/rviz_default_plugins/rviz_default_plugins/robot/robot_link.hpp \
  /opt/ros/humble/include/rviz_default_plugins/rviz_default_plugins/robot/robot_element_base_class.hpp \

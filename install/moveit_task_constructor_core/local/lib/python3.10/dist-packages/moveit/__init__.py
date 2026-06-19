@@ -1,2 +1,1 @@
-# https://packaging.python.org/guides/packaging-namespace-packages/#pkgutil-style-namespace-packages
-__path__ = __import__("pkgutil").extend_path(__path__, __name__)
+/root/ws_moveit/src/moveit_task_constructor/core/python/moveit/__init__.py

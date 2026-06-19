@@ -1,3 +1,1 @@
-source;share/moveit_kinematics/environment/ament_prefix_path.sh
-source;share/moveit_kinematics/environment/library_path.sh
-source;share/moveit_kinematics/environment/path.sh
+/root/ws_moveit/build/moveit_kinematics/ament_cmake_environment_hooks/local_setup.dsv

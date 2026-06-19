@@ -1,2 +1,1 @@
-from mujoco_ros2_control_msgs.msg._external_wrench import ExternalWrench  # noqa: F401
-from mujoco_ros2_control_msgs.msg._external_wrench_array import ExternalWrenchArray  # noqa: F401
+/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_py/mujoco_ros2_control_msgs/msg/__init__.py

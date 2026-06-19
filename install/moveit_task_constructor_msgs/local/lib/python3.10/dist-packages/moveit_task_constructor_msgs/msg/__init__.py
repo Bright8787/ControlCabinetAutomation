@@ -1,10 +1,1 @@
-from moveit_task_constructor_msgs.msg._property import Property  # noqa: F401
-from moveit_task_constructor_msgs.msg._solution import Solution  # noqa: F401
-from moveit_task_constructor_msgs.msg._solution_info import SolutionInfo  # noqa: F401
-from moveit_task_constructor_msgs.msg._stage_description import StageDescription  # noqa: F401
-from moveit_task_constructor_msgs.msg._stage_statistics import StageStatistics  # noqa: F401
-from moveit_task_constructor_msgs.msg._sub_solution import SubSolution  # noqa: F401
-from moveit_task_constructor_msgs.msg._sub_trajectory import SubTrajectory  # noqa: F401
-from moveit_task_constructor_msgs.msg._task_description import TaskDescription  # noqa: F401
-from moveit_task_constructor_msgs.msg._task_statistics import TaskStatistics  # noqa: F401
-from moveit_task_constructor_msgs.msg._trajectory_execution_info import TrajectoryExecutionInfo  # noqa: F401
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_py/moveit_task_constructor_msgs/msg/__init__.py

@@ -387,8 +387,8 @@
   /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector.h \
   /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreVector3.h \
   /root/ws_moveit/build/moveit_ros_visualization/planning_scene_rviz_plugin/moveit_planning_scene_rviz_plugin_core_export.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
-  /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/class_forward.h \
+  /root/ws_moveit/src/moveit2/moveit_core/macros/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/src/moveit2/moveit_ros/visualization/planning_scene_rviz_plugin/include/moveit/planning_scene_rviz_plugin/planning_scene_display.h \
   /root/ws_moveit/src/moveit2/moveit_ros/visualization/rviz_plugin_render_tools/include/moveit/rviz_plugin_render_tools/trajectory_visualization.h \
   /usr/include/alloca.h \

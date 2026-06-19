@@ -1,3 +1,1 @@
-from moveit.core import *
-from moveit.planning import *
-from moveit.utils import get_launch_params_filepaths
+/root/ws_moveit/src/moveit2/moveit_py/moveit/__init__.py

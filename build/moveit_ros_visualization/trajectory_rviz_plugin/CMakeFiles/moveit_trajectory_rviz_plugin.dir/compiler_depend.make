@@ -947,7 +947,7 @@ trajectory_rviz_plugin/CMakeFiles/moveit_trajectory_rviz_plugin.dir/src/plugin_i
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /opt/ros/humble/include/urdf/urdf/model.h \
@@ -963,7 +963,7 @@ trajectory_rviz_plugin/CMakeFiles/moveit_trajectory_rviz_plugin.dir/src/plugin_i
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2219,6 +2219,8 @@ trajectory_rviz_plugin/CMakeFiles/moveit_trajectory_rviz_plugin.dir/src/plugin_i
 /opt/ros/humble/include/rviz_common/rviz_common/properties/bool_property.hpp:
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h:
 
@@ -3750,6 +3752,10 @@ trajectory_rviz_plugin/moveit_trajectory_rviz_plugin_autogen/mocs_compilation.cp
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter_map.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+
 /opt/ros/humble/include/urdfdom_headers/urdf_model/pose.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/allocator/allocator_common.hpp:
@@ -4212,6 +4218,8 @@ trajectory_rviz_plugin/moveit_trajectory_rviz_plugin_autogen/mocs_compilation.cp
 
 /usr/include/c++/11/fstream:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreAny.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__type_support.hpp:
@@ -4340,12 +4348,6 @@ trajectory_rviz_plugin/moveit_trajectory_rviz_plugin_autogen/mocs_compilation.cp
 
 /opt/ros/humble/include/tf2/tf2/transform_datatypes.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__struct.hpp:
 
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreTexture.h:
@@ -4407,8 +4409,6 @@ trajectory_rviz_plugin/moveit_trajectory_rviz_plugin_autogen/mocs_compilation.cp
 /opt/ros/humble/include/urdfdom_headers/urdf_model/joint.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/utils.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 

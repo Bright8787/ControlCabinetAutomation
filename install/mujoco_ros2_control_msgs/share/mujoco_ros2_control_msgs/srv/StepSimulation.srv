@@ -1,4 +1,1 @@
-uint32 steps
----
-bool success
-string message
+/root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_msgs/srv/StepSimulation.srv

@@ -1427,8 +1427,8 @@ CMakeFiles/moveit_setup_assistant.dir/include/moveit_setup_assistant/moc_setup_a
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -3153,8 +3153,8 @@ CMakeFiles/moveit_setup_assistant.dir/src/main.cpp.o: /root/ws_moveit/src/moveit
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -5726,8 +5726,8 @@ CMakeFiles/moveit_setup_assistant.dir/src/setup_assistant_widget.cpp.o: /root/ws
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_ros_visualization/include/moveit/rviz_plugin_render_tools/robot_state_visualization.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
@@ -8517,6 +8517,8 @@ include/moveit_setup_assistant/moc_setup_assistant_widget.cpp:
 
 /opt/ros/humble/include/rviz_common/rviz_common/properties/bool_property.hpp:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /usr/include/boost/numeric/conversion/detail/preprocessed/numeric_cast_traits_long_long.hpp:
 
 /usr/include/unistd.h:
@@ -9759,8 +9761,6 @@ include/moveit_setup_assistant/moc_navigation_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
-
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
@@ -10401,6 +10401,8 @@ include/moveit_setup_assistant/moc_navigation_widget.cpp:
 
 /usr/include/c++/11/fstream:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /opt/ros/humble/opt/rviz_ogre_vendor/include/OGRE/OgreAny.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__type_support.hpp:
@@ -10670,8 +10672,6 @@ include/moveit_setup_assistant/moc_navigation_widget.cpp:
 /opt/ros/humble/include/urdfdom_headers/urdf_model/joint.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/utils.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h:
 

@@ -1,4 +1,1 @@
-bool paused
----
-bool success
-string message
+/root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_msgs/srv/SetPause.srv

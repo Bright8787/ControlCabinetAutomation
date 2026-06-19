@@ -1,3 +1,1 @@
-from . import core, stages
-
-__doc__ = "top-level module of MoveIt Task constructor"
+/root/ws_moveit/src/moveit_task_constructor/core/python/moveit/task_constructor/__init__.py

@@ -43,21 +43,6 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include/moveit/python" TYPE DIRECTORY FILES "/root/ws_moveit/src/moveit_task_constructor/core/python/pybind11/include/pybind11")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_core/cmake" TYPE FILE FILES
-    "/root/ws_moveit/build/moveit_task_constructor_core/python/pybind11/pybind11Config.cmake"
-    "/root/ws_moveit/build/moveit_task_constructor_core/python/pybind11/pybind11ConfigVersion.cmake"
-    "/root/ws_moveit/src/moveit_task_constructor/core/python/pybind11/tools/FindPythonLibsNew.cmake"
-    "/root/ws_moveit/src/moveit_task_constructor/core/python/pybind11/tools/pybind11Common.cmake"
-    "/root/ws_moveit/src/moveit_task_constructor/core/python/pybind11/tools/pybind11Tools.cmake"
-    "/root/ws_moveit/src/moveit_task_constructor/core/python/pybind11/tools/pybind11NewTools.cmake"
-    )
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_core/cmake/pybind11Targets.cmake")
     file(DIFFERENT EXPORT_FILE_CHANGED FILES
          "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_core/cmake/pybind11Targets.cmake"
@@ -71,9 +56,5 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
     endif()
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_core/cmake" TYPE FILE FILES "/root/ws_moveit/build/moveit_task_constructor_core/python/pybind11/CMakeFiles/Export/share/moveit_task_constructor_core/cmake/pybind11Targets.cmake")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/pkgconfig" TYPE FILE FILES "/root/ws_moveit/build/moveit_task_constructor_core/python/pybind11/pybind11.pc")
 endif()
 

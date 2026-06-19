@@ -1,2 +1,1 @@
-# List of controllers to use when executing the trajectory
-string[] controller_names
+/root/ws_moveit/src/moveit_task_constructor/msgs/msg/TrajectoryExecutionInfo.msg

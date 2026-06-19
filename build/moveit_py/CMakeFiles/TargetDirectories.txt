@@ -1,6 +1,6 @@
 /root/ws_moveit/build/moveit_py/CMakeFiles/uninstall.dir
 /root/ws_moveit/build/moveit_py/CMakeFiles/moveit_py_uninstall.dir
-/root/ws_moveit/build/moveit_py/CMakeFiles/ament_cmake_python_copy_moveit.dir
+/root/ws_moveit/build/moveit_py/CMakeFiles/ament_cmake_python_symlink_moveit.dir
 /root/ws_moveit/build/moveit_py/CMakeFiles/ament_cmake_python_build_moveit_egg.dir
 /root/ws_moveit/build/moveit_py/CMakeFiles/core.dir
 /root/ws_moveit/build/moveit_py/CMakeFiles/planning.dir

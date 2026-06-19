@@ -690,7 +690,7 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h \
   /root/ws_moveit/install/moveit_core/include/moveit/macros/declare_ptr.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
@@ -716,7 +716,7 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -1263,19 +1263,19 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/attached_collision_object.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__builder.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/task.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/container.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stage.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/trajectory_execution_info.h \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/trajectory_execution_info.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/utils.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/storage.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/properties.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/task.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/container.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stage.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/trajectory_execution_info.h \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/trajectory_execution_info.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__type_support.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/utils.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/storage.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/properties.h \
   /usr/include/boost/any.hpp \
   /usr/include/boost/type_index.hpp \
   /usr/include/boost/type_index/stl_type_index.hpp \
@@ -1296,44 +1296,44 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /usr/include/boost/type_traits/add_reference.hpp \
   /usr/include/boost/core/addressof.hpp \
   /opt/ros/humble/include/rclcpp/rclcpp/serialization.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/cost_queue.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/cost_queue.h \
   /usr/include/c++/11/queue \
   /usr/include/c++/11/bits/stl_queue.h \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/solution.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_solution__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution_info__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_solution__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution_info__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/introspection.h \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/task_description.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_description__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/property__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_description__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/property__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/task_statistics.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_statistics__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_statistics__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/get_solution.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__struct.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/execute_task_solution.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/solution.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_solution__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution_info__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_trajectory__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_solution__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution_info__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__type_support.hpp \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/introspection.h \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/task_description.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_description__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/property__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_description__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/property__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__type_support.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/task_statistics.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_statistics__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_statistics__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__type_support.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/get_solution.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__struct.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__type_support.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/execute_task_solution.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__struct.hpp \
   /opt/ros/humble/include/unique_identifier_msgs/unique_identifier_msgs/msg/detail/uuid__struct.hpp \
   /opt/ros/humble/include/action_msgs/action_msgs/srv/cancel_goal.hpp \
   /opt/ros/humble/include/action_msgs/action_msgs/srv/detail/cancel_goal__struct.hpp \
@@ -1354,9 +1354,9 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/action_msgs/action_msgs/msg/detail/goal_status_array__traits.hpp \
   /opt/ros/humble/include/action_msgs/action_msgs/msg/detail/goal_status__traits.hpp \
   /opt/ros/humble/include/action_msgs/action_msgs/msg/detail/goal_status_array__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__builder.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__traits.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__type_support.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__builder.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__traits.hpp \
+  /root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__type_support.hpp \
   /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_typesupport_cpp/action_type_support.hpp \
   /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/action_type_support_struct.h \
   /root/ws_moveit/install/moveit_core/include/moveit/utils/moveit_error_code.h \
@@ -1399,11 +1399,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/rcl_action/rcl_action/goal_state_machine.h \
   /opt/ros/humble/include/rclcpp_action/rclcpp_action/server.hpp \
   /opt/ros/humble/include/rclcpp_action/rclcpp_action/server_goal_handle.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/cartesian_path.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/planner_interface.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/joint_interpolation.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/pipeline_planner.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/cartesian_path.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/planner_interface.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/joint_interpolation.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/pipeline_planner.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/motion_plan_request.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_request__struct.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/workspace_parameters__struct.hpp \
@@ -1423,30 +1423,30 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/cartesian_point__traits.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_request__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/compute_ik.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/compute_ik.h \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/pose_stamped.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__builder.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/connect.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/current_state.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fix_collision_objects.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/connect.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/current_state.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fix_collision_objects.h \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/vector3.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__builder.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fixed_cartesian_poses.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fixed_state.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_grasp_pose.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_pose.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_place_pose.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_random_pose.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fixed_cartesian_poses.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fixed_state.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_grasp_pose.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_pose.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_place_pose.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_random_pose.h \
   /usr/include/c++/11/random \
   /usr/include/c++/11/bits/random.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/opt_random.h \
   /usr/include/c++/11/bits/random.tcc \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/modify_planning_scene.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/type_traits.h \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_relative.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/modify_planning_scene.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/type_traits.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/move_relative.h \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/twist_stamped.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__struct.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp \
@@ -1457,13 +1457,13 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__builder.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__traits.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_to.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/move_to.h \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/point_stamped.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__struct.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__builder.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__traits.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__type_support.hpp \
-  /root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/predicate_filter.h \
+  /root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/predicate_filter.h \
   /opt/ros/humble/include/tf2_geometry_msgs/tf2_geometry_msgs/tf2_geometry_msgs.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/quaternion_stamped.hpp \
   /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion_stamped__struct.hpp \
@@ -1571,8 +1571,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/tf2/tf2/buffer_core_interface.hpp:
 
-/opt/ros/humble/include/tf2/tf2/buffer_core.hpp:
-
 /opt/ros/humble/include/tf2_ros/tf2_ros/buffer.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__type_support.hpp:
@@ -1588,8 +1586,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/tf2_ros/tf2_ros/buffer_interface.hpp:
 
 /opt/ros/humble/include/tf2/tf2/LinearMath/Matrix3x3.hpp:
-
-/opt/ros/humble/include/tf2/tf2/LinearMath/Transform.hpp:
 
 /opt/ros/humble/include/tf2/tf2/LinearMath/QuadWord.hpp:
 
@@ -1607,6 +1603,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/tf2/tf2/exceptions.hpp:
 
+/usr/include/kdl/frames.inl:
+
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench_stamped__traits.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench_stamped__struct.hpp:
@@ -1616,8 +1614,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/wrench.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__traits.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__struct.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__type_support.hpp:
 
@@ -1645,15 +1641,21 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point__builder.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/point.hpp:
+
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/transform.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion_stamped__type_support.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion_stamped__traits.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion_stamped__builder.hpp:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/predicate_filter.h:
+
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__type_support.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_to.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/move_to.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__traits.hpp:
 
@@ -1661,37 +1663,41 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__traits.hpp:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp:
-
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_relative.h:
+/opt/ros/humble/include/tf2/tf2/buffer_core.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/type_traits.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/move_relative.h:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/type_traits.h:
+
+/opt/ros/humble/include/tf2/tf2/LinearMath/Transform.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/modify_planning_scene.h:
 
 /usr/include/c++/11/bits/random.tcc:
 
 /usr/include/c++/11/bits/random.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_random_pose.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_random_pose.h:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion_stamped__type_support.hpp:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_place_pose.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_pose.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_pose.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fixed_cartesian_poses.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/generate_grasp_pose.h:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__builder.hpp:
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fixed_cartesian_poses.h:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fix_collision_objects.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__type_support.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__builder.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/pose_stamped.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/compute_ik.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp:
 
@@ -1705,15 +1711,17 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/trajectory_constraints__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/cartesian_path.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/joint_interpolation.h:
 
-/opt/ros/humble/include/rclcpp_action/rclcpp_action/server_goal_handle.hpp:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/planner_interface.h:
 
 /opt/ros/humble/include/rclcpp_action/rclcpp_action/server.hpp:
 
 /opt/ros/humble/include/rcl_action/rcl_action/goal_state_machine.h:
 
 /opt/ros/humble/include/rcl_action/rcl_action/goal_handle.h:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/pipeline_planner.h:
 
 /opt/ros/humble/include/rcl_action/rcl_action/action_server.h:
 
@@ -1761,6 +1769,10 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_typesupport_cpp/action_type_support.hpp:
 
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__type_support.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__builder.hpp:
+
 /opt/ros/humble/include/action_msgs/action_msgs/msg/detail/goal_status_array__type_support.hpp:
 
 /opt/ros/humble/include/action_msgs/action_msgs/msg/detail/goal_status_array__builder.hpp:
@@ -1775,8 +1787,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/unique_identifier_msgs/unique_identifier_msgs/msg/detail/uuid__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__traits.hpp:
-
 /opt/ros/humble/include/action_msgs/action_msgs/srv/detail/cancel_goal__traits.hpp:
 
 /opt/ros/humble/include/action_msgs/action_msgs/srv/detail/cancel_goal__builder.hpp:
@@ -1785,47 +1795,61 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/action_msgs/action_msgs/srv/detail/cancel_goal__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__struct.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__type_support.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__type_support.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_statistics__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/get_solution.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__type_support.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_statistics__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/task_statistics.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_description__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/task_statistics.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_description__struct.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__type_support.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/introspection.h:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/property__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__type_support.hpp:
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_description__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__traits.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__builder.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__builder.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/property__struct.hpp:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/point.hpp:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/fixed_state.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__struct.hpp:
+/opt/ros/humble/include/rclcpp_action/rclcpp_action/server_goal_handle.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_solution__struct.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_description__struct.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__struct.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/task_description.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__type_support.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution_info__traits.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__traits.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__builder.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_trajectory__struct.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution__struct.hpp:
 
 /usr/include/c++/11/bits/stl_queue.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/task_description.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/cost_queue.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/cost_queue.h:
 
 /usr/include/boost/core/addressof.hpp:
 
@@ -1855,23 +1879,19 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/boost/type_index/stl_type_index.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/properties.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/storage.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/storage.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/utils.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__builder.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__type_support.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__struct.hpp:
 
-/usr/include/kdl/frames.inl:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/trajectory_execution_info.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__builder.hpp:
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__builder.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stage.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/container.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/task.h:
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/task.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/accel.hpp:
 
@@ -1889,6 +1909,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__struct.hpp:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers/cartesian_path.h:
+
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/object_color__builder.hpp:
 
 /root/ws_moveit/install/moveit_ros_planning_interface/include/moveit/planning_scene_interface/planning_scene_interface.h:
@@ -1902,8 +1924,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene_components__type_support.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene_components__builder.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/property__struct.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene_components__struct.hpp:
 
@@ -1971,8 +1991,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/trajectory_msgs/trajectory_msgs/msg/detail/multi_dof_joint_trajectory__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/connect.h:
-
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__struct.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/constraints__type_support.hpp:
@@ -1996,8 +2014,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/joint_constraint__traits.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/constraints__builder.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution__struct.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__struct.hpp:
 
@@ -2063,8 +2079,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/compressed_image__traits.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/current_state.h:
-
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/msg/detail/marker__traits.hpp:
 
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/msg/detail/uv_coordinate__struct.hpp:
@@ -2127,7 +2141,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__builder.hpp:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/properties.h:
+
 /opt/ros/humble/include/rclcpp/rclcpp/detail/resolve_use_intra_process.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/solution.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter.hpp:
 
@@ -2209,8 +2227,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/rclcpp/rclcpp/exceptions.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/trajectory_execution_info.hpp:
-
 /opt/ros/humble/include/rcl/rcl/logging_rosout.h:
 
 /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_typesupport_cpp/message_type_support.hpp:
@@ -2237,11 +2253,7 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/time_members.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/get_solution.hpp:
-
 /opt/ros/humble/include/rclcpp/rclcpp/subscription_content_filter_options.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/predicate_filter.h:
 
 /usr/include/boost/preprocessor/list/reverse.hpp:
 
@@ -2417,11 +2429,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/kdl/utilities/kdl-config.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__builder.hpp:
-
 /usr/include/boost/type_traits/detail/is_function_cxx_11.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/memory_strategies.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__traits.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/transform__traits.hpp:
 
@@ -2434,6 +2446,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/rmw/rmw/events_statuses/liveliness_changed.h:
 
 /usr/include/c++/11/bit:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/compute_ik.h:
 
 /opt/ros/humble/include/rmw/rmw/qos_policy_kind.h:
 
@@ -2478,6 +2492,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/integer/integer_mask.hpp:
 
 /usr/include/c++/11/variant:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/introspection.h:
 
 /opt/ros/humble/include/rcutils/rcutils/types/char_array.h:
 
@@ -2549,9 +2565,9 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_request__builder.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/execute_task_solution.hpp:
-
 /opt/ros/humble/include/rcl/rcl/guard_condition.h:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_solution__struct.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/node_topics_interface_traits.hpp:
 
@@ -2582,6 +2598,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/c++/11/bits/istream.tcc:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point__struct.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp:
 
 /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/color_rgba__traits.hpp:
 
@@ -2663,6 +2681,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/c++/11/bits/uniform_int_dist.h:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
+
 /usr/include/eigen3/Eigen/src/Cholesky/LLT.h:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
@@ -2678,10 +2698,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__type_support.hpp:
 
 /usr/include/c++/11/bits/range_access.h:
 
@@ -2700,8 +2716,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/modify_planning_scene.h:
 
 /usr/include/c++/11/bits/exception_ptr.h:
 
@@ -2899,13 +2913,13 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution_info__traits.hpp:
-
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__builder.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/joint_limits__type_support.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_request__type_support.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stage.h:
 
 /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h:
 
@@ -2928,8 +2942,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/msg/detail/mesh_file__struct.hpp:
 
 /usr/include/c++/11/cmath:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/planner_interface.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/detail/qos_parameters.hpp:
 
@@ -3021,8 +3033,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__type_support.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_solution__traits.hpp:
-
 /usr/include/c++/11/tr1/special_function_util.h:
 
 /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__type_support.hpp:
@@ -3047,10 +3057,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/c++/11/bits/shared_ptr.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fix_collision_objects.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/solution.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
 /usr/include/c++/11/debug/debug.h:
@@ -3058,6 +3064,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/rcl/rcl/publisher.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__builder.hpp:
 
 /usr/include/c++/11/system_error:
 
@@ -3109,6 +3117,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-consts.h:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/connect.h:
+
 /usr/include/c++/11/streambuf:
 
 /opt/ros/humble/include/rclcpp/rclcpp/detail/rmw_implementation_specific_publisher_payload.hpp:
@@ -3148,6 +3158,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__traits.hpp:
 
 /usr/include/c++/11/chrono:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/detail/execute_task_solution__traits.hpp:
 
 /usr/include/c++/11/bits/quoted_string.h:
 
@@ -3243,8 +3255,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/eigen3/Eigen/src/Core/PartialReduxEvaluator.h:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__type_support.hpp:
-
 /usr/include/boost/type_traits/remove_reference.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/qos_overriding_options.hpp:
@@ -3313,11 +3323,15 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/eigen3/Eigen/src/Core/Dot.h:
 
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/action/execute_task_solution.hpp:
+
 /usr/include/c++/11/typeindex:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
 /usr/include/x86_64-linux-gnu/asm/errno.h:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/stage_statistics__struct.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
@@ -3377,9 +3391,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/trajectory_execution_info.h:
-
 /usr/include/c++/11/cstdio:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
 /opt/ros/humble/include/geometric_shapes/geometric_shapes/check_isometry.h:
 
@@ -3400,8 +3416,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/c++/11/unordered_map:
 
 /opt/ros/humble/include/rclcpp/rclcpp/executors/single_threaded_executor.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__type_support.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/wait_set.hpp:
 
@@ -3489,7 +3503,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__builder.hpp:
 
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/sub_solution__traits.hpp:
+
 /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages.h:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
 
@@ -3536,8 +3554,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/random/detail/integer_log2.hpp:
 
 /opt/ros/humble/include/rcutils/rcutils/logging_macros.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__traits.hpp:
 
 /usr/include/boost/preprocessor/repeat.hpp:
 
@@ -3597,11 +3613,11 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/c++/11/bits/stl_bvector.h:
 
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__type_support.hpp:
+
 /usr/include/c++/11/bits/vector.tcc:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/types.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__struct.hpp:
 
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/topic_statistics_collector.hpp:
 
@@ -3626,8 +3642,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/eigen3/Eigen/src/Core/util/ForwardDeclarations.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/is_ros_compatible_type.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__struct.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/loaned_message.hpp:
 
@@ -3730,6 +3744,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__type_support.hpp:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__builder.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/trajectory_execution_info.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__type_support.hpp:
 
@@ -3879,8 +3895,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/rclcpp/rclcpp/subscription_wait_set_mask.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/property__traits.hpp:
-
 /opt/ros/humble/include/rclcpp/rclcpp/wait_result.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/wait_result_kind.hpp:
@@ -3897,11 +3911,9 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /root/ws_moveit/install/moveit_core/include/moveit/macros/class_forward.h:
 
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_statistics__traits.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/polygon__struct.hpp:
 
@@ -3922,8 +3934,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/x86_64-linux-gnu/bits/local_lim.h:
 
 /usr/include/boost/mpl/aux_/lambda_arity_param.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_place_pose.h:
 
 /opt/ros/humble/include/action_msgs/action_msgs/srv/cancel_goal.hpp:
 
@@ -3951,8 +3961,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/utils.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
-
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/intra_process_setting.hpp:
@@ -3964,8 +3972,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/joint_limits__builder.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/joint_interpolation.h:
 
 /opt/ros/humble/include/random_numbers/random_numbers.h:
 
@@ -4003,8 +4009,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/boost/type_traits/is_volatile.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution_info__struct.hpp:
-
 /usr/include/boost/limits.hpp:
 
 /usr/include/boost/integer.hpp:
@@ -4036,6 +4040,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/type_traits/is_integral.hpp:
 
 /usr/include/boost/type_traits/integral_constant.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/solution_info__struct.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/functors/NullaryFunctors.h:
 
@@ -4099,8 +4105,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__struct.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__struct.hpp:
-
 /usr/include/boost/version.hpp:
 
 /usr/include/boost/type_traits/make_unsigned.hpp:
@@ -4115,8 +4119,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/boost/mpl/aux_/static_cast.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/utils.h:
-
 /opt/ros/humble/include/geometric_shapes/geometric_shapes/shapes.h:
 
 /usr/include/boost/mpl/aux_/config/eti.hpp:
@@ -4126,6 +4128,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/mpl/aux_/na_spec.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__type_support.hpp:
+
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/solvers.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point32__struct.hpp:
 
@@ -4155,6 +4159,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/emmintrin.h:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/container.h:
+
 /opt/ros/humble/include/visualization_msgs/visualization_msgs/msg/marker_array.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/error_constants.h:
@@ -4171,7 +4177,7 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/boost/mpl/aux_/config/nttp.hpp:
 
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/action/detail/execute_task_solution__builder.hpp:
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/srv/detail/get_solution__struct.hpp:
 
 /usr/include/eigen3/Eigen/src/QR/FullPivHouseholderQR.h:
 
@@ -4192,8 +4198,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/rcutils/rcutils/types/rcutils_ret.h:
 
 /usr/include/boost/preprocessor/logical/bool.hpp:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_statistics__struct.hpp:
 
 /usr/include/boost/preprocessor/debug/error.hpp:
 
@@ -4219,8 +4223,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/eigen3/Eigen/src/Geometry/Scaling.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/solvers/pipeline_planner.h:
-
 /opt/ros/humble/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__struct.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__builder.hpp:
@@ -4228,8 +4230,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/preprocessor/logical/compl.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/util/Macros.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__builder.hpp:
 
 /usr/include/boost/preprocessor/list/fold_right.hpp:
 
@@ -4252,6 +4252,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/received_message_age.hpp:
 
 /usr/include/boost/preprocessor/tuple/rem.hpp:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/pose.hpp:
 
@@ -4278,8 +4280,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/boost/random/detail/disable_warnings.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/ArrayBase.h:
-
-/root/ws_moveit/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__struct.hpp:
 
 /usr/include/boost/random/detail/enable_warnings.hpp:
 
@@ -4495,8 +4495,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/eigen3/Eigen/src/Core/products/SelfadjointProduct.h:
 
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fixed_state.h:
-
 /usr/include/c++/11/bits/stl_iterator_base_types.h:
 
 /usr/include/eigen3/Eigen/src/Core/Select.h:
@@ -4504,6 +4502,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/eigen3/Eigen/src/Core/products/TriangularMatrixVector.h:
 
 /usr/include/eigen3/Eigen/src/misc/RealSvd2x2.h:
+
+/root/ws_moveit/build/moveit_task_constructor_msgs/rosidl_generator_cpp/moveit_task_constructor_msgs/msg/detail/task_description__traits.hpp:
 
 /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__traits.hpp:
 
@@ -4577,6 +4577,8 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 
 /usr/include/eigen3/Eigen/src/Geometry/AlignedBox.h:
 
+/root/ws_moveit/src/moveit_task_constructor/core/include/moveit/task_constructor/stages/current_state.h:
+
 /usr/include/c++/11/bits/allocator.h:
 
 /usr/include/linux/limits.h:
@@ -4588,8 +4590,6 @@ doc/tutorials/pick_and_place_with_moveit_task_constructor/CMakeFiles/mtc_tutoria
 /usr/include/c++/11/bits/charconv.h:
 
 /usr/include/eigen3/Eigen/src/StlSupport/details.h:
-
-/root/ws_moveit/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/generate_grasp_pose.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
 

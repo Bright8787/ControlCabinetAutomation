@@ -1,3 +1,1 @@
-# Extras module needed for dependencies to find boost components
-
-find_package(Boost REQUIRED COMPONENTS system thread)
+/root/ws_moveit/src/moveit2/moveit_plugins/moveit_ros_control_interface/ConfigExtras.cmake

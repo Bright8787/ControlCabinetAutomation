@@ -1182,12 +1182,12 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/visibility_constraint__traits.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/constraints__type_support.hpp \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
-  /root/ws_moveit/install/moveit_ros_warehouse/include/moveit_warehouse_export.h \
+  /root/ws_moveit/build/moveit_ros_warehouse/moveit_warehouse_export.h \
   /root/ws_moveit/install/moveit_core/include/moveit/kinematic_constraints/utils.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h \
   /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/model.h \
   /usr/include/tinyxml2.h \
   /usr/include/c++/11/climits \
   /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
@@ -1212,7 +1212,7 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
   /opt/ros/humble/include/urdf/urdf/urdfdom_compatibility.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_world/types.h \
   /opt/ros/humble/include/urdf/urdf/visibility_control.hpp \
-  /root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h \
+  /root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h \
   /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model.h \
   /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp \
@@ -2277,6 +2277,8 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__type_support.hpp:
 
+/opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__builder.hpp:
+
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/attached_collision_object.hpp:
 
 /opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/collision_object__builder.hpp:
@@ -2436,8 +2438,6 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 /usr/include/boost/mpl/at_fwd.hpp:
 
 /usr/include/boost/mpl/value_type_fwd.hpp:
-
-/usr/include/boost/mpl/key_type_fwd.hpp:
 
 /usr/include/boost/mpl/count_fwd.hpp:
 
@@ -3375,7 +3375,9 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/joint_model_group.h:
 
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/visibility_control.h:
+/usr/include/boost/mpl/key_type_fwd.hpp:
+
+/root/ws_moveit/src/srdfdom/include/srdfdom/visibility_control.h:
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/color.h:
 
@@ -3419,6 +3421,8 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 
 /usr/include/tinyxml2.h:
 
+/root/ws_moveit/src/srdfdom/include/srdfdom/model.h:
+
 /root/ws_moveit/install/moveit_core/include/moveit/exceptions/exceptions.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/robot_model/robot_model.h:
@@ -3426,10 +3430,6 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 /root/ws_moveit/install/moveit_core/include/moveit/robot_state/robot_state.h:
 
 /root/ws_moveit/install/moveit_core/include/moveit/kinematic_constraints/utils.h:
-
-/opt/ros/humble/include/moveit_msgs/moveit_msgs/msg/detail/attached_collision_object__builder.hpp:
-
-/root/ws_moveit/install/moveit_ros_warehouse/include/moveit_warehouse_export.h:
 
 /usr/include/boost/mpl/aux_/reverse_fold_impl.hpp:
 
@@ -3604,6 +3604,8 @@ move_group_interface/CMakeFiles/moveit_move_group_interface.dir/src/move_group_i
 /opt/ros/humble/include/rmw/rmw/qos_policy_kind.h:
 
 /usr/include/boost/mpl/logical.hpp:
+
+/root/ws_moveit/build/moveit_ros_warehouse/moveit_warehouse_export.h:
 
 /usr/include/c++/11/bits/list.tcc:
 
@@ -5538,8 +5540,6 @@ move_group_interface/moveit_move_group_interface_export.h:
 /root/ws_moveit/install/moveit_core/include/moveit/robot_state/attached_body.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter_map.hpp:
-
-/root/ws_moveit/install/srdfdom/include/srdfdom/srdfdom/model.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
