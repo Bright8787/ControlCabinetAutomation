@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(yaskawa_moveit_config)
+project(yaskawa_gp8_moveit_config)
 
 find_package(ament_cmake REQUIRED)
 

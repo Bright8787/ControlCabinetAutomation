@@ -5,9 +5,9 @@ moveit_setup_assistant_config:
   srdf:
     relative_path: config/motoman_gp8.srdf
   package_settings:
-    author_name: Purin Kitsakul
-    author_email: p.kitsakul@fraunhofer.ipk
-    generated_timestamp: 1781883379
+    author_name: Phurin Kitsakul
+    author_email: phurin8787@gmail.com
+    generated_timestamp: 1782294996
   control_xacro:
     command:
       - position

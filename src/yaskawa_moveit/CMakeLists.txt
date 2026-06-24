@@ -21,7 +21,18 @@ ament_target_dependencies(
   "rclcpp"
 )
 
-install(TARGETS yaskawa_moveit
+add_executable(yaskawa_task src/yaskawa_task.cpp)
+target_include_directories(yaskawa_task PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+target_compile_features(yaskawa_task PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+ament_target_dependencies(
+  yaskawa_task
+  "moveit_ros_planning_interface"
+  "rclcpp"
+)
+
+install(TARGETS yaskawa_moveit yaskawa_task
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

@@ -27,6 +27,7 @@ int main(int argc, char * argv[])
               current_pose.pose.position.x,
               current_pose.pose.position.y,
               current_pose.pose.position.z);
+              
   // Set a target Pose
   // auto const target_pose = []{
   //   geometry_msgs::msg::Pose msg;
@@ -36,11 +37,13 @@ int main(int argc, char * argv[])
   //   msg.position.z = 0.5;
   //   return msg;
   // }();
+
   // move_group_interface.setPoseTarget(target_pose, "tool0");
   auto target = move_group_interface.getCurrentPose("tool0").pose;
 
   target.position.x -= 0.1;
   target.position.y -= 0.1;
+  target.position.z -= 0.1;
 
   RCLCPP_INFO(logger,
               "Target pose: %.3f %.3f %.3f",
@@ -48,6 +51,7 @@ int main(int argc, char * argv[])
               target.position.y,
               target.position.z);
   move_group_interface.setPoseTarget(target, "tool0");
+
   // Create a plan to that target pose
   auto const [success, plan] = [&move_group_interface]{
     moveit::planning_interface::MoveGroupInterface::Plan msg;

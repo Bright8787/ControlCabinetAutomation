@@ -4,6 +4,7 @@
 
     <!-- Import motoman_gp8 urdf file -->
     <xacro:include filename="$(find motoman_gp8_support)/urdf/moto.urdf" />
+    
 
     <!-- Import control_xacro -->
     <xacro:include filename="motoman_gp8.ros2_control.xacro" />
