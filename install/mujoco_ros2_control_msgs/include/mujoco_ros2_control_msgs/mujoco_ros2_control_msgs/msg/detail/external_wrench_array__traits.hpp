@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_cpp/mujoco_ros2_control_msgs/msg/detail/external_wrench_array__traits.hpp

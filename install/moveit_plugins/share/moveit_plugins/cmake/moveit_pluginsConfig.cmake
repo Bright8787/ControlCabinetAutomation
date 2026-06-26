@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_plugins/ament_cmake_core/moveit_pluginsConfig.cmake

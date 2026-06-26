@@ -1,1 +1,0 @@
-/root/ws_moveit/build/motoman_ma2010_support/ament_cmake_core/motoman_ma2010_supportConfig.cmake

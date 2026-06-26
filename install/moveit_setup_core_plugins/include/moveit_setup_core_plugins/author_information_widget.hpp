@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2/moveit_setup_assistant/moveit_setup_core_plugins/include/moveit_setup_core_plugins/author_information_widget.hpp

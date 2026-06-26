@@ -1,1 +1,0 @@
-/root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_plugins/include/mujoco_ros2_control_plugins/heartbeat_publisher_plugin.hpp

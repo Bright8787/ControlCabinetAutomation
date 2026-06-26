@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_typesupport_fastrtps_c/mujoco_ros2_control_msgs/msg/detail/external_wrench__rosidl_typesupport_fastrtps_c.h

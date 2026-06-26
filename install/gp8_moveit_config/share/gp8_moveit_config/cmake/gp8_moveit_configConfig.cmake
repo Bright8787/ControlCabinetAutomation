@@ -1,1 +1,0 @@
-/root/ws_moveit/build/gp8_moveit_config/ament_cmake_core/gp8_moveit_configConfig.cmake

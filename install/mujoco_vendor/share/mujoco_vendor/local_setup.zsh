@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_vendor/ament_cmake_environment_hooks/local_setup.zsh

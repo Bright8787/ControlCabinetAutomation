@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_setup_framework/ament_cmake_core/moveit_setup_frameworkConfig.cmake

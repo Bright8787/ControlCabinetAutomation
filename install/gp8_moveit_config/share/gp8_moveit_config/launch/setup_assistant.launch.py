@@ -1,1 +1,0 @@
-/root/ws_moveit/src/gp8_moveit_config/launch/setup_assistant.launch.py

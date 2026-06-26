@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_py/mujoco_ros2_control_msgs/srv/_apply_external_wrench_s.c

@@ -1,9 +1,0 @@
-/root/ws_moveit/install/mujoco_ros2_control/lib/libmujoco_ros2_control.so
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/resources/scene.xml
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/resources/mujoco_logo.png
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/find_missing_inertias.py
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/make_mjcf_from_robot_description.py
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/robot_description_to_mjcf.sh
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/requirements.txt
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport.cmake
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport-debug.cmake

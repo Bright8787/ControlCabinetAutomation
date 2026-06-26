@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_hybrid_planning/ament_cmake_environment_hooks/local_setup.sh

@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit_task_constructor/msgs/msg/TaskDescription.msg

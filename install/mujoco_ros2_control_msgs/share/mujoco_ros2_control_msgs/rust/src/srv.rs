@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_rs/mujoco_ros2_control_msgs/rust/src/srv.rs

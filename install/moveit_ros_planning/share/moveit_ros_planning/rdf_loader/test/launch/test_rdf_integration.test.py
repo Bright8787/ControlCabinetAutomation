@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2/moveit_ros/planning/rdf_loader/test/launch/test_rdf_integration.test.py

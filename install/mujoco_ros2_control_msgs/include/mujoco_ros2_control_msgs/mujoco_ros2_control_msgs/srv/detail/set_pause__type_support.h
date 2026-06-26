@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_c/mujoco_ros2_control_msgs/srv/detail/set_pause__type_support.h

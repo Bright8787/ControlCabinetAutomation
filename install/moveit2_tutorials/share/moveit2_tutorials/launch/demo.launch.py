@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2_tutorials/doc/tutorials/quickstart_in_rviz/launch/demo.launch.py

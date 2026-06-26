@@ -1,9 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/uninstall.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/mujoco_ros2_control_demos_uninstall.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/test.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/edit_cache.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/rebuild_cache.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/list_install_components.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/install.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/install/local.dir
-/root/ws_moveit/build/mujoco_ros2_control_demos/CMakeFiles/install/strip.dir

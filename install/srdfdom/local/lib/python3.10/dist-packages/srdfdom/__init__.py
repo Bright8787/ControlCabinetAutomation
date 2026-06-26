@@ -1,1 +1,0 @@
-/root/ws_moveit/src/srdfdom/srdfdom/__init__.py

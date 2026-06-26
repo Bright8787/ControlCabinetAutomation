@@ -1,1 +1,0 @@
-/root/ws_moveit/build/motoman_gp12_support/ament_cmake_environment_hooks/local_setup.sh

@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_setup_app_plugins/ament_cmake_environment_hooks/local_setup.bash

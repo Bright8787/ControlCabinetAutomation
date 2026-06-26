@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_ros_planning_interface/ament_cmake_environment_hooks/local_setup.bash

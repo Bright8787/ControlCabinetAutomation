@@ -1,6 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:msg/ExternalWrench.idl
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:msg/ExternalWrenchArray.idl
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:srv/ResetWorld.idl
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:srv/SetPause.idl
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:srv/StepSimulation.idl
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_adapter/mujoco_ros2_control_msgs:srv/ApplyExternalWrench.idl

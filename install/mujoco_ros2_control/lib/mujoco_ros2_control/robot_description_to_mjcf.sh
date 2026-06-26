@@ -1,1 +1,0 @@
-/root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control/scripts/robot_description_to_mjcf.sh

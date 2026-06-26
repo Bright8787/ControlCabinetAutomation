@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_task_constructor_capabilities/ament_cmake_environment_hooks/local_setup.zsh

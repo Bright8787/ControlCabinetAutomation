@@ -1,1 +1,0 @@
-/root/ws_moveit/src/mujoco_ros2_control/mujoco_ros2_control_demos/launch/01_basic_robot.launch.py

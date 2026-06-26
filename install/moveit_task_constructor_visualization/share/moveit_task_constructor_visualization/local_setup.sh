@@ -1,1 +1,0 @@
-/root/ws_moveit/build/moveit_task_constructor_visualization/ament_cmake_environment_hooks/local_setup.sh

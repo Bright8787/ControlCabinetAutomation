@@ -1,6 +1,0 @@
-/root/ws_moveit/install/moveit_task_constructor_core/lib/libmoveit_task_constructor_core_stages.so
-/root/ws_moveit/install/moveit_task_constructor_core/lib/libmoveit_task_constructor_core_stage_plugins.so
-/root/ws_moveit/install/moveit_task_constructor_core/lib/libmoveit_task_constructor_core.so
-/root/ws_moveit/install/moveit_task_constructor_core/share/moveit_task_constructor_core/cmake/pybind11Targets.cmake
-/root/ws_moveit/install/moveit_task_constructor_core/share/moveit_task_constructor_core/cmake/moveit_task_constructor_coreTargetsExport.cmake
-/root/ws_moveit/install/moveit_task_constructor_core/share/moveit_task_constructor_core/cmake/moveit_task_constructor_coreTargetsExport-release.cmake

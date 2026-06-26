@@ -1,1 +1,0 @@
-/root/ws_moveit/src/rosparam_shortcuts/launch/example.launch.py

@@ -1,1 +1,0 @@
-/root/ws_moveit/src/rosparam_shortcuts/include/rosparam_shortcuts/node_parameters.h

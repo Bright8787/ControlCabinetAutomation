@@ -1,1 +1,0 @@
-/root/ws_moveit/build/rosparam_shortcuts/ament_cmake_core/rosparam_shortcutsConfig.cmake

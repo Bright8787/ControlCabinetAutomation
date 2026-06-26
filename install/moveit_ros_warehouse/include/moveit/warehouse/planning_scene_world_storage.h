@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2/moveit_ros/warehouse/include/moveit/warehouse/planning_scene_world_storage.h

@@ -1,1 +1,0 @@
-/root/ws_moveit/build/motoman_resources/ament_cmake_core/motoman_resourcesConfig-version.cmake

@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_ros2_control_msgs/rosidl_generator_py/mujoco_ros2_control_msgs/_mujoco_ros2_control_msgs_s.ep.rosidl_typesupport_fastrtps_c.c

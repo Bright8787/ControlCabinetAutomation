@@ -1,4 +1,0 @@
-source;share/yaskawa_moveit/local_setup.bash
-source;share/yaskawa_moveit/local_setup.dsv
-source;share/yaskawa_moveit/local_setup.sh
-source;share/yaskawa_moveit/local_setup.zsh

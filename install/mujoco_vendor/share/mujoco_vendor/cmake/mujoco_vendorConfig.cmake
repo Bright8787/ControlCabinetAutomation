@@ -1,1 +1,0 @@
-/root/ws_moveit/build/mujoco_vendor/ament_cmake_core/mujoco_vendorConfig.cmake

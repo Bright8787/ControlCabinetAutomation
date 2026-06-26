@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2/moveit_ros/perception/point_containment_filter/include/moveit/point_containment_filter/shape_mask.h

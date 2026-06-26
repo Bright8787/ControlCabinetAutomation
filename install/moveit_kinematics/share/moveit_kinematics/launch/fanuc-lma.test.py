@@ -1,1 +1,0 @@
-/root/ws_moveit/src/moveit2/moveit_kinematics/test/launch/fanuc-lma.test.py

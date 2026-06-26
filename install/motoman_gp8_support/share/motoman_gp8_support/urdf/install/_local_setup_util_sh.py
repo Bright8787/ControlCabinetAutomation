@@ -1,1 +1,0 @@
-/root/ws_moveit/src/motoman/motoman_gp8_support/urdf/install/_local_setup_util_sh.py
