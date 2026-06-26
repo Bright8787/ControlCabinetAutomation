@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/root/ws_moveit/build/mujoco_ros2_control/_deps/lodepng-src
 
-CXX_FLAGS = -fPIC
+CXX_FLAGS = -g -fPIC
 

@@ -6,4 +6,4 @@
 /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/robot_description_to_mjcf.sh
 /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/scripts/requirements.txt
 /root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport.cmake
-/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport-noconfig.cmake
+/root/ws_moveit/install/mujoco_ros2_control/share/mujoco_ros2_control/cmake/export_mujoco_ros2_controlExport-debug.cmake

@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/root/ws_moveit/install/mujoco_vendor/opt/mujoco_vendor/simulate -I/root/ws_moveit/install/mujoco_vendor/opt/mujoco_vendor/include -isystem /root/ws_moveit/install/mujoco_vendor/share/mujoco_vendor/cmake/../../../opt/mujoco_vendor/include
 
-CXX_FLAGS = -fPIC -Wno-missing-field-initializers -Wno-unused-parameter -Wno-sign-compare -Wno-psabi
+CXX_FLAGS = -g -fPIC -Wno-missing-field-initializers -Wno-unused-parameter -Wno-sign-compare -Wno-psabi
 

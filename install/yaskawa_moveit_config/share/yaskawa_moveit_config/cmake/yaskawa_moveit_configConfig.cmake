@@ -1,1 +1,0 @@
-/root/ws_moveit/build/yaskawa_moveit_config/ament_cmake_core/yaskawa_moveit_configConfig.cmake

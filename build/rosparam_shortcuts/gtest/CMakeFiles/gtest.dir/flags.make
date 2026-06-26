@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/root/ws_moveit/src/rosparam_shortcuts/include -I/opt/ros/humble/src/gtest_vendor/. -isystem /opt/ros/humble/src/gtest_vendor/include
 
-CXX_FLAGS = -fPIC -Wno-missing-field-initializers -std=c++17 -Wno-null-dereference
+CXX_FLAGS = -O3 -DNDEBUG -fPIC -Wno-missing-field-initializers -std=c++17 -Wno-null-dereference
 

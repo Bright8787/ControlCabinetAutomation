@@ -1,1 +1,0 @@
-/root/ws_moveit/src/yaskawa_moveit_config/launch/rsp.launch.py

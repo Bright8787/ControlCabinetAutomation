@@ -210,6 +210,19 @@ yaskawa_moveit/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_moveit.dir/build.make CMakeFiles/yaskawa_moveit.dir/build
 .PHONY : yaskawa_moveit/fast
 
+#=============================================================================
+# Target rules for targets named yaskawa_task
+
+# Build rule for target.
+yaskawa_task: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 yaskawa_task
+.PHONY : yaskawa_task
+
+# fast build rule for target.
+yaskawa_task/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_task.dir/build.make CMakeFiles/yaskawa_task.dir/build
+.PHONY : yaskawa_task/fast
+
 src/yaskawa_moveit.o: src/yaskawa_moveit.cpp.o
 .PHONY : src/yaskawa_moveit.o
 
@@ -234,6 +247,30 @@ src/yaskawa_moveit.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_moveit.dir/build.make CMakeFiles/yaskawa_moveit.dir/src/yaskawa_moveit.cpp.s
 .PHONY : src/yaskawa_moveit.cpp.s
 
+src/yaskawa_task.o: src/yaskawa_task.cpp.o
+.PHONY : src/yaskawa_task.o
+
+# target to build an object file
+src/yaskawa_task.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_task.dir/build.make CMakeFiles/yaskawa_task.dir/src/yaskawa_task.cpp.o
+.PHONY : src/yaskawa_task.cpp.o
+
+src/yaskawa_task.i: src/yaskawa_task.cpp.i
+.PHONY : src/yaskawa_task.i
+
+# target to preprocess a source file
+src/yaskawa_task.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_task.dir/build.make CMakeFiles/yaskawa_task.dir/src/yaskawa_task.cpp.i
+.PHONY : src/yaskawa_task.cpp.i
+
+src/yaskawa_task.s: src/yaskawa_task.cpp.s
+.PHONY : src/yaskawa_task.s
+
+# target to generate assembly for a file
+src/yaskawa_task.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yaskawa_task.dir/build.make CMakeFiles/yaskawa_task.dir/src/yaskawa_task.cpp.s
+.PHONY : src/yaskawa_task.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -250,9 +287,13 @@ help:
 	@echo "... uninstall"
 	@echo "... yaskawa_moveit_uninstall"
 	@echo "... yaskawa_moveit"
+	@echo "... yaskawa_task"
 	@echo "... src/yaskawa_moveit.o"
 	@echo "... src/yaskawa_moveit.i"
 	@echo "... src/yaskawa_moveit.s"
+	@echo "... src/yaskawa_task.o"
+	@echo "... src/yaskawa_task.i"
+	@echo "... src/yaskawa_task.s"
 .PHONY : help
 
 

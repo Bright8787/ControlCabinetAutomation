@@ -78,6 +78,7 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
   /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
   /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/c++/11/cstdint \
   /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h \
   /usr/include/stdint.h \
@@ -146,8 +147,11 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/alloca.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/c++/11/bits/std_abs.h \
   /usr/include/c++/11/cstdio \
   /usr/include/stdio.h \
@@ -156,6 +160,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
   /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
   /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/c++/11/cerrno \
   /usr/include/errno.h \
   /usr/include/x86_64-linux-gnu/bits/errno.h \
@@ -207,6 +213,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
   /usr/include/c++/11/cstring \
   /usr/include/string.h \
   /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
   /opt/ros/humble/include/urdf/urdf/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/model.h \
   /opt/ros/humble/include/urdfdom_headers/urdf_model/link.h \
@@ -343,6 +351,7 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
   /usr/include/x86_64-linux-gnu/bits/confname.h \
   /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
   /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/linux/close_range.h \
   /usr/include/regex.h \
@@ -465,6 +474,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /usr/include/x86_64-linux-gnu/bits/confname.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
@@ -565,6 +576,26 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/c++/11/ostream:
 
+/usr/include/c++/11/bits/enable_special_members.h:
+
+/usr/include/c++/11/bits/codecvt.h:
+
+/usr/include/c++/11/bits/basic_ios.tcc:
+
+/usr/include/linux/types.h:
+
+/usr/include/x86_64-linux-gnu/c++/11/bits/ctype_inline.h:
+
+/usr/include/c++/11/bits/streambuf_iterator.h:
+
+/usr/include/x86_64-linux-gnu/c++/11/bits/ctype_base.h:
+
+/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_statx_timestamp.h:
+
+/usr/include/c++/11/cwctype:
+
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
@@ -586,6 +617,10 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
 
 /usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+
+/usr/include/wctype.h:
+
+/usr/include/sched.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/gthr-default.h:
 
@@ -635,7 +670,9 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
 
-/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+/usr/include/c++/11/bits/locale_facets.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
 /usr/include/c++/11/bits/stringfwd.h:
 
@@ -649,10 +686,6 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h:
 
-/opt/ros/humble/src/gtest_vendor/include/gtest/gtest-message.h:
-
-/usr/include/c++/11/cwchar:
-
 /usr/include/unistd.h:
 
 /usr/include/x86_64-linux-gnu/bits/statx.h:
@@ -664,6 +697,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/include/c++/11/bits/stl_tempbuf.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
 
@@ -775,6 +810,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/x86_64-linux-gnu/asm/errno.h:
 
 /usr/include/x86_64-linux-gnu/sys/cdefs.h:
@@ -796,10 +833,6 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdarg.h:
 
 /usr/include/c++/11/debug/assertions.h:
-
-/usr/include/c++/11/functional:
-
-/usr/include/linux/errno.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h:
 
@@ -875,6 +908,10 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /opt/ros/humble/include/urdfdom_headers/urdf_model/link.h:
 
+/opt/ros/humble/src/gtest_vendor/include/gtest/internal/gtest-port.h:
+
+/usr/include/c++/11/bits/specfun.h:
+
 /usr/include/x86_64-linux-gnu/asm/bitsperlong.h:
 
 /usr/include/c++/11/backward/binders.h:
@@ -919,6 +956,10 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
 
+/usr/include/c++/11/functional:
+
+/usr/include/linux/errno.h:
+
 /root/ws_moveit/src/srdfdom/include/srdfdom/srdf_writer.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h:
@@ -957,6 +998,12 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
+/opt/ros/humble/src/gtest_vendor/include/gtest/gtest-message.h:
+
+/usr/include/c++/11/cwchar:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
 /usr/include/alloca.h:
 
 /usr/include/c++/11/bits/stl_heap.h:
@@ -967,6 +1014,10 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/stdio.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
 
 /usr/include/c++/11/cerrno:
@@ -974,12 +1025,6 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/include/x86_64-linux-gnu/bits/signum-arch.h:
 
 /usr/include/x86_64-linux-gnu/bits/errno.h:
-
-/usr/include/sched.h:
-
-/usr/include/wctype.h:
-
-/usr/include/x86_64-linux-gnu/c++/11/bits/ctype_base.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
 
@@ -1017,9 +1062,13 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
 /usr/include/c++/11/bits/stl_bvector.h:
 
 /usr/include/c++/11/bits/vector.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
 /usr/include/c++/11/memory:
 
@@ -1045,6 +1094,10 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/c++/11/tr1/bessel_function.tcc:
 
+/usr/include/string.h:
+
+/usr/include/c++/11/bits/streambuf.tcc:
+
 /usr/include/tinyxml2.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h:
@@ -1058,10 +1111,6 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/include/c++/11/string:
 
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/c++/11/bits/streambuf.tcc:
-
-/usr/include/string.h:
 
 /usr/include/pthread.h:
 
@@ -1089,6 +1138,8 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/siginfo_t.h:
@@ -1109,10 +1160,6 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
-/opt/ros/humble/src/gtest_vendor/include/gtest/internal/gtest-port.h:
-
-/usr/include/c++/11/bits/specfun.h:
-
 /usr/include/c++/11/limits:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
@@ -1125,9 +1172,9 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 
 /usr/include/c++/11/tr1/beta_function.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
-
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:
+
+/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/c++/11/tr1/legendre_function.tcc:
 
@@ -1158,23 +1205,3 @@ CMakeFiles/test_cpp_C.dir/test/test_parser.cpp.o: /root/ws_moveit/src/srdfdom/te
 /usr/include/c++/11/bits/uniform_int_dist.h:
 
 /usr/include/c++/11/bits/basic_ios.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_statx_timestamp.h:
-
-/usr/include/c++/11/cwctype:
-
-/usr/include/c++/11/bits/streambuf_iterator.h:
-
-/usr/include/linux/types.h:
-
-/usr/include/x86_64-linux-gnu/c++/11/bits/ctype_inline.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/c++/11/bits/locale_facets.tcc:
-
-/usr/include/c++/11/bits/enable_special_members.h:
-
-/usr/include/c++/11/bits/codecvt.h:
-
-/usr/include/c++/11/bits/basic_ios.tcc:

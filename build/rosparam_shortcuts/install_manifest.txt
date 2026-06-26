@@ -1,3 +1,3 @@
 /root/ws_moveit/install/rosparam_shortcuts/lib/librosparam_shortcuts.so
 /root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport.cmake
-/root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport-noconfig.cmake
+/root/ws_moveit/install/rosparam_shortcuts/share/rosparam_shortcuts/cmake/export_rosparam_shortcutsExport-release.cmake

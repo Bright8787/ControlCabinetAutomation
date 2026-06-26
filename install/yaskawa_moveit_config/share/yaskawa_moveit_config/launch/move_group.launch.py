@@ -1,1 +1,0 @@
-/root/ws_moveit/src/yaskawa_moveit_config/launch/move_group.launch.py

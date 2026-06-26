@@ -876,7 +876,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "ament_cmake_core/rosparam_shortcutsConfig.cmake"
   "ament_cmake_core/stamps/nameConfig-version.cmake.in.stamp"
   "ament_cmake_core/rosparam_shortcutsConfig-version.cmake"
-  "ament_cmake_symlink_install_targets_0_.cmake"
+  "ament_cmake_symlink_install_targets_0_Release.cmake"
   "ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/rosparam_shortcuts"
   "ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/rosparam_shortcuts"
   "ament_cmake_index/share/ament_index/resource_index/packages/rosparam_shortcuts"

@@ -6,5 +6,5 @@ CXX_DEFINES = -DTEST_RESOURCE_LOCATION=\"/root/ws_moveit/src/srdfdom/test/resour
 
 CXX_INCLUDES = -I/opt/ros/humble/src/gtest_vendor/. -isystem /opt/ros/humble/src/gtest_vendor/include
 
-CXX_FLAGS = -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -Wall -Wextra -Wpedantic
 
