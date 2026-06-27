@@ -63,7 +63,10 @@ def generate_launch_description():
         package="moveit_ros_move_group",
         executable="move_group",
         output="screen",
-        parameters=[moveit_config.to_dict()],
+        parameters=[
+            moveit_config.to_dict(),
+            {"capabilities": "move_group/ExecuteTaskSolutionCapability"},
+        ],
         arguments=["--ros-args", "--log-level", "info"],
     )
 
