@@ -11,7 +11,7 @@ WiringServer::WiringServer(const rclcpp::NodeOptions & options)
     std::bind(&WiringServer::wireInsertionService, this,
       std::placeholders::_1, std::placeholders::_2));
 
-  wire_routing_service_ = this->create_service<std_srvs::srv::SetBool>(
+  wire_routing_service_ = this->create_service<wiring_node::srv::PlanPath>(
     "wire_routing",
     std::bind(&WiringServer::wireRoutingService, this,
       std::placeholders::_1, std::placeholders::_2));
@@ -26,7 +26,18 @@ void WiringServer::init()
 {
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
     shared_from_this(), "gp8_arm");
-  RCLCPP_INFO(this->get_logger(), "MoveGroupInterface initialised for group: gp8_arm");
+
+  namespace mtc = moveit::task_constructor;
+  pipeline_planner = std::make_shared<mtc::solvers::PipelinePlanner>(shared_from_this(), "ompl");
+  pipeline_planner->setMaxVelocityScalingFactor(0.3);
+  pipeline_planner->setMaxAccelerationScalingFactor(0.3);
+  cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
+  cartesian_planner->setMaxVelocityScalingFactor(0.05);
+  cartesian_planner->setMaxAccelerationScalingFactor(0.05);
+  cartesian_planner->setStepSize(0.01);
+  cartesian_planner->setMinFraction(0.95); 
+
+  RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
 
 bool WiringServer::planCartesianPath(
@@ -38,7 +49,6 @@ bool WiringServer::planCartesianPath(
   waypoints.push_back(target_pose.pose);
 
   geometry_msgs::msg::Pose current = move_group_interface->getCurrentPose().pose;
-  waypoints.push_back(current);
   RCLCPP_INFO(this->get_logger(),
     "Current pose — position: (%.3f, %.3f, %.3f)  orientation: (x=%.3f, y=%.3f, z=%.3f, w=%.3f)",
     current.position.x, current.position.y, current.position.z,
@@ -142,25 +152,11 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
   task.stages()->setName("wire_insertion");
-  task.loadRobotModel(shared_from_this());
+  task.setRobotModel(move_group_interface->getRobotModel());
 
-
-  const auto& arm_group_name = "gp8_arm";
-  const auto& tool_frame = "link_6_t";  // actual tip link from the URDF
   // Set task properties
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
-
-  // Planner for free-space approach: OMPL
-  auto pipeline_planner = std::make_shared<mtc::solvers::PipelinePlanner>(shared_from_this(), "ompl");
-  pipeline_planner->setMaxVelocityScalingFactor(0.3);
-  pipeline_planner->setMaxAccelerationScalingFactor(0.3);
-
-  // Planner for straight-line insertion: Cartesian
-  auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
-  cartesian_planner->setMaxVelocityScalingFactor(0.05);
-  cartesian_planner->setMaxAccelerationScalingFactor(0.05);
-  cartesian_planner->setStepSize(0.01); // 1cm steps
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
@@ -168,51 +164,47 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
 
-
   // Stage 2: move to approach pose (5cm above target, tool pointing down)
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
 
     geometry_msgs::msg::PoseStamped approach_pose = target_pose;
+    
     approach_pose.pose.position.z += 0.05; // 5cm above insertion point
-    approach_pose.pose.orientation.x = 1.0; // tool pointing down
-    approach_pose.pose.orientation.y = 0.0;
-    approach_pose.pose.orientation.z = 0.0;
-    approach_pose.pose.orientation.w = 0.0;
 
     stage->setIKFrame(tool_frame);
     stage->setGoal(approach_pose);
     task.add(std::move(stage));
   }
 
-  // // Stage 3: move straight down 5cm for insertion (Cartesian, world -Z)
-  // {
-  //   auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
-  //   stage->setGroup("gp8_arm");
-  //   stage->setIKFrame("tool0");
+  // Stage 3: move straight down 5cm for insertion (Cartesian, world -Z)
+  {
+    auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
+    stage->setGroup(arm_group_name);
+    stage->setIKFrame(tool_frame);
 
-  //   geometry_msgs::msg::Vector3Stamped direction;
-  //   direction.header.frame_id = "base_link";
-  //   direction.vector.z = -0.05;
+    geometry_msgs::msg::Vector3Stamped direction;
+    direction.header.frame_id = "base_link";
+    direction.vector.z = -0.05;
 
-  //   stage->setDirection(direction);
-  //   task.add(std::move(stage));
-  // }
+    stage->setDirection(direction);
+    task.add(std::move(stage));
+  }
 
-  // // Stage 4: retract straight back up
-  // {
-  //   auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
-  //   stage->setGroup("gp8_arm");
-  //   stage->setIKFrame("tool0");
+  // Stage 4: retract straight back up
+  {
+    auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
+    stage->setGroup(arm_group_name);
+    stage->setIKFrame(tool_frame);
 
-  //   geometry_msgs::msg::Vector3Stamped direction;
-  //   direction.header.frame_id = "base_link";
-  //   direction.vector.z = 0.05;
+    geometry_msgs::msg::Vector3Stamped direction;
+    direction.header.frame_id = "base_link";
+    direction.vector.z = 0.05;
 
-  //   stage->setDirection(direction);
-  //   task.add(std::move(stage));
-  // }
+    stage->setDirection(direction);
+    task.add(std::move(stage));
+  }
 
   // Plan — solutions are sent to RViz automatically for preview
   try
@@ -233,18 +225,79 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
 
   // 4. Execute
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
-  
   task.execute(*task.solutions().front());
 }
 
 void WiringServer::wireRoutingService(
-  const std::shared_ptr<std_srvs::srv::SetBool::Request> request,
-  std::shared_ptr<std_srvs::srv::SetBool::Response> response)
+  const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
+  std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
 {
-  RCLCPP_INFO(this->get_logger(), "wireRoutingService called with data=%d", request->data);
 
-  // TODO: implement wire routing logic here
+  RCLCPP_INFO(this->get_logger(), "wireRoutingService called");
+  
+  namespace mtc = moveit::task_constructor;
+  mtc::Task task;
+  task.stages()->setName("wire_wiring");
+  task.setRobotModel(move_group_interface->getRobotModel());
 
+  // Set task properties
+  task.setProperty("group", arm_group_name);
+  task.setProperty("ik_frame", tool_frame);
+
+  // Stage 1: capture current robot state
+  auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
+  mtc::Stage* current_state_ptr = nullptr;
+  current_state_ptr = stage_state_current.get();
+  task.add(std::move(stage_state_current));
+
+  // Stage 2: Test Move straight line along wire canal
+  {
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
+    stage->setGroup(arm_group_name);
+
+    // geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
+    // // Fix Z-Position
+    // moveit_msgs::msg::OrientationConstraint ocm;
+
+    // ocm.header.frame_id = "base_link";
+    // ocm.link_name = tool_frame;
+    // ocm.orientation = current_pose.pose.orientation;
+    // ocm.absolute_x_axis_tolerance = M_PI;
+    // ocm.absolute_y_axis_tolerance = M_PI;
+    // ocm.absolute_z_axis_tolerance = 0.1;
+    // ocm.weight = 1.0;
+
+    // moveit_msgs::msg::Constraints path_constraints;
+    // path_constraints.orientation_constraints.emplace_back(ocm);
+    // stage->setPathConstraints(path_constraints);
+
+    stage->setIKFrame(tool_frame);
+    stage->setGoal(request->target_pose);
+    task.add(std::move(stage));
+
+  }
+  // TODO: Create a loop for multiple routing paths
+
+  // Plan — solutions are sent to RViz automatically for preview
+  try
+  {
+    task.init();
+  }
+  catch (mtc::InitStageException& e)
+  {
+    RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
+    return;
+  }
+
+  // 3. Plan
+  if (!task.plan(5)) {
+    RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
+    return;
+  }
+
+  // 4. Execute
+  RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
+  task.execute(*task.solutions().front());
   response->success = true;
   response->message = "Wire routing handled successfully";
 }
@@ -254,7 +307,7 @@ int main(int argc, char ** argv)
   rclcpp::init(argc, argv);
 
   rclcpp::NodeOptions options;
-  options.automatically_declare_parameters_from_overrides(true); //Not having this caused my planner to give zero time to all trajectory points - so cartesian planners work but OMPL plannners do not.
+  options.automatically_declare_parameters_from_overrides(true); 
   std::shared_ptr<WiringServer> node = std::make_shared<WiringServer>(options);
   rclcpp::executors::MultiThreadedExecutor executor;
   executor.add_node(node);

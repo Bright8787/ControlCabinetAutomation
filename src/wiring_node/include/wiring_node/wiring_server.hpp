@@ -25,8 +25,8 @@ private:
       std::shared_ptr<wiring_node::srv::PlanPath::Response> response);
 
   void wireRoutingService(
-      const std::shared_ptr<std_srvs::srv::SetBool::Request> request,
-      std::shared_ptr<std_srvs::srv::SetBool::Response> response);
+      const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
+  std::shared_ptr<wiring_node::srv::PlanPath::Response> response);
 
   bool planPath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
   
@@ -38,10 +38,15 @@ private:
   void wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
 
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_insertion_service_;
-  rclcpp::Service<std_srvs::srv::SetBool>::SharedPtr wire_routing_service_;
+  rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;
   rclcpp::Publisher<moveit_msgs::msg::DisplayTrajectory>::SharedPtr display_traj_pub_;
 
   std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface;
+  std::shared_ptr<moveit::task_constructor::solvers::PipelinePlanner> pipeline_planner;
+  std::shared_ptr<moveit::task_constructor::solvers::CartesianPath> cartesian_planner;
+  
+  const std::string arm_group_name = "gp8_arm";
+  const std::string tool_frame = "tool0";
 };
 
 #endif // WIRING_SERVER_HPP_

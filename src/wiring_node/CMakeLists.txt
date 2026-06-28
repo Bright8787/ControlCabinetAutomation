@@ -16,6 +16,7 @@ find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/PlanPath.srv"
+  "srv/WireInsert.srv"
   DEPENDENCIES geometry_msgs moveit_msgs
 )
 
