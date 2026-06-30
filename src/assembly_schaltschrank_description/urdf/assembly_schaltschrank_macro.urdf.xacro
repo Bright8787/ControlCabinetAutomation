@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<robot name="assembly_schaltschrank" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:macro name="assembly_schaltschrank" params="prefix">
+
+<xacro:include filename="$(find assembly_schaltschrank_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find assembly_schaltschrank_description)/urdf/assembly_schaltschrank.trans" />
+<xacro:include filename="$(find assembly_schaltschrank_description)/urdf/assembly_schaltschrank.gazebo" />
+<link name="${prefix}base_link">
+  <visual>
+    <geometry>
+      <mesh filename="package://assembly_schaltschrank_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <collision>
+    <geometry>
+      <mesh filename="package://assembly_schaltschrank_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="10.0"/>
+    <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+  </inertial>
+</link>
+
+
+</xacro:macro>
+</robot>

@@ -1,5 +1,17 @@
 #include "wiring_node/wiring_server.hpp"
+#include <Eigen/Geometry>
 #include <geometry_msgs/msg/pose_stamped.hpp>
+#include <moveit_msgs/msg/collision_object.hpp>
+#include <moveit_msgs/msg/planning_scene.hpp>
+#include <shape_msgs/msg/mesh.hpp>
+#include <geometric_shapes/shapes.h>
+#include <geometric_shapes/mesh_operations.h>
+#include <geometric_shapes/shape_operations.h>
+#include <tf2_ros/static_transform_broadcaster.h>
+#include <geometry_msgs/msg/transform_stamped.hpp>
+#include <tf2_ros/buffer.h>
+#include <tf2_ros/transform_listener.h>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <chrono>
 #include <thread>
 
@@ -22,10 +34,21 @@ WiringServer::WiringServer(const rclcpp::NodeOptions & options)
   RCLCPP_INFO(this->get_logger(), "WiringServer ready.");
 }
 
+geometry_msgs::msg::TransformStamped WiringServer::transformCabinetFrameToBaseLink(){
+
+    try {
+      transformCabinetFrame = tf_buffer_->lookupTransform("base_link", "cabinet_frame", tf2::TimePointZero);
+    } catch (const tf2::TransformException & ex) {
+      RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
+    }
+    return transformCabinetFrame;
+}
 void WiringServer::init()
 {
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
     shared_from_this(), "gp8_arm");
+  tf_buffer_ = std::make_shared<tf2_ros::Buffer>(this->get_clock());
+  tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
   namespace mtc = moveit::task_constructor;
   pipeline_planner = std::make_shared<mtc::solvers::PipelinePlanner>(shared_from_this(), "ompl");
@@ -36,8 +59,80 @@ void WiringServer::init()
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
   cartesian_planner->setStepSize(0.01);
   cartesian_planner->setMinFraction(0.95); 
+  frame_id = move_group_interface->getPlanningFrame();
+
+  auto pose_msg = geometry_msgs::msg::PoseStamped();
+  pose_msg.header.frame_id = "base_link";
+  pose_msg.pose.position.x = 0.25;
+  pose_msg.pose.position.y = 0.0;
+  pose_msg.pose.position.z = 0.0;
+
+  addCabinetToScene(pose_msg);
+
+  auto transformCabinetFrame_ = transformCabinetFrameToBaseLink();
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
+}
+
+void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose)
+{
+
+  moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
+  moveit_msgs::msg::CollisionObject cabinet;
+  cabinet.id = "cabinet";
+  cabinet.header.frame_id = frame_id;
+
+  const std::string cabinet_mesh_path =
+    "file:///root/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+    "/share/assembly_schaltschrank_description/meshes/base_link.stl";
+  shapes::Mesh * mesh = shapes::createMeshFromResource(
+      cabinet_mesh_path,
+      Eigen::Vector3d(0.001, 0.001, 0.001)  // mm → m
+  );
+  if (!mesh) {
+      RCLCPP_ERROR(this->get_logger(), "Failed to load cabinet mesh from: %s", cabinet_mesh_path.c_str());
+      return;
+  }
+  shape_msgs::msg::Mesh cabinet_mesh_msg;
+  shapes::ShapeMsg cabinet_shape_msg;
+  shapes::constructMsgFromShape(mesh, cabinet_shape_msg);
+  cabinet_mesh_msg = boost::get<shape_msgs::msg::Mesh>(cabinet_shape_msg);
+  delete mesh;
+
+  cabinet.meshes.push_back(cabinet_mesh_msg);
+
+  geometry_msgs::msg::Pose pose;
+  pose.position.x = target_pose.pose.position.x;   
+  pose.position.y = target_pose.pose.position.y;
+  pose.position.z = target_pose.pose.position.z;
+  cabinet.mesh_poses.push_back(pose);
+
+  cabinet.operation = moveit_msgs::msg::CollisionObject::ADD;
+
+  moveit_msgs::msg::ObjectColor cabinet_color;
+  cabinet_color.id = cabinet.id;
+  cabinet_color.color.r = 0.0f;
+  cabinet_color.color.g = 0.6f;
+  cabinet_color.color.b = 1.0f;
+  cabinet_color.color.a = 1.0f;
+
+  planning_scene_interface.applyCollisionObjects({cabinet}, {cabinet_color});
+
+  if (!tf_broadcaster_) {
+    tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
+  }
+
+  geometry_msgs::msg::TransformStamped tf_msg;
+  tf_msg.header.stamp = this->now();
+  tf_msg.header.frame_id = frame_id;
+  tf_msg.child_frame_id = "cabinet_frame";
+  tf_msg.transform.translation.x = pose.position.x;
+  tf_msg.transform.translation.y = pose.position.y;
+  tf_msg.transform.translation.z = pose.position.z;
+  tf_broadcaster_->sendTransform(tf_msg);
+
+  RCLCPP_INFO(this->get_logger(), "Cabinet added to planning scene");
+
 }
 
 bool WiringServer::planCartesianPath(
@@ -108,40 +203,11 @@ void WiringServer::wireInsertionService(
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
-  // // Approach the target
-  // geometry_msgs::msg::PoseStamped target_pose = request->target_pose;
-  // target_pose.pose.position.z +=  0.05;                   // Change later depends on the connection point pattern 
-  // target_pose.pose.orientation.x = 1.0;
-  // target_pose.pose.orientation.y = 0.0;
-  // target_pose.pose.orientation.z = 0.0;
-  // target_pose.pose.orientation.w = 0.0;
-  // move_group_interface->setPoseTarget(target_pose, "tool0");
+  // transform it into base_link so MoveIt can plan to it
+  geometry_msgs::msg::PoseStamped pose_in_base_link;
+  tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
 
-  // move_group_interface->setMaxVelocityScalingFactor(0.5);
-  // move_group_interface->setMaxAccelerationScalingFactor(0.5);
-
-  // moveit::planning_interface::MoveGroupInterface::Plan plan;
-  // bool success = planPath(plan);
-  // response->success = success;
-  // response->trajectory = plan.trajectory_;
-  // response->message = success ? "Wire insertion path planned successfully"
-  //                              : "Planning failed — check pose reachability and constraints";
-  // executePath(plan);
-
-  // rclcpp::sleep_for(std::chrono::milliseconds(1000));
-
-  // target_pose.pose.position.z = request->target_pose.pose.position.z;
-  // move_group_interface->setPoseTarget(target_pose, "tool0"); // Change Velocity later
-  // move_group_interface->setMaxVelocityScalingFactor(0.05);
-  // move_group_interface->setMaxAccelerationScalingFactor(0.05);
-
-  // success = planCartesianPath(target_pose, plan);
-  // response->success = success;
-  // response->trajectory = plan.trajectory_;
-  // response->message = success ? "Wire insertion path planned successfully"
-  //                              : "Planning failed — check pose reachability and constraints";
-  // executePath(plan);
-  wireInsertionMTC(request->target_pose);
+  wireInsertionMTC(pose_in_base_link);
   response->success = true;
   response->message = "Wire insertion MTC task completed";
 

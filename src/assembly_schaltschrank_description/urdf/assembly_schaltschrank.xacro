@@ -1,0 +1,5 @@
+<?xml version="1.0" ?>
+<robot name="assembly_schaltschrank" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find assembly_schaltschrank_description)/urdf/assembly_schaltschrank_macro.urdf.xacro" />
+  <xacro:assembly_schaltschrank prefix="" />
+</robot>

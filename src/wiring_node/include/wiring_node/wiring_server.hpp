@@ -4,6 +4,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include <std_srvs/srv/set_bool.hpp>
 #include <moveit/move_group_interface/move_group_interface.h>
+#include <moveit/planning_scene_interface/planning_scene_interface.h>
 #include <moveit_msgs/msg/display_trajectory.hpp>
 #include <moveit_msgs/msg/constraints.hpp>
 #include <moveit_msgs/msg/orientation_constraint.hpp>
@@ -11,6 +12,10 @@
 #include <moveit/task_constructor/task.h>
 #include <moveit/task_constructor/solvers.h>
 #include <moveit/task_constructor/stages.h>
+#include <tf2_ros/static_transform_broadcaster.h>
+#include <tf2_ros/buffer.h>
+#include <tf2_ros/transform_listener.h>
+#include <geometry_msgs/msg/transform_stamped.hpp>
 #include <memory>
 
 class WiringServer : public rclcpp::Node
@@ -18,6 +23,7 @@ class WiringServer : public rclcpp::Node
 public:
   explicit WiringServer(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
   void init();
+  std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface;
 
 private:
   void wireInsertionService(
@@ -36,17 +42,25 @@ private:
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
   void wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
+  void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
+  geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();
 
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_insertion_service_;
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;
   rclcpp::Publisher<moveit_msgs::msg::DisplayTrajectory>::SharedPtr display_traj_pub_;
 
-  std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface;
   std::shared_ptr<moveit::task_constructor::solvers::PipelinePlanner> pipeline_planner;
   std::shared_ptr<moveit::task_constructor::solvers::CartesianPath> cartesian_planner;
-  
   const std::string arm_group_name = "gp8_arm";
   const std::string tool_frame = "tool0";
+  std::string frame_id;
+
+  std::shared_ptr<tf2_ros::StaticTransformBroadcaster> tf_broadcaster_;
+  std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
+  std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
+  geometry_msgs::msg::TransformStamped transformCabinetFrame;
+
+
 };
 
 #endif // WIRING_SERVER_HPP_

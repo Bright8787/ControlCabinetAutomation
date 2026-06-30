@@ -12,6 +12,9 @@ find_package(geometry_msgs REQUIRED)
 find_package(moveit_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_task_constructor_core REQUIRED)
+find_package(geometric_shapes REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
@@ -26,9 +29,12 @@ ament_target_dependencies(wiring_server
   rclcpp
   std_srvs
   geometry_msgs
+  tf2_geometry_msgs
   moveit_msgs
   moveit_ros_planning_interface
   moveit_task_constructor_core
+  geometric_shapes
+  tf2_ros
 )
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
 target_link_libraries(wiring_server "${cpp_typesupport_target}")
