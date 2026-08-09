@@ -2,12 +2,10 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="motoman_gp8">
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
 
-    <!-- Import motoman_gp8 urdf file -->
     <xacro:include filename="$(find motoman_gp8_support)/urdf/moto.urdf" />
 
     <xacro:include filename="motoman_gp8.ros2_control.xacro" />
 
-
-    <xacro:motoman_gp8_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/> 
+    <xacro:motoman_gp8_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
 </robot>

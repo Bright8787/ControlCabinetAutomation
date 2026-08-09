@@ -1,0 +1,74 @@
+ros2 service call /wire_routing wiring_node/srv/PlanPath "{
+  target_pose: [
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.4, y: 0.0, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.3, y: 0.0, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.3, y: 0.1, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.4, y: 0.1, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    }
+  
+  ]
+}"
+
+ros2 service call /wire_routing wiring_node/srv/PlanPath "{
+  target_pose: [
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.4, y: 0.0, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.4, y: 0.1, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.38, y: 0.1, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.38, y: 0.0, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    },
+    {
+      header: {frame_id: 'base_link'},
+      pose: {
+        position: {x: 0.4, y: 0.0, z: 0.3},
+        orientation: {x: 1.0, y: 0.0, z: 0.0, w: 0.0}
+      }
+    }
+  ]
+}"
+

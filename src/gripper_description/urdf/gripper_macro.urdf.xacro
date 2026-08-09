@@ -1,0 +1,226 @@
+<?xml version="1.0" ?>
+<robot name="gripper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:macro name="gripper" params="prefix">
+
+<xacro:include filename="$(find gripper_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find gripper_description)/urdf/gripper.trans" />
+<xacro:include filename="$(find gripper_description)/urdf/gripper.gazebo" />
+
+<link name="${prefix}tool_changer">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="5.41646"/>
+    <inertia ixx="0.01178" ixy="9.6519e-05" ixz="4.8358e-05" iyy="0.01142" iyz="1.5997e-05" izz="0.005434"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/tool_changer.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/tool_changer.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+  </link>
+
+<link name="${prefix}gripper_slider_right">
+  <inertial>
+    <origin xyz="0.0019080278936847318 1.4497084088738177e-13 -0.005130196690324607" rpy="0 0 0"/>
+    <mass value="0.0630367061624759"/>
+    <inertia ixx="1e-05" iyy="3e-06" izz="1e-05" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_slider_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_slider_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_slider_left">
+  <inertial>
+    <origin xyz="-0.0019080278936858177 -1.4136435078082599e-13 -0.005130196690324607" rpy="0 0 0"/>
+    <mass value="0.0630367061624759"/>
+    <inertia ixx="1e-05" iyy="3e-06" izz="1e-05" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_slider_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_slider_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_finger_left">
+  <inertial>
+    <origin xyz="0.0012980001153544973 -0.027881436717066523 -0.0002508732874994257" rpy="0 0 0"/>
+    <mass value="0.16059293076142486"/>
+    <inertia ixx="6.8e-05" iyy="1.4e-05" izz="7.5e-05" ixy="1.2e-05" iyz="-1e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_finger_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_finger_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_finger_right">
+  <inertial>
+    <origin xyz="-0.001299064296383854 -0.02788143671706656 -0.00025087328748321647" rpy="0 0 0"/>
+    <mass value="0.16059293076142483"/>
+    <inertia ixx="6.8e-05" iyy="1.4e-05" izz="7.5e-05" ixy="-1.2e-05" iyz="-1e-06" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_finger_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_finger_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_tcp_left">
+  <inertial>
+    <origin xyz="0.012674366043217236 -0.005772817747259296 0.0013726389983974019" rpy="0 0 0"/>
+    <mass value="0.04897160723174168"/>
+    <inertia ixx="3e-06" iyy="6e-06" izz="5e-06" ixy="1e-06" iyz="0.0" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_left.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_tcp_right">
+  <inertial>
+    <origin xyz="-0.01261356625684905 -0.0057728177472593095 0.0013726389983973464" rpy="0 0 0"/>
+    <mass value="0.04897160723174169"/>
+    <inertia ixx="3e-06" iyy="6e-06" izz="5e-06" ixy="-1e-06" iyz="0.0" ixz="1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_right.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="${prefix}gripper_body">
+  <inertial>
+    <origin xyz="-0.005208436044364153 -0.015404573071124196 0.03303942512377697" rpy="0 0 0"/>
+    <mass value="2.3190325353989105"/>
+    <inertia ixx="0.002398" iyy="0.002031" izz="0.002579" ixy="-0.000121" iyz="-6.2e-05" ixz="2.6e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_body.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="gripper_color0"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://gripper_description/meshes/gripper_body.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="${prefix}Slider 6" type="prismatic">
+  <origin xyz="0.01 0.0131 0.0787" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_body"/>
+  <child link="${prefix}gripper_slider_right"/>
+  <axis xyz="1.0 0.0 0.0"/>
+  <limit upper="0.005" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="${prefix}Slider 7" type="prismatic">
+  <mimic joint="${prefix}Slider 6" multiplier="1" offset="0"/>
+  <origin xyz="-0.01 0.0131 0.0787" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_body"/>
+  <child link="${prefix}gripper_slider_left"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+  <limit upper="0.005" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="${prefix}Rigid 12" type="fixed">
+  <origin xyz="-0.01 0.0 -0.00495" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_slider_left"/>
+  <child link="${prefix}gripper_finger_left"/>
+</joint>
+
+<joint name="${prefix}Rigid 16" type="fixed">
+  <origin xyz="0.01 0.0 -0.00495" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_slider_right"/>
+  <child link="${prefix}gripper_finger_right"/>
+</joint>
+
+<joint name="${prefix}Rigid 17" type="fixed">
+  <origin xyz="-0.005 -0.055375 -0.00075" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_finger_left"/>
+  <child link="${prefix}gripper_tcp_left"/>
+</joint>
+
+<joint name="${prefix}Rigid 18" type="fixed">
+  <origin xyz="0.005057 -0.055375 -0.00075" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_finger_right"/>
+  <child link="${prefix}gripper_tcp_right"/>
+</joint>
+
+<joint name="${prefix}Rigid 21" type="fixed">
+  <origin xyz="-0.0 0.0 0.13365" rpy="0 0 0"/>
+  <parent link="${prefix}tool_changer"/>
+  <child link="${prefix}gripper_body"/>
+</joint>
+
+</xacro:macro>
+</robot>

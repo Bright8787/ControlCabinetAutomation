@@ -18,7 +18,7 @@
 WiringServer::WiringServer(const rclcpp::NodeOptions & options)
 : Node("wiring_server", options)
 {
-  wire_insertion_service_ = this->create_service<wiring_node::srv::PlanPath>(
+  wire_insertion_service_ = this->create_service<wiring_node::srv::WireInsert>(
     "wire_insertion",
     std::bind(&WiringServer::wireInsertionService, this,
       std::placeholders::_1, std::placeholders::_2));
@@ -46,7 +46,7 @@ geometry_msgs::msg::TransformStamped WiringServer::transformCabinetFrameToBaseLi
 void WiringServer::init()
 {
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
-    shared_from_this(), "gp8_arm");
+    shared_from_this(), "gp7_arm");
   tf_buffer_ = std::make_shared<tf2_ros::Buffer>(this->get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
@@ -198,8 +198,8 @@ void WiringServer::executePath(moveit::planning_interface::MoveGroupInterface::P
 }
 
 void WiringServer::wireInsertionService(
-  const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
-  std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
+  const std::shared_ptr<wiring_node::srv::WireInsert::Request> request,
+  std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
@@ -293,10 +293,29 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
   task.execute(*task.solutions().front());
 }
-
 void WiringServer::wireRoutingService(
   const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
   std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
+{
+  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
+
+  // transform it into base_link so MoveIt can plan to it
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
+  for(const auto & subPath : request->target_pose){
+
+    geometry_msgs::msg::PoseStamped pose_in_base_link; 
+    tf2::doTransform(subPath, pose_in_base_link, transformCabinetFrame);
+    pose_in_base_link_v.push_back(pose_in_base_link);
+  }
+  
+  wireRoutingServiceMTC(pose_in_base_link_v);
+  response->success = true;
+  response->message = "Wire insertion MTC task completed";
+
+}
+
+void WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
+
 {
 
   RCLCPP_INFO(this->get_logger(), "wireRoutingService called");
@@ -305,10 +324,15 @@ void WiringServer::wireRoutingService(
   mtc::Task task;
   task.stages()->setName("wire_wiring");
   task.setRobotModel(move_group_interface->getRobotModel());
-
   // Set task properties
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
+
+  if (target_poses.size() < 2) {
+      RCLCPP_ERROR(this->get_logger(), "Need at least 2 poses for routing");
+      return;
+  }
+
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
@@ -316,9 +340,9 @@ void WiringServer::wireRoutingService(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
 
-  // Stage 2: Test Move straight line along wire canal
+  // Stage 2: Approach the source wire duct first
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", pipeline_planner);
     stage->setGroup(arm_group_name);
 
     // geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
@@ -338,13 +362,28 @@ void WiringServer::wireRoutingService(
     // stage->setPathConstraints(path_constraints);
 
     stage->setIKFrame(tool_frame);
-    stage->setGoal(request->target_pose);
+    stage->setGoal(target_poses[0]);
     task.add(std::move(stage));
 
   }
-  // TODO: Create a loop for multiple routing paths
+  // Stage 3: Move along sub paths
+  for (size_t i = 1; i < target_poses.size() - 1; i++){
+      auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
+      stage->setGroup(arm_group_name);
+      stage->setIKFrame(tool_frame);
+      stage->setGoal(target_poses[i]);
+      task.add(std::move(stage));
+  }
 
-  // Plan — solutions are sent to RViz automatically for preview
+  // Stage 4: Approach the goal wire duct 
+  {
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", pipeline_planner);
+    stage->setGroup(arm_group_name);
+    stage->setIKFrame(tool_frame);
+    stage->setGoal(target_poses[target_poses.size() - 1]);
+    task.add(std::move(stage));
+  }
+
   try
   {
     task.init();
@@ -364,8 +403,7 @@ void WiringServer::wireRoutingService(
   // 4. Execute
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
   task.execute(*task.solutions().front());
-  response->success = true;
-  response->message = "Wire routing handled successfully";
+
 }
 
 int main(int argc, char ** argv)
