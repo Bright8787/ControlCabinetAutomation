@@ -175,6 +175,8 @@
   </collision>
 </link>
 
+<link name="${prefix}TCP"/>
+
 <joint name="${prefix}Slider 6" type="prismatic">
   <origin xyz="0.01 0.0131 0.0787" rpy="0 0 0"/>
   <parent link="${prefix}gripper_body"/>
@@ -220,6 +222,12 @@
   <origin xyz="-0.0 0.0 0.13365" rpy="0 0 0"/>
   <parent link="${prefix}tool_changer"/>
   <child link="${prefix}gripper_body"/>
+</joint>
+
+<joint name="${prefix}Rigid 19" type="fixed">
+  <origin xyz="-0.025057 -0.013 0.0237" rpy="0 0 0"/>
+  <parent link="${prefix}gripper_tcp_right"/>
+  <child link="${prefix}TCP"/>
 </joint>
 
 </xacro:macro>

@@ -54,7 +54,7 @@ private:
 
   std::shared_ptr<moveit::task_constructor::solvers::PipelinePlanner> pipeline_planner;
   std::shared_ptr<moveit::task_constructor::solvers::CartesianPath> cartesian_planner;
-  const std::string arm_group_name = "gp8_arm";
+  const std::string arm_group_name = "gp7_arm";
   const std::string tool_frame = "tcp";
   std::string frame_id;
 
