@@ -3,6 +3,8 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit_msgs/msg/collision_object.hpp>
 #include <moveit_msgs/msg/planning_scene.hpp>
+#include <moveit_msgs/msg/robot_trajectory.hpp>
+#include <moveit_task_constructor_msgs/msg/solution.hpp>
 #include <shape_msgs/msg/mesh.hpp>
 #include <geometric_shapes/shapes.h>
 #include <geometric_shapes/mesh_operations.h>
@@ -207,29 +209,45 @@ void WiringServer::wireInsertionService(
   geometry_msgs::msg::PoseStamped pose_in_base_link;
   tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
 
-  wireInsertionMTC(pose_in_base_link);
-  response->success = true;
-  response->message = "Wire insertion MTC task completed";
+  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories = wireInsertionMTC(pose_in_base_link);
 
+  if (trajectories.empty()){
+    response->success = false;
+    response->trajectories = trajectories;
+    response->message = "Wire insertion MTC task incompleted";
+  }else{
+    response->success = true;
+    response->trajectories = trajectories;
+    response->message = "Wire insertion MTC task completed";
+  }
+  return;
 }
 
-void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose)
+std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireInsertionMTC(
+  const geometry_msgs::msg::PoseStamped & target_pose)
 {
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
+  task.enableIntrospection();
+
   task.stages()->setName("wire_insertion");
   task.setRobotModel(move_group_interface->getRobotModel());
 
   // Set task properties
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
+  
+  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories;
+  // Disable warnings for this line, as it's a variable that's set but not used 
+  #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+    mtc::Stage* current_state_ptr = nullptr; 
+  #pragma GCC diagnostic pop
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
-  mtc::Stage* current_state_ptr = nullptr;
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
-
   // Stage 2: move to approach pose (5cm above target, tool pointing down)
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
@@ -280,18 +298,33 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
   catch (mtc::InitStageException& e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
-    return;
+    return {};
   }
 
   // 3. Plan
   if (!task.plan(5)) {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
-    return;
+    return {};
   }
 
   // 4. Execute
+  const auto  solution = task.solutions().front();
+  auto& introspection = task.introspection();
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
-  task.execute(*task.solutions().front());
+  task.execute(*solution);
+  introspection.publishSolution(*solution); // Broadcast the best solution
+  
+  moveit_task_constructor_msgs::msg::Solution solution_msg;
+  solution->toMsg(solution_msg, &introspection);
+
+  for (const auto& sub_traj : solution_msg.sub_trajectory) {
+    const moveit_msgs::msg::RobotTrajectory& traj = sub_traj.trajectory;
+    RCLCPP_INFO(get_logger(), "stage %u: %zu points",
+                sub_traj.info.stage_id, traj.joint_trajectory.points.size());
+    // traj.joint_trajectory / traj.multi_dof_joint_trajectory is the actual path'
+    trajectories.push_back(sub_traj.trajectory);
+  }
+  return trajectories;
 }
 
 void WiringServer::wireRoutingService(
@@ -309,13 +342,20 @@ void WiringServer::wireRoutingService(
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
   
-  wireRoutingServiceMTC(pose_in_base_link_v);
-  response->success = true;
-  response->message = "Wire insertion MTC task completed";
+  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories =  wireRoutingServiceMTC(pose_in_base_link_v);
 
+  if (trajectories.empty()){
+    response->success = false;
+    response->trajectories = trajectories;
+    response->message = "Wire Routing MTC task incompleted";
+  }else{
+    response->success = true;
+    response->trajectories = trajectories;
+    response->message = "Wire Routing MTC task completed";
+  }
 }
 
-void WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
+std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
 
 {
 
@@ -323,6 +363,7 @@ void WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::P
   
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
+  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories; 
   task.stages()->setName("wire_wiring");
   task.setRobotModel(move_group_interface->getRobotModel());
   // Set task properties
@@ -331,14 +372,15 @@ void WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::P
 
   if (target_poses.size() < 2) {
       RCLCPP_ERROR(this->get_logger(), "Need at least 2 poses for routing");
-      return;
+      return {};
+
   }
 
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
-  mtc::Stage* current_state_ptr = nullptr;
-  current_state_ptr = stage_state_current.get();
+  // mtc::Stage* current_state_ptr = nullptr;
+  // current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
 
   // Stage 2: Approach the source wire duct first
@@ -392,19 +434,34 @@ void WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::P
   catch (mtc::InitStageException& e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
-    return;
+    return {};
+
   }
 
   // 3. Plan
   if (!task.plan(5)) {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
-    return;
+    return {};
+
   }
 
   // 4. Execute
+  const auto  solution = task.solutions().front();
+  auto& introspection = task.introspection();
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
-  task.execute(*task.solutions().front());
+  task.execute(*solution);
+  introspection.publishSolution(*solution); // Broadcast the best solution
+  
+  moveit_task_constructor_msgs::msg::Solution solution_msg;
+  solution->toMsg(solution_msg, &introspection);
 
+  for (const auto& sub_traj : solution_msg.sub_trajectory) {
+    const moveit_msgs::msg::RobotTrajectory& traj = sub_traj.trajectory;
+    RCLCPP_INFO(get_logger(), "stage %u: %zu points",
+                sub_traj.info.stage_id, traj.joint_trajectory.points.size());
+    trajectories.push_back(sub_traj.trajectory);
+  }
+  return trajectories;
 }
 
 int main(int argc, char ** argv)

@@ -6,6 +6,7 @@
 #include <moveit/move_group_interface/move_group_interface.h>
 #include <moveit/planning_scene_interface/planning_scene_interface.h>
 #include <moveit_msgs/msg/display_trajectory.hpp>
+#include <moveit_msgs/msg/robot_trajectory.hpp>
 #include <moveit_msgs/msg/constraints.hpp>
 #include <moveit_msgs/msg/orientation_constraint.hpp>
 #include <wiring_node/srv/plan_path.hpp>
@@ -42,8 +43,8 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
-  void wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
-  void wireRoutingServiceMTC(const  std::vector<geometry_msgs::msg::PoseStamped> & target_poses); 
+  std::vector<moveit_msgs::msg::RobotTrajectory> wireInsertionMTC( const geometry_msgs::msg::PoseStamped & target_pose);
+  std::vector<moveit_msgs::msg::RobotTrajectory> wireRoutingServiceMTC(const  std::vector<geometry_msgs::msg::PoseStamped> & target_poses); 
 
   void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
   geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();

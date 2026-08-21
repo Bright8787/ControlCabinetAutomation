@@ -1,5 +1,5 @@
 geometry_msgs/PoseStamped[] target_pose
 ---
-moveit_msgs/RobotTrajectory trajectory
+moveit_msgs/RobotTrajectory[] trajectories
 bool success
 string message
