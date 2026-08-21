@@ -9,15 +9,15 @@ from ament_index_python.packages import get_package_share_directory
 def generate_launch_description():
 
     moveit_config = (
-        MoveItConfigsBuilder("motoman_gp8", package_name="yaskawa_gp8_moveit_config")
-        .robot_description(file_path="config/motoman_gp8.urdf.xacro")
-        .robot_description_semantic(file_path="config/motoman_gp8.srdf")
+        MoveItConfigsBuilder("motoman_gp7", package_name="yaskawa_gp7_moveit_config")
+        .robot_description(file_path="config/motoman_gp7.urdf.xacro")
+        .robot_description_semantic(file_path="config/motoman_gp7.srdf")
         .planning_pipelines(pipelines=["ompl"])
         .to_moveit_configs()
     )
 
     joint_limits_yaml = os.path.join(
-        get_package_share_directory("yaskawa_gp8_moveit_config"),
+        get_package_share_directory("yaskawa_gp7_moveit_config"),
         "config",
         "joint_limits.yaml",
     )

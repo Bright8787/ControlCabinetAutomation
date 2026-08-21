@@ -6,13 +6,14 @@
     <xacro:include filename="$(find yaskawa_gp7_moveit_config)/urdf/moto.urdf" />
     <!-- Import gripper urdf file -->
     <xacro:include filename="$(find gripper_description)/urdf/gripper_macro.urdf.xacro" />
-    <xacro:gripper prefix="gripper_" />
-    <!-- Attach the gripper to the robot tool0-->
+
+    <!-- <xacro:gripper prefix="gripper_" />
+    Attach the gripper to the robot tool0
     <joint name="gripper_mount_joint" type="fixed">
       <origin xyz="0 0 0" rpy="0 0 0.261799"/>
       <parent link="tool0"/>
       <child link="gripper_tool_changer"/>
-    </joint>
+    </joint>  -->
     
     <!-- Import control_xacro -->
     <xacro:include filename="motoman_gp7.ros2_control.xacro" />

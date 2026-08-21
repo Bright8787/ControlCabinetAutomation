@@ -83,7 +83,7 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & tar
   cabinet.header.frame_id = frame_id;
 
   const std::string cabinet_mesh_path =
-    "file:///root/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+    "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
     "/share/assembly_schaltschrank_description/meshes/base_link.stl";
   shapes::Mesh * mesh = shapes::createMeshFromResource(
       cabinet_mesh_path,
@@ -293,6 +293,7 @@ void WiringServer::wireInsertionMTC(const geometry_msgs::msg::PoseStamped & targ
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
   task.execute(*task.solutions().front());
 }
+
 void WiringServer::wireRoutingService(
   const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
   std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
