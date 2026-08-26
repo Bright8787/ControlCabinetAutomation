@@ -12,6 +12,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(moveit_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_task_constructor_core REQUIRED)
+find_package(moveit_task_constructor_msgs REQUIRED)
 find_package(geometric_shapes REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
@@ -20,7 +21,7 @@ find_package(rosidl_default_generators REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/PlanPath.srv"
   "srv/WireInsert.srv"
-  DEPENDENCIES geometry_msgs moveit_msgs
+  DEPENDENCIES geometry_msgs moveit_msgs moveit_task_constructor_msgs
 )
 
 add_executable(wiring_server src/wiring_server.cpp)

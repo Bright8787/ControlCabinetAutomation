@@ -1,5 +1,5 @@
 geometry_msgs/PoseStamped[] target_pose
 ---
-moveit_msgs/RobotTrajectory[] trajectories
+moveit_task_constructor_msgs/Solution solution
 bool success
 string message

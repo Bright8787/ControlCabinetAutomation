@@ -8,6 +8,7 @@
 #include <moveit_msgs/msg/display_trajectory.hpp>
 #include <moveit_msgs/msg/robot_trajectory.hpp>
 #include <moveit_msgs/msg/constraints.hpp>
+#include <moveit_task_constructor_msgs/msg/solution.hpp>
 #include <moveit_msgs/msg/orientation_constraint.hpp>
 #include <wiring_node/srv/plan_path.hpp>
 #include <wiring_node/srv/wire_insert.hpp>
@@ -43,8 +44,8 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
-  std::vector<moveit_msgs::msg::RobotTrajectory> wireInsertionMTC( const geometry_msgs::msg::PoseStamped & target_pose);
-  std::vector<moveit_msgs::msg::RobotTrajectory> wireRoutingServiceMTC(const  std::vector<geometry_msgs::msg::PoseStamped> & target_poses); 
+  moveit_task_constructor_msgs::msg::Solution wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
+  moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
   geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();

@@ -1,17 +1,65 @@
-#ifndef WIRING_SERVER_HPP_
-#define WIRING_SERVER_HPP_
+#ifndef OPCUA_SERVER_NODE_HPP_
+#define OPCUA_SERVER_NODE_HPP_
 
 #include "rclcpp/rclcpp.hpp"
 #include <memory>
+#include <mutex>
+#include <vector>
+#include <cstdint>
+#include <geometry_msgs/msg/pose_stamped.hpp>
+#include <moveit_task_constructor_msgs/msg/solution.hpp>
+#include <wiring_node/srv/wire_insert.hpp>
+#include <wiring_node/srv/plan_path.hpp>
+#include <open62541/server.h>
+#include <open62541/plugin/log_stdout.h>
 
 class OpcuaServer : public rclcpp::Node
 {
 public:
   explicit OpcuaServer(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
-  int init(); // return status of the opcua server
+  UA_StatusCode init(); // return status of the opcua server
 
 private:
+  /* Cached results of the last successful plans, read by the OPC UA query methods below */
+  std::mutex cache_mutex_;
+  moveit_task_constructor_msgs::msg::Solution wireInsertion_solution;
+  moveit_task_constructor_msgs::msg::Solution wireRouting_solution;
+  std::vector<UA_UInt32> wireInsertionStageIDsArray;
 
+  /*ROS2 Wiring Node*/
+  rclcpp::Client<wiring_node::srv::WireInsert>::SharedPtr wireInsert_client;
+  rclcpp::Client<wiring_node::srv::PlanPath>::SharedPtr planPath_client;
+
+  void addWiringServerClients();
+  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped & target_pose);
+  bool callRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
+
+  void updateWireInsertionStageIDsArray();
+
+  /* --- WireInsertion trigger method: plans+executes, caches the Solution --- */
+  static UA_StatusCode wireInsertionMethodCallback(UA_Server *server,
+                         const UA_NodeId *sessionId, void *sessionContext,
+                         const UA_NodeId *methodId, void *methodContext,
+                         const UA_NodeId *objectId, void *objectContext,
+                         size_t inputSize, const UA_Variant *input,
+                         size_t outputSize, UA_Variant *output);
+  void addWireInsertionMethod(UA_Server *server);
+
+  /* --- StageIds: live-readable UInt32[] of the cached solution's stage ids --- */
+  static UA_StatusCode readCurrentWireInsertionStageIDsArray(
+      UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
+      const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
+      const UA_NumericRange *range, UA_DataValue *value);
+  void addWireInsertionStageIDsArray(UA_Server *server);
+
+  /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
+  static UA_StatusCode getTrajectoryPositionsMethodCallback(UA_Server *server,
+                         const UA_NodeId *sessionId, void *sessionContext,
+                         const UA_NodeId *methodId, void *methodContext,
+                         const UA_NodeId *objectId, void *objectContext,
+                         size_t inputSize, const UA_Variant *input,
+                         size_t outputSize, UA_Variant *output);
+  void addGetTrajectoryPositionsMethod(UA_Server *server);
 };
 
-#endif // WIRING_SERVER_HPP_
+#endif // OPCUA_SERVER_NODE_HPP_

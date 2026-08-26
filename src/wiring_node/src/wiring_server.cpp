@@ -209,21 +209,21 @@ void WiringServer::wireInsertionService(
   geometry_msgs::msg::PoseStamped pose_in_base_link;
   tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
 
-  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories = wireInsertionMTC(pose_in_base_link);
+  moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(pose_in_base_link);
 
-  if (trajectories.empty()){
+  if (solution.sub_trajectory.empty()){
     response->success = false;
-    response->trajectories = trajectories;
+    response->solution = solution;
     response->message = "Wire insertion MTC task incompleted";
   }else{
     response->success = true;
-    response->trajectories = trajectories;
+    response->solution = solution;
     response->message = "Wire insertion MTC task completed";
   }
   return;
 }
 
-std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireInsertionMTC(
+moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   const geometry_msgs::msg::PoseStamped & target_pose)
 {
   namespace mtc = moveit::task_constructor;
@@ -237,7 +237,6 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireInsertionMTC(
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
   
-  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories;
   // Disable warnings for this line, as it's a variable that's set but not used 
   #pragma GCC diagnostic push
   #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
@@ -317,14 +316,7 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireInsertionMTC(
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
-  for (const auto& sub_traj : solution_msg.sub_trajectory) {
-    const moveit_msgs::msg::RobotTrajectory& traj = sub_traj.trajectory;
-    RCLCPP_INFO(get_logger(), "stage %u: %zu points",
-                sub_traj.info.stage_id, traj.joint_trajectory.points.size());
-    // traj.joint_trajectory / traj.multi_dof_joint_trajectory is the actual path'
-    trajectories.push_back(sub_traj.trajectory);
-  }
-  return trajectories;
+  return solution_msg;
 }
 
 void WiringServer::wireRoutingService(
@@ -342,20 +334,20 @@ void WiringServer::wireRoutingService(
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
   
-  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories =  wireRoutingServiceMTC(pose_in_base_link_v);
+  moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(pose_in_base_link_v);
 
-  if (trajectories.empty()){
+  if (solution.sub_trajectory.empty()){
     response->success = false;
-    response->trajectories = trajectories;
+    response->solution = solution;
     response->message = "Wire Routing MTC task incompleted";
   }else{
     response->success = true;
-    response->trajectories = trajectories;
+    response->solution = solution;
     response->message = "Wire Routing MTC task completed";
   }
 }
 
-std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
+moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
 
 {
 
@@ -363,7 +355,6 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceM
   
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
-  std::vector<moveit_msgs::msg::RobotTrajectory> trajectories; 
   task.stages()->setName("wire_wiring");
   task.setRobotModel(move_group_interface->getRobotModel());
   // Set task properties
@@ -385,7 +376,7 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceM
 
   // Stage 2: Approach the source wire duct first
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", pipeline_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
 
     // geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
@@ -420,7 +411,7 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceM
 
   // Stage 4: Approach the goal wire duct 
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", pipeline_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tool_frame);
     stage->setGoal(target_poses[target_poses.size() - 1]);
@@ -455,13 +446,9 @@ std::vector<moveit_msgs::msg::RobotTrajectory> WiringServer::wireRoutingServiceM
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
-  for (const auto& sub_traj : solution_msg.sub_trajectory) {
-    const moveit_msgs::msg::RobotTrajectory& traj = sub_traj.trajectory;
-    RCLCPP_INFO(get_logger(), "stage %u: %zu points",
-                sub_traj.info.stage_id, traj.joint_trajectory.points.size());
-    trajectories.push_back(sub_traj.trajectory);
-  }
-  return trajectories;
+  RCLCPP_INFO(this->get_logger(), "Total Subtrajectory: %zu points",
+                solution_msg.sub_trajectory.size());
+  return solution_msg;
 }
 
 int main(int argc, char ** argv)
