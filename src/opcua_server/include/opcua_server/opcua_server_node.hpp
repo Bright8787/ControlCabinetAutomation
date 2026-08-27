@@ -21,10 +21,13 @@ public:
 
 private:
   /* Cached results of the last successful plans, read by the OPC UA query methods below */
-  std::mutex cache_mutex_;
+  std::mutex cache_mutex_wireInsertion_solution;
+  std::mutex cache_mutex_wireRouting_solution;
+
   moveit_task_constructor_msgs::msg::Solution wireInsertion_solution;
   moveit_task_constructor_msgs::msg::Solution wireRouting_solution;
   std::vector<UA_UInt32> wireInsertionStageIDsArray;
+  std::vector<UA_UInt32> wireRoutingStageIDsArray;
 
   /*ROS2 Wiring Node*/
   rclcpp::Client<wiring_node::srv::WireInsert>::SharedPtr wireInsert_client;
@@ -51,15 +54,28 @@ private:
       const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
       const UA_NumericRange *range, UA_DataValue *value);
   void addWireInsertionStageIDsArray(UA_Server *server);
-
+  static UA_StatusCode writeCurrentStageIDsArray(UA_Server *server,
+                 const UA_NodeId *sessionId, void *sessionContext,
+                 const UA_NodeId *nodeId, void *nodeContext,
+                 const UA_NumericRange *range, const UA_DataValue *data);
   /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
-  static UA_StatusCode getTrajectoryPositionsMethodCallback(UA_Server *server,
+
+  static UA_StatusCode getTrajectoryPositionsWireInsertionMethodCallback(UA_Server *server,
                          const UA_NodeId *sessionId, void *sessionContext,
                          const UA_NodeId *methodId, void *methodContext,
                          const UA_NodeId *objectId, void *objectContext,
                          size_t inputSize, const UA_Variant *input,
                          size_t outputSize, UA_Variant *output);
-  void addGetTrajectoryPositionsMethod(UA_Server *server);
+  void addGetTrajectoryPositionsWireInsertionMethod(UA_Server *server);
+
+  static UA_StatusCode getTrajectoryPositionsWireRoutingMethodCallback(UA_Server *server,
+                         const UA_NodeId *sessionId, void *sessionContext,
+                         const UA_NodeId *methodId, void *methodContext,
+                         const UA_NodeId *objectId, void *objectContext,
+                         size_t inputSize, const UA_Variant *input,
+                         size_t outputSize, UA_Variant *output);
+  void addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server);
+  
 };
 
 #endif // OPCUA_SERVER_NODE_HPP_
