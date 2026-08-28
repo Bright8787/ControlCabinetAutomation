@@ -6,6 +6,10 @@
 </material>
 
 <material name="gripper_color0">
+  <color rgba="0.612 0.659 0.671 1.0"/>
+</material>
+
+<material name="gripper_color1">
   <color rgba="0.627 0.627 0.627 1.0"/>
 </material>
 

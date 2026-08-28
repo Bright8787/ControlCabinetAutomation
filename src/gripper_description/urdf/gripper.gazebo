@@ -14,6 +14,20 @@
   <gravity>true</gravity>
 </gazebo>
 
+<gazebo reference="gripper_body">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="tool_changer">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
 <gazebo reference="gripper_slider_right">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
@@ -42,13 +56,6 @@
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="gripper_tcp_left">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <self_collide>true</self_collide>
-</gazebo>
-
 <gazebo reference="gripper_tcp_right">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
@@ -56,7 +63,7 @@
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="gripper_body">
+<gazebo reference="gripper_tcp_left">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
