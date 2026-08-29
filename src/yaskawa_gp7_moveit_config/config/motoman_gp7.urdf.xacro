@@ -7,14 +7,21 @@
     <!-- Import gripper urdf file -->
     <xacro:include filename="$(find gripper_description)/urdf/gripper_macro.urdf.xacro" />
 
-    <!-- <xacro:gripper prefix="gripper_" />
-    Attach the gripper to the robot tool0
+    <xacro:gripper prefix="" />
+    <!-- Attach the gripper to the robot tool0 -->
     <joint name="gripper_mount_joint" type="fixed">
-      <origin xyz="0 0 0" rpy="0 0 0.261799"/>
+      <origin xyz="0 0 -0.003" rpy="0 0 0.261799"/>
       <parent link="tool0"/>
-      <child link="gripper_tool_changer"/>
-    </joint>  -->
-    
+      <child link="tool_changer"/>
+    </joint>
+    <!-- Virtual grasp-point frame, centered between the two fingertips. Exact at any gripper opening -->
+    <link name="tcp"/>
+    <joint name="tcp_joint" type="fixed">
+      <origin xyz="0.0 -0.0558 0.2348" rpy="0 0 0"/>
+      <parent link="tool_changer"/>
+      <child link="tcp"/>
+    </joint>
+
     <!-- Import control_xacro -->
     <xacro:include filename="motoman_gp7.ros2_control.xacro" />
 

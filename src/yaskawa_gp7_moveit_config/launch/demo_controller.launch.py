@@ -57,6 +57,12 @@ def generate_launch_description():
         executable="spawner",
         arguments=["gp7_arm_controller", "-c", "/controller_manager"],
     )
+
+    gripper_controller_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["gripper_controller", "-c", "/controller_manager"],
+    )
       
     # Start the actual move_group node/action server
     move_group_node = Node(
@@ -69,8 +75,6 @@ def generate_launch_description():
         ],
         arguments=["--ros-args", "--log-level", "info"],
     )
-
-
 
     # RViz
     tutorial_mode = LaunchConfiguration("rviz_tutorial")
@@ -123,5 +127,6 @@ def generate_launch_description():
             ros2_control_node,
             joint_state_broadcaster_spawner,
             gp7_controller_spawner,
+            gripper_controller_spawner,
         ]
     )

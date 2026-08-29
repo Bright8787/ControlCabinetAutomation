@@ -6,7 +6,7 @@
 <xacro:include filename="$(find gripper_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.trans" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.gazebo" />
-<link name="${prefix}base_link"/>
+
 
 <link name="${prefix}gripper_body">
   <inertial>
@@ -182,13 +182,7 @@
   <child link="${prefix}gripper_body"/>
 </joint>
 
-<joint name="${prefix}Rigid 26" type="fixed">
-  <origin xyz="0.0 0.0 -0.003" rpy="0 0 0"/>
-  <parent link="${prefix}base_link"/>
-  <child link="${prefix}tool_changer"/>
-</joint>
-
-<joint name="${prefix}Slider 32" type="prismatic">
+<joint name="${prefix}Slider_32" type="prismatic">
   <origin xyz="0.01 0.014 0.0803" rpy="0 0 0"/>
   <parent link="${prefix}gripper_body"/>
   <child link="${prefix}gripper_slider_right"/>
@@ -196,7 +190,7 @@
   <limit upper="0.005" lower="0.0" effort="100" velocity="100"/>
 </joint>
 
-<joint name="${prefix}Slider 33" type="prismatic">
+<joint name="${prefix}Slider_33" type="prismatic">
   <origin xyz="-0.01 0.014 0.0803" rpy="0 0 0"/>
   <parent link="${prefix}gripper_body"/>
   <child link="${prefix}gripper_slider_left"/>

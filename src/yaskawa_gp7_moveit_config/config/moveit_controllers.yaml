@@ -5,6 +5,7 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 moveit_simple_controller_manager:
   controller_names:
     - gp7_arm_controller
+    - gripper_controller
 
   gp7_arm_controller:
     type: FollowJointTrajectory
@@ -17,3 +18,11 @@ moveit_simple_controller_manager:
       - joint_4_r
       - joint_5_b
       - joint_6_t
+
+  gripper_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - Slider_32
+      - Slider_33

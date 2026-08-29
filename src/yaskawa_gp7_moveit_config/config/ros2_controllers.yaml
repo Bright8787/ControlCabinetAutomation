@@ -6,6 +6,8 @@ controller_manager:
     gp7_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
 
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
@@ -19,6 +21,17 @@ gp7_arm_controller:
       - joint_4_r
       - joint_5_b
       - joint_6_t
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - Slider_32
+      - Slider_33
     command_interfaces:
       - position
     state_interfaces:
