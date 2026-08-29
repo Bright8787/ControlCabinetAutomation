@@ -25,6 +25,7 @@
     <!-- Import control_xacro -->
     <xacro:include filename="motoman_gp7.ros2_control.xacro" />
 
-    <xacro:motoman_gp7_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:motoman_gp7_arm_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:motoman_gp7_gripper_ros2_control name="FakeGripperSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
 </robot>
