@@ -570,6 +570,8 @@ UA_StatusCode OpcuaServer::init()
 
   addWireInsertionMethod(server);
   addWireInsertionStageIDsArray(server);
+  addWireRoutingMethod(server);
+  addWireRoutingStageIDsArray(server);
   addGetTrajectoryPositionsWireInsertionMethod(server);
   addGetTrajectoryPositionsWireRoutingMethod(server);
 
