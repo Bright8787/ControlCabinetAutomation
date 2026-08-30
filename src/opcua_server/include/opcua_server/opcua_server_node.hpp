@@ -35,9 +35,10 @@ private:
 
   void addWiringServerClients();
   bool callWireInsertionService(const geometry_msgs::msg::PoseStamped & target_pose);
-  bool callRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
+  bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   void updateWireInsertionStageIDsArray();
+  void updateWireRoutingStageIDsArray();
 
   /* --- WireInsertion trigger method: plans+executes, caches the Solution --- */
   static UA_StatusCode wireInsertionMethodCallback(UA_Server *server,
@@ -48,16 +49,33 @@ private:
                          size_t outputSize, UA_Variant *output);
   void addWireInsertionMethod(UA_Server *server);
 
+    /* --- WireRouting trigger method: plans+executes, caches the Solution --- */
+  static UA_StatusCode wireRoutingMethodCallback(UA_Server *server,
+                         const UA_NodeId *sessionId, void *sessionContext,
+                         const UA_NodeId *methodId, void *methodContext,
+                         const UA_NodeId *objectId, void *objectContext,
+                         size_t inputSize, const UA_Variant *input,
+                         size_t outputSize, UA_Variant *output);
+  void addWireRoutingMethod(UA_Server *server);
+
   /* --- StageIds: live-readable UInt32[] of the cached solution's stage ids --- */
   static UA_StatusCode readCurrentWireInsertionStageIDsArray(
       UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
       const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
       const UA_NumericRange *range, UA_DataValue *value);
+
   void addWireInsertionStageIDsArray(UA_Server *server);
   static UA_StatusCode writeCurrentStageIDsArray(UA_Server *server,
                  const UA_NodeId *sessionId, void *sessionContext,
                  const UA_NodeId *nodeId, void *nodeContext,
                  const UA_NumericRange *range, const UA_DataValue *data);
+
+  static UA_StatusCode readCurrentWireRoutingStageIDsArray(
+      UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
+      const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
+      const UA_NumericRange *range, UA_DataValue *value);
+      
+  void addWireRoutingStageIDsArray(UA_Server *server);
   /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
 
   static UA_StatusCode getTrajectoryPositionsWireInsertionMethodCallback(UA_Server *server,
