@@ -1,4 +1,5 @@
 import os
+import yaml
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
@@ -10,6 +11,7 @@ from moveit_configs_utils import MoveItConfigsBuilder
 
 
 def generate_launch_description():
+
 
     moveit_config = (
         MoveItConfigsBuilder("motoman_gp7", package_name=("yaskawa_gp7_moveit_config"))
@@ -76,6 +78,39 @@ def generate_launch_description():
         arguments=["--ros-args", "--log-level", "info"],
     )
 
+
+    ## Wiring Node
+    joint_limits_yaml = os.path.join(
+        get_package_share_directory("yaskawa_gp7_moveit_config"),
+        "config",
+        "joint_limits.yaml",
+    )
+    
+    with open(joint_limits_yaml, "r") as f:
+        joint_limits = {"robot_description_planning": yaml.safe_load(f)}
+
+    wiring_node = Node(
+        package="wiring_node",
+        executable="wiring_server",
+        name="wiring_server",
+        output="both",
+        parameters=[
+            moveit_config.robot_description,
+            moveit_config.robot_description_semantic,
+            moveit_config.robot_description_kinematics,
+            moveit_config.planning_pipelines,
+            joint_limits,
+        ],
+    )
+
+    ## OPC UA Server (bridges PLC/OPC UA clients to wiring_node's services)
+    opcua_node = Node(
+        package="opcua_server",
+        executable="opcua_server",
+        name="opcua_server",
+        output="both",
+    )
+
     # RViz
     tutorial_mode = LaunchConfiguration("rviz_tutorial")
     rviz_base = os.path.join(
@@ -128,5 +163,7 @@ def generate_launch_description():
             joint_state_broadcaster_spawner,
             gp7_controller_spawner,
             gripper_controller_spawner,
+            wiring_node,
+            opcua_node,
         ]
     )

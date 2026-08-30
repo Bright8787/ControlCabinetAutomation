@@ -14,7 +14,7 @@
       <parent link="tool0"/>
       <child link="tool_changer"/>
     </joint>
-    <!-- Virtual grasp-point frame, centered between the two fingertips. Exact at any gripper opening -->
+    
     <link name="tcp"/>
     <joint name="tcp_joint" type="fixed">
       <origin xyz="0.0 -0.0558 0.2348" rpy="0 0 0"/>

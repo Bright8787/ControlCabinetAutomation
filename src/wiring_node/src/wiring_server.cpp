@@ -247,21 +247,33 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
-  // Stage 2: move to approach pose (5cm above target, tool pointing down)
+  // Stage 2: move to approach pose (10cm above target, tool pointing down)
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
 
     geometry_msgs::msg::PoseStamped approach_pose = target_pose;
     
-    approach_pose.pose.position.z += 0.05; // 5cm above insertion point
+    approach_pose.pose.position.z += 0.1; // 10cm above insertion point
 
     stage->setIKFrame(tool_frame);
     stage->setGoal(approach_pose);
     task.add(std::move(stage));
   }
+  // Stage 3: move to approach pose (5cm above target, tool pointing down)
+  {
+    auto stage = std::make_unique<mtc::stages::MoveRelative>("approach2", cartesian_planner);
+    stage->setGroup(arm_group_name);
+    stage->setIKFrame(tool_frame);
 
-  // Stage 3: move straight down 5cm for insertion (Cartesian, world -Z)
+    geometry_msgs::msg::Vector3Stamped direction;
+    direction.header.frame_id = "base_link";
+    direction.vector.z = -0.05;
+
+    stage->setDirection(direction);
+    task.add(std::move(stage));
+  }
+  // Stage 4: move straight down 5cm for insertion (Cartesian, world -Z)
   {
     auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
     stage->setGroup(arm_group_name);
@@ -275,19 +287,19 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     task.add(std::move(stage));
   }
 
-  // Stage 4: retract straight back up
-  {
-    auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
-    stage->setGroup(arm_group_name);
-    stage->setIKFrame(tool_frame);
+  // // Stage 5: retract straight back up
+  // {
+  //   auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
+  //   stage->setGroup(arm_group_name);
+  //   stage->setIKFrame(tool_frame);
 
-    geometry_msgs::msg::Vector3Stamped direction;
-    direction.header.frame_id = "base_link";
-    direction.vector.z = 0.05;
+  //   geometry_msgs::msg::Vector3Stamped direction;
+  //   direction.header.frame_id = "base_link";
+  //   direction.vector.z = 0.05;
 
-    stage->setDirection(direction);
-    task.add(std::move(stage));
-  }
+  //   stage->setDirection(direction);
+  //   task.add(std::move(stage));
+  // }
 
   // Plan — solutions are sent to RViz automatically for preview
   try
@@ -297,13 +309,13 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   catch (mtc::InitStageException& e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
-    return {};
+    return moveit_task_constructor_msgs::msg::Solution();
   }
 
   // 3. Plan
   if (!task.plan(5)) {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
-    return {};
+    return moveit_task_constructor_msgs::msg::Solution();
   }
 
   // 4. Execute
@@ -363,7 +375,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
 
   if (target_poses.size() < 2) {
       RCLCPP_ERROR(this->get_logger(), "Need at least 2 poses for routing");
-      return {};
+      return moveit_task_constructor_msgs::msg::Solution();
 
   }
 
@@ -425,14 +437,14 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   catch (mtc::InitStageException& e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
-    return {};
+    return moveit_task_constructor_msgs::msg::Solution();
 
   }
 
   // 3. Plan
   if (!task.plan(5)) {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
-    return {};
+    return moveit_task_constructor_msgs::msg::Solution();
 
   }
 
