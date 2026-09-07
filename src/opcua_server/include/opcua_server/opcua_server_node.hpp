@@ -20,7 +20,7 @@ class OpcuaServer : public rclcpp::Node
 public:
   explicit OpcuaServer(const rclcpp::NodeOptions &options = rclcpp::NodeOptions());
   UA_StatusCode init(); // return status of the opcua server
-  UA_Server *server init_opcua_server();
+  UA_Server *init_opcua_server();
   UA_Client *init_opcua_client();
 
 private:
