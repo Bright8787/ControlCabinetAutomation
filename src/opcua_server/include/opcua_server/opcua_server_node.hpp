@@ -14,6 +14,8 @@
 #include <open62541/plugin/log_stdout.h>
 #include <open62541/client.h>
 #include <open62541/client_highlevel.h>
+#define WireInsertion 0
+#define WireRouting 1
 
 class OpcuaServer : public rclcpp::Node
 {
@@ -97,6 +99,14 @@ private:
                                                                        size_t inputSize, const UA_Variant *input,
                                                                        size_t outputSize, UA_Variant *output);
   void addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server);
+  /*Transfer ROS Trajectory to the PLC Controller*/
+  static UA_StatusCode transferTrajectoryMethodCallback(UA_Server *server,
+                                                        const UA_NodeId *sessionId, void *sessionContext,
+                                                        const UA_NodeId *methodId, void *methodContext,
+                                                        const UA_NodeId *objectId, void *objectContext,
+                                                        size_t inputSize, const UA_Variant *input,
+                                                        size_t outputSize, UA_Variant *output);
+  void addTransferTrajectoryMethod(UA_Server *server);
 };
 
 #endif // OPCUA_SERVER_NODE_HPP_

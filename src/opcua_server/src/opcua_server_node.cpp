@@ -582,6 +582,142 @@ void OpcuaServer::addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server)
   RCLCPP_INFO(this->get_logger(), "addGetTrajectoryPositionsWireRoutingMethod called");
 }
 
+/*Transfer ROS Trajectory to the PLC Controller*/
+UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
+    UA_Server *, const UA_NodeId *, void *,
+    const UA_NodeId *, void *methodContext,
+    const UA_NodeId *, void *,
+    size_t, const UA_Variant *input,
+    size_t, UA_Variant *output)
+{
+
+  auto *self = static_cast<OpcuaServer *>(methodContext);
+  UA_UInt32 requested_tranfer = *static_cast<UA_UInt32 *>(input[0].data);
+
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wireRouting_solution);
+
+  std::vector<UA_Double> flat;
+
+  switch (requested_tranfer)
+  {
+
+  case WireInsertion:
+
+    for (const auto &sub_traj : self->wireInsertion_solution.sub_trajectory)
+    {
+
+      const auto &points = sub_traj.trajectory.joint_trajectory.points;
+      const size_t num_points = points.size();
+      const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+
+      for (const auto &pt : points)
+      {
+        for (double v : pt.positions)
+        {
+          flat.push_back(v); // Serialize 6 joints
+        }
+      }
+    }
+
+    UA_StatusCode retval = UA_Variant_setArrayCopy(
+        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+    if (retval != UA_STATUSCODE_GOOD)
+    {
+      return retval;
+    }
+    // Stage containes trajectories
+
+    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+    dims[0] = static_cast<UA_UInt32>(num_points);
+    dims[1] = static_cast<UA_UInt32>(num_joints);
+    output->arrayDimensions = dims;
+    output->arrayDimensionsSize = 2;
+
+    break;
+
+  case WireRouting:
+
+    for (const auto &sub_traj : self->wireRouting_solution.sub_trajectory)
+    {
+
+      const auto &points = sub_traj.trajectory.joint_trajectory.points;
+      const size_t num_points = points.size();
+      const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+
+      for (const auto &pt : points)
+      {
+        for (double v : pt.positions)
+        {
+          flat.push_back(v); // Serialize 6 joints
+        }
+      }
+
+      UA_StatusCode retval = UA_Variant_setArrayCopy(
+          output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+      if (retval != UA_STATUSCODE_GOOD)
+      {
+        return retval;
+      }
+      // Stage containes trajectories
+      UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+      dims[0] = static_cast<UA_UInt32>(num_points);
+      dims[1] = static_cast<UA_UInt32>(num_joints);
+      output->arrayDimensions = dims;
+      output->arrayDimensionsSize = 2;
+    }
+
+    break;
+
+  default:
+  }
+  /*Connect to external PLC OPCUA Server*/
+  UA_Client *client = init_opcua_client();
+  UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
+  if (status != UA_STATUSCODE_GOOD)
+  {
+    UA_Client_delete(client);
+    return status;
+
+    return UA_STATUSCODE_GOOD;
+
+    /*Write to the PosTable*/
+  }
+}
+
+void addTransferTrajectoryMethod(UA_Server *server)
+{
+  UA_Argument inputArgument;
+  UA_Argument_init(&inputArgument);
+  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "Call to transfer current trajectories: 0:WireInsertion \n, 1:WireRouting");
+  inputArgument.name = UA_STRING("Transfer Request:");
+  inputArgument.dataType = UA_TYPES[UA_TYPES_UINT32].typeId;
+  inputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_Argument outputArgument;
+  UA_Argument_init(&outputArgument);
+  outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Result");
+  outputArgument.name = UA_STRING("Transfer Result");
+  outputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  outputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_MethodAttributes attr = UA_MethodAttributes_default;
+  attr.description = UA_LOCALIZEDTEXT("en-US", "TransferCurrentTrajectory");
+  attr.displayName = UA_LOCALIZEDTEXT("en-US", "TransferCurrentTrajectory");
+  attr.executable = true;
+  attr.userExecutable = true;
+
+  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "TransferCurrentTrajectory"),
+                          UA_NS0ID(OBJECTSFOLDER),
+                          UA_NS0ID(HASCOMPONENT),
+                          UA_QUALIFIEDNAME(1, "addTransferTrajectoryMethod"),
+                          attr, &addTransferTrajectoryMethod,
+                          1, &inputArgument, 1, &outputArgument,
+                          /*nodeContext=*/this, NULL);
+
+  RCLCPP_INFO(this->get_logger(), "addTransferCurrentWiringTrajectory called");
+}
+
 /*******************************Server init*******************************/
 UA_Server *OpcuaServer::init_opcua_server()
 {
@@ -605,14 +741,14 @@ UA_Client *OpcuaServer::init_opcua_client()
 UA_StatusCode OpcuaServer::init()
 {
   UA_Server *server = init_opcua_server();
-  UA_Client *client = init_opcua_client();
+  // UA_Client *client = init_opcua_client();
 
-  UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
-  if (status != UA_STATUSCODE_GOOD)
-  {
-    UA_Client_delete(client);
-    return status;
-  }
+  // UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
+  // if (status != UA_STATUSCODE_GOOD)
+  // {
+  //   UA_Client_delete(client);
+  //   return status;
+  // }
 
   UA_StatusCode status = UA_Server_runUntilInterrupt(server);
 
