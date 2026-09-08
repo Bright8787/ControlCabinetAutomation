@@ -4,8 +4,8 @@
 
 using namespace std::chrono_literals;
 
-OpcuaServer::OpcuaServer(const rclcpp::NodeOptions & options)
-: Node("opcua_server", options)
+OpcuaServer::OpcuaServer(const rclcpp::NodeOptions &options)
+    : Node("opcua_server", options)
 {
   addWiringServerClients();
   RCLCPP_INFO(this->get_logger(), "Opcua Server ready");
@@ -18,14 +18,16 @@ void OpcuaServer::addWiringServerClients()
   planPath_client = this->create_client<wiring_node::srv::PlanPath>("wire_routing");
 }
 
-bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped & target_pose)
+bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose)
 {
 
   auto request = std::make_shared<wiring_node::srv::WireInsert::Request>();
   request->target_pose = target_pose;
 
-  while (!wireInsert_client->wait_for_service(1s)) {
-    if (!rclcpp::ok()) {
+  while (!wireInsert_client->wait_for_service(1s))
+  {
+    if (!rclcpp::ok())
+    {
       RCLCPP_ERROR(this->get_logger(), "Interrupted while waiting for wire_insertion service.");
       return false;
     }
@@ -44,7 +46,8 @@ bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped
   }
   updateWireInsertionStageIDsArray();
 
-  if (!response->success) {
+  if (!response->success)
+  {
     RCLCPP_WARN(this->get_logger(), "wire_insertion service returned failure: %s",
                 response->message.c_str());
   }
@@ -52,14 +55,16 @@ bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped
   return response->success;
 }
 
-bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
+bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
 {
 
   auto request = std::make_shared<wiring_node::srv::PlanPath::Request>();
   request->target_pose = target_poses;
 
-  while (!planPath_client->wait_for_service(1s)) {
-    if (!rclcpp::ok()) {
+  while (!planPath_client->wait_for_service(1s))
+  {
+    if (!rclcpp::ok())
+    {
       RCLCPP_ERROR(this->get_logger(), "Interrupted while waiting for wire_routing service.");
       return false;
     }
@@ -74,7 +79,8 @@ bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::P
     wireRouting_solution = response->solution;
   }
 
-  if (!response->success) {
+  if (!response->success)
+  {
     RCLCPP_WARN(this->get_logger(), "wire_routing service returned failure: %s",
                 response->message.c_str());
   }
@@ -86,7 +92,8 @@ void OpcuaServer::updateWireInsertionStageIDsArray()
 {
   std::lock_guard<std::mutex> lock(cache_mutex_wireInsertion_solution);
   wireInsertionStageIDsArray.clear();
-  for (const auto & sub_traj : wireInsertion_solution.sub_trajectory) {
+  for (const auto &sub_traj : wireInsertion_solution.sub_trajectory)
+  {
     RCLCPP_INFO(this->get_logger(), "stage %u: %zu points",
                 sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
     wireInsertionStageIDsArray.push_back(sub_traj.info.stage_id);
@@ -96,7 +103,8 @@ void OpcuaServer::updateWireRoutingStageIDsArray()
 {
   std::lock_guard<std::mutex> lock(cache_mutex_wireRouting_solution);
   wireRoutingStageIDsArray.clear();
-  for (const auto & sub_traj : wireRouting_solution.sub_trajectory) {
+  for (const auto &sub_traj : wireRouting_solution.sub_trajectory)
+  {
     RCLCPP_INFO(this->get_logger(), "stage %u: %zu points",
                 sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
     wireRoutingStageIDsArray.push_back(sub_traj.info.stage_id);
@@ -110,10 +118,10 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
     size_t, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
-  auto * self = static_cast<OpcuaServer *>(methodContext);
+  auto *self = static_cast<OpcuaServer *>(methodContext);
 
-  const UA_Double * positionArray = static_cast<UA_Double *>(input[0].data);
-  const UA_Double * orientationArray = static_cast<UA_Double *>(input[1].data);
+  const UA_Double *positionArray = static_cast<UA_Double *>(input[0].data);
+  const UA_Double *orientationArray = static_cast<UA_Double *>(input[1].data);
 
   geometry_msgs::msg::PoseStamped target_pose;
   target_pose.header.frame_id = "cabinet_frame";
@@ -128,8 +136,8 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
   bool ok = self->callWireInsertionService(target_pose);
 
   UA_String ret = ok
-      ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")
-      : UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Failed");
+                      ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")
+                      : UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Failed");
 
   UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
   UA_String_clear(&ret);
@@ -182,7 +190,6 @@ void OpcuaServer::addWireInsertionMethod(UA_Server *server)
                           /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireInsertionMethod called");
-  
 }
 
 /*******************************WireRouting trigger method*******************************/
@@ -193,36 +200,37 @@ UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
     size_t, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
-  auto * self = static_cast<OpcuaServer *>(methodContext);
+  auto *self = static_cast<OpcuaServer *>(methodContext);
 
-  const UA_Variant & positionsVar = input[0];
-  const UA_Variant & orientationsVar = input[1];
+  const UA_Variant &positionsVar = input[0];
+  const UA_Variant &orientationsVar = input[1];
 
-  const UA_Double * positionArray = static_cast<UA_Double *>(input[0].data);
-  const UA_Double * orientationArray = static_cast<UA_Double *>(input[1].data);
+  const UA_Double *positionArray = static_cast<UA_Double *>(input[0].data);
+  const UA_Double *orientationArray = static_cast<UA_Double *>(input[1].data);
 
   UA_UInt32 num_poses = positionsVar.arrayDimensions[0];
   std::vector<geometry_msgs::msg::PoseStamped> target_poses;
   target_poses.reserve(num_poses);
 
-  for (UA_UInt32 i = 0; i < num_poses; ++i) {
+  for (UA_UInt32 i = 0; i < num_poses; ++i)
+  {
     geometry_msgs::msg::PoseStamped poseStamp;
     poseStamp.header.frame_id = "cabinet_frame";
     poseStamp.pose.position.x = positionArray[i * 3];
     poseStamp.pose.position.y = positionArray[i * 3 + 1];
     poseStamp.pose.position.z = positionArray[i * 3 + 2];
-    poseStamp.pose.orientation.x = orientationArray[i*4];
-    poseStamp.pose.orientation.y = orientationArray[i*4 + 1];
-    poseStamp.pose.orientation.z = orientationArray[i*4 + 2];
-    poseStamp.pose.orientation.w = orientationArray[i*4 + 3];
+    poseStamp.pose.orientation.x = orientationArray[i * 4];
+    poseStamp.pose.orientation.y = orientationArray[i * 4 + 1];
+    poseStamp.pose.orientation.z = orientationArray[i * 4 + 2];
+    poseStamp.pose.orientation.w = orientationArray[i * 4 + 3];
     target_poses.push_back(poseStamp);
   }
 
   bool ok = self->callWireRoutingService(target_poses);
 
   UA_String ret = ok
-      ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
-      : UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Failed");
+                      ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
+                      : UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Failed");
 
   UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
   UA_String_clear(&ret);
@@ -240,7 +248,7 @@ void OpcuaServer::addWireRoutingMethod(UA_Server *server)
   inputArguments[0].name = UA_STRING("Position Array");
   inputArguments[0].dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
   inputArguments[0].valueRank = UA_VALUERANK_ONE_DIMENSION;
-  UA_UInt32 posDims[2] = {0, 0};  
+  UA_UInt32 posDims[2] = {0, 0};
   inputArguments[0].arrayDimensionsSize = 2;
   inputArguments[0].arrayDimensions = posDims;
 
@@ -275,7 +283,6 @@ void OpcuaServer::addWireRoutingMethod(UA_Server *server)
                           /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireRoutingMethod called");
-  
 }
 
 /*******************************StageIds live variable*******************************/
@@ -284,7 +291,7 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionStageIDsArray(
     const UA_NodeId *, void *nodeContext, UA_Boolean,
     const UA_NumericRange *, UA_DataValue *value)
 {
-  auto * self = static_cast<OpcuaServer *>(nodeContext);
+  auto *self = static_cast<OpcuaServer *>(nodeContext);
 
   std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
   UA_StatusCode retval = UA_Variant_setArrayCopy(
@@ -292,8 +299,9 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionStageIDsArray(
       self->wireInsertionStageIDsArray.data(),
       self->wireInsertionStageIDsArray.size(),
       &UA_TYPES[UA_TYPES_UINT32]);
-      
-  if (retval != UA_STATUSCODE_GOOD) {
+
+  if (retval != UA_STATUSCODE_GOOD)
+  {
     return retval;
   }
 
@@ -302,19 +310,20 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionStageIDsArray(
 }
 
 UA_StatusCode OpcuaServer::writeCurrentStageIDsArray(UA_Server *server,
-                 const UA_NodeId *sessionId, void *sessionContext,
-                 const UA_NodeId *nodeId, void *nodeContext,
-                 const UA_NumericRange *range, const UA_DataValue *data) {
-    UA_LOG_INFO(UA_Log_Stdout, UA_LOGCATEGORY_USERLAND,
-                "Changing the system stageIDs is not implemented");
-    return UA_STATUSCODE_BADINTERNALERROR;
+                                                     const UA_NodeId *sessionId, void *sessionContext,
+                                                     const UA_NodeId *nodeId, void *nodeContext,
+                                                     const UA_NumericRange *range, const UA_DataValue *data)
+{
+  UA_LOG_INFO(UA_Log_Stdout, UA_LOGCATEGORY_USERLAND,
+              "Changing the system stageIDs is not implemented");
+  return UA_STATUSCODE_BADINTERNALERROR;
 }
 
 void OpcuaServer::addWireInsertionStageIDsArray(UA_Server *server)
 {
   UA_DataSource stageIdsDataSource;
   stageIdsDataSource.read = readCurrentWireInsertionStageIDsArray;
-  stageIdsDataSource.write = writeCurrentStageIDsArray; 
+  stageIdsDataSource.write = writeCurrentStageIDsArray;
 
   UA_VariableAttributes attr = UA_VariableAttributes_default;
   attr.description = UA_LOCALIZEDTEXT("en-US", "current stage ids");
@@ -328,16 +337,17 @@ void OpcuaServer::addWireInsertionStageIDsArray(UA_Server *server)
   attr.arrayDimensions = &stageIdsDimension;
   attr.accessLevel = UA_ACCESSLEVELMASK_READ;
 
-  UA_StatusCode status =  UA_Server_addDataSourceVariableNode(server,
-      UA_NODEID_STRING(1, "StageIds"),
-      UA_NS0ID(OBJECTSFOLDER),
-      UA_NS0ID(ORGANIZES),
-      UA_QUALIFIEDNAME(1, "StageIds"),
-      UA_NS0ID(BASEDATAVARIABLETYPE),
-      attr, stageIdsDataSource, /*nodeContext=*/this, NULL);
+  UA_StatusCode status = UA_Server_addDataSourceVariableNode(server,
+                                                             UA_NODEID_STRING(1, "StageIds"),
+                                                             UA_NS0ID(OBJECTSFOLDER),
+                                                             UA_NS0ID(ORGANIZES),
+                                                             UA_QUALIFIEDNAME(1, "StageIds"),
+                                                             UA_NS0ID(BASEDATAVARIABLETYPE),
+                                                             attr, stageIdsDataSource, /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireInsertionStageIDsArray called");
-  if (status != UA_STATUSCODE_GOOD) {
+  if (status != UA_STATUSCODE_GOOD)
+  {
     RCLCPP_ERROR(this->get_logger(), "Failed to add StageIds node: %s", UA_StatusCode_name(status));
   }
 }
@@ -347,7 +357,7 @@ UA_StatusCode OpcuaServer::readCurrentWireRoutingStageIDsArray(
     const UA_NodeId *, void *nodeContext, UA_Boolean,
     const UA_NumericRange *, UA_DataValue *value)
 {
-  auto * self = static_cast<OpcuaServer *>(nodeContext);
+  auto *self = static_cast<OpcuaServer *>(nodeContext);
 
   std::lock_guard<std::mutex> lock(self->cache_mutex_wireRouting_solution);
   UA_StatusCode retval = UA_Variant_setArrayCopy(
@@ -355,8 +365,9 @@ UA_StatusCode OpcuaServer::readCurrentWireRoutingStageIDsArray(
       self->wireRoutingStageIDsArray.data(),
       self->wireRoutingStageIDsArray.size(),
       &UA_TYPES[UA_TYPES_UINT32]);
-      
-  if (retval != UA_STATUSCODE_GOOD) {
+
+  if (retval != UA_STATUSCODE_GOOD)
+  {
     return retval;
   }
 
@@ -364,12 +375,11 @@ UA_StatusCode OpcuaServer::readCurrentWireRoutingStageIDsArray(
   return UA_STATUSCODE_GOOD;
 }
 
-
 void OpcuaServer::addWireRoutingStageIDsArray(UA_Server *server)
 {
   UA_DataSource stageIdsDataSource;
   stageIdsDataSource.read = readCurrentWireRoutingStageIDsArray;
-  stageIdsDataSource.write = writeCurrentStageIDsArray; 
+  stageIdsDataSource.write = writeCurrentStageIDsArray;
 
   UA_VariableAttributes attr = UA_VariableAttributes_default;
   attr.description = UA_LOCALIZEDTEXT("en-US", "current stage ids");
@@ -383,16 +393,17 @@ void OpcuaServer::addWireRoutingStageIDsArray(UA_Server *server)
   attr.arrayDimensions = &stageIdsDimension;
   attr.accessLevel = UA_ACCESSLEVELMASK_READ;
 
-  UA_StatusCode status =  UA_Server_addDataSourceVariableNode(server,
-      UA_NODEID_STRING(1, "StageIds"),
-      UA_NS0ID(OBJECTSFOLDER),
-      UA_NS0ID(ORGANIZES),
-      UA_QUALIFIEDNAME(1, "StageIds"),
-      UA_NS0ID(BASEDATAVARIABLETYPE),
-      attr, stageIdsDataSource, /*nodeContext=*/this, NULL);
+  UA_StatusCode status = UA_Server_addDataSourceVariableNode(server,
+                                                             UA_NODEID_STRING(1, "StageIds"),
+                                                             UA_NS0ID(OBJECTSFOLDER),
+                                                             UA_NS0ID(ORGANIZES),
+                                                             UA_QUALIFIEDNAME(1, "StageIds"),
+                                                             UA_NS0ID(BASEDATAVARIABLETYPE),
+                                                             attr, stageIdsDataSource, /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireRoutingStageIDsArray called");
-  if (status != UA_STATUSCODE_GOOD) {
+  if (status != UA_STATUSCODE_GOOD)
+  {
     RCLCPP_ERROR(this->get_logger(), "Failed to add StageIds node: %s", UA_StatusCode_name(status));
   }
 }
@@ -406,35 +417,40 @@ UA_StatusCode OpcuaServer::getTrajectoryPositionsWireInsertionMethodCallback(
     size_t, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
-  auto * self = static_cast<OpcuaServer *>(methodContext);
+  auto *self = static_cast<OpcuaServer *>(methodContext);
   UA_UInt32 requested_stage_id = *static_cast<UA_UInt32 *>(input[0].data);
 
   std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
-  for (const auto & sub_traj : self->wireInsertion_solution.sub_trajectory) {
-    if (sub_traj.info.stage_id != requested_stage_id) {
+  for (const auto &sub_traj : self->wireInsertion_solution.sub_trajectory)
+  {
+    if (sub_traj.info.stage_id != requested_stage_id)
+    {
       continue;
     }
 
-    const auto & points = sub_traj.trajectory.joint_trajectory.points;
+    const auto &points = sub_traj.trajectory.joint_trajectory.points;
     const size_t num_points = points.size();
     const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
 
-    // Maybe change to Matrix? 
+    // Maybe change to Matrix?
     std::vector<UA_Double> flat;
-    flat.reserve(num_points * num_joints); // x * 6  
-    for (const auto & pt : points) {
-      for (double v : pt.positions) {
-        flat.push_back(v); // Serialize 6 joints 
+    flat.reserve(num_points * num_joints); // x * 6
+    for (const auto &pt : points)
+    {
+      for (double v : pt.positions)
+      {
+        flat.push_back(v); // Serialize 6 joints
       }
     }
 
     UA_StatusCode retval = UA_Variant_setArrayCopy(
         output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
-    if (retval != UA_STATUSCODE_GOOD) {
+    if (retval != UA_STATUSCODE_GOOD)
+    {
       return retval;
     }
 
-    UA_UInt32 * dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
     dims[0] = static_cast<UA_UInt32>(num_points);
     dims[1] = static_cast<UA_UInt32>(num_joints);
     output->arrayDimensions = dims;
@@ -476,11 +492,9 @@ void OpcuaServer::addGetTrajectoryPositionsWireInsertionMethod(UA_Server *server
                           attr, &getTrajectoryPositionsWireInsertionMethodCallback,
                           1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
-  
+
   RCLCPP_INFO(this->get_logger(), "addGetTrajectoryPositionsWireInsertionMethod called");
-
 }
-
 
 UA_StatusCode OpcuaServer::getTrajectoryPositionsWireRoutingMethodCallback(
     UA_Server *, const UA_NodeId *, void *,
@@ -489,35 +503,40 @@ UA_StatusCode OpcuaServer::getTrajectoryPositionsWireRoutingMethodCallback(
     size_t, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
-  auto * self = static_cast<OpcuaServer *>(methodContext);
+  auto *self = static_cast<OpcuaServer *>(methodContext);
   UA_UInt32 requested_stage_id = *static_cast<UA_UInt32 *>(input[0].data);
 
   std::lock_guard<std::mutex> lock(self->cache_mutex_wireRouting_solution);
-  for (const auto & sub_traj : self->wireRouting_solution.sub_trajectory) {
-    if (sub_traj.info.stage_id != requested_stage_id) {
+  for (const auto &sub_traj : self->wireRouting_solution.sub_trajectory)
+  {
+    if (sub_traj.info.stage_id != requested_stage_id)
+    {
       continue;
     }
 
-    const auto & points = sub_traj.trajectory.joint_trajectory.points;
+    const auto &points = sub_traj.trajectory.joint_trajectory.points;
     const size_t num_points = points.size();
     const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
 
-    // Maybe change to Matrix? 
+    // Maybe change to Matrix?
     std::vector<UA_Double> flat;
-    flat.reserve(num_points * num_joints); // x * 6  
-    for (const auto & pt : points) {
-      for (double v : pt.positions) {
-        flat.push_back(v); // Serialize 6 joints 
+    flat.reserve(num_points * num_joints); // x * 6
+    for (const auto &pt : points)
+    {
+      for (double v : pt.positions)
+      {
+        flat.push_back(v); // Serialize 6 joints
       }
     }
 
     UA_StatusCode retval = UA_Variant_setArrayCopy(
         output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
-    if (retval != UA_STATUSCODE_GOOD) {
+    if (retval != UA_STATUSCODE_GOOD)
+    {
       return retval;
     }
 
-    UA_UInt32 * dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
     dims[0] = static_cast<UA_UInt32>(num_points);
     dims[1] = static_cast<UA_UInt32>(num_joints);
     output->arrayDimensions = dims;
@@ -559,21 +578,177 @@ void OpcuaServer::addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server)
                           attr, &getTrajectoryPositionsWireRoutingMethodCallback,
                           1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
-  
-  RCLCPP_INFO(this->get_logger(), "addGetTrajectoryPositionsWireRoutingMethod called");
 
+  RCLCPP_INFO(this->get_logger(), "addGetTrajectoryPositionsWireRoutingMethod called");
 }
-/*******************************Server lifecycle*******************************/
-UA_StatusCode OpcuaServer::init()
+
+/*Transfer ROS Trajectory to the PLC Controller*/
+UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
+    UA_Server *, const UA_NodeId *, void *,
+    const UA_NodeId *, void *methodContext,
+    const UA_NodeId *, void *,
+    size_t, const UA_Variant *input,
+    size_t, UA_Variant *output)
+{
+
+  auto *self = static_cast<OpcuaServer *>(methodContext);
+  UA_UInt32 requested_tranfer = *static_cast<UA_UInt32 *>(input[0].data);
+
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wireRouting_solution);
+
+  std::vector<UA_Double> flat;
+
+  switch (requested_tranfer)
+  {
+
+  case WireInsertion:
+
+    for (const auto &sub_traj : self->wireInsertion_solution.sub_trajectory)
+    {
+
+      const auto &points = sub_traj.trajectory.joint_trajectory.points;
+      const size_t num_points = points.size();
+      const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+
+      for (const auto &pt : points)
+      {
+        for (double v : pt.positions)
+        {
+          flat.push_back(v); // Serialize 6 joints
+        }
+      }
+    }
+
+    UA_StatusCode retval = UA_Variant_setArrayCopy(
+        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+    if (retval != UA_STATUSCODE_GOOD)
+    {
+      return retval;
+    }
+    // Stage containes trajectories
+
+    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+    dims[0] = static_cast<UA_UInt32>(num_points);
+    dims[1] = static_cast<UA_UInt32>(num_joints);
+    output->arrayDimensions = dims;
+    output->arrayDimensionsSize = 2;
+
+    break;
+
+  case WireRouting:
+
+    for (const auto &sub_traj : self->wireRouting_solution.sub_trajectory)
+    {
+
+      const auto &points = sub_traj.trajectory.joint_trajectory.points;
+      const size_t num_points = points.size();
+      const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+
+      for (const auto &pt : points)
+      {
+        for (double v : pt.positions)
+        {
+          flat.push_back(v); // Serialize 6 joints
+        }
+      }
+
+      UA_StatusCode retval = UA_Variant_setArrayCopy(
+          output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+      if (retval != UA_STATUSCODE_GOOD)
+      {
+        return retval;
+      }
+      // Stage containes trajectories
+      UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+      dims[0] = static_cast<UA_UInt32>(num_points);
+      dims[1] = static_cast<UA_UInt32>(num_joints);
+      output->arrayDimensions = dims;
+      output->arrayDimensionsSize = 2;
+    }
+
+    break;
+
+  default:
+  }
+  /*Connect to external PLC OPCUA Server*/
+  UA_Client *client = init_opcua_client();
+  UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
+  if (status != UA_STATUSCODE_GOOD)
+  {
+    UA_Client_delete(client);
+    return status;
+
+    return UA_STATUSCODE_GOOD;
+
+    /*Write to the PosTable*/
+  }
+}
+
+void addTransferTrajectoryMethod(UA_Server *server)
+{
+  UA_Argument inputArgument;
+  UA_Argument_init(&inputArgument);
+  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "Call to transfer current trajectories: 0:WireInsertion \n, 1:WireRouting");
+  inputArgument.name = UA_STRING("Transfer Request:");
+  inputArgument.dataType = UA_TYPES[UA_TYPES_UINT32].typeId;
+  inputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_Argument outputArgument;
+  UA_Argument_init(&outputArgument);
+  outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Result");
+  outputArgument.name = UA_STRING("Transfer Result");
+  outputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  outputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_MethodAttributes attr = UA_MethodAttributes_default;
+  attr.description = UA_LOCALIZEDTEXT("en-US", "TransferCurrentTrajectory");
+  attr.displayName = UA_LOCALIZEDTEXT("en-US", "TransferCurrentTrajectory");
+  attr.executable = true;
+  attr.userExecutable = true;
+
+  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "TransferCurrentTrajectory"),
+                          UA_NS0ID(OBJECTSFOLDER),
+                          UA_NS0ID(HASCOMPONENT),
+                          UA_QUALIFIEDNAME(1, "addTransferTrajectoryMethod"),
+                          attr, &addTransferTrajectoryMethod,
+                          1, &inputArgument, 1, &outputArgument,
+                          /*nodeContext=*/this, NULL);
+
+  RCLCPP_INFO(this->get_logger(), "addTransferCurrentWiringTrajectory called");
+}
+
+/*******************************Server init*******************************/
+UA_Server *OpcuaServer::init_opcua_server()
 {
   UA_Server *server = UA_Server_new();
-
   addWireInsertionMethod(server);
   addWireInsertionStageIDsArray(server);
   addWireRoutingMethod(server);
   addWireRoutingStageIDsArray(server);
   addGetTrajectoryPositionsWireInsertionMethod(server);
   addGetTrajectoryPositionsWireRoutingMethod(server);
+  return server;
+}
+/*******************************Client init*******************************/
+UA_Client *OpcuaServer::init_opcua_client()
+{
+  UA_Client *client = UA_Client_new();
+  UA_ClientConfig_setDefault(UA_Client_getConfig(client));
+  return client;
+}
+/*******************************Node lifecycle*******************************/
+UA_StatusCode OpcuaServer::init()
+{
+  UA_Server *server = init_opcua_server();
+  // UA_Client *client = init_opcua_client();
+
+  // UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
+  // if (status != UA_STATUSCODE_GOOD)
+  // {
+  //   UA_Client_delete(client);
+  //   return status;
+  // }
 
   UA_StatusCode status = UA_Server_runUntilInterrupt(server);
 
@@ -581,7 +756,7 @@ UA_StatusCode OpcuaServer::init()
   return status;
 }
 
-int main(int argc, char ** argv)
+int main(int argc, char **argv)
 {
   rclcpp::init(argc, argv);
 
@@ -590,7 +765,8 @@ int main(int argc, char ** argv)
   std::shared_ptr<OpcuaServer> node = std::make_shared<OpcuaServer>(options);
   rclcpp::executors::MultiThreadedExecutor executor;
   executor.add_node(node);
-  std::thread spin_thread([&executor]() { executor.spin(); });
+  std::thread spin_thread([&executor]()
+                          { executor.spin(); });
 
   node->init();
 

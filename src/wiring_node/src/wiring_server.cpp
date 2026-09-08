@@ -14,41 +14,46 @@
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <moveit_visual_tools/moveit_visual_tools.h>
 #include <chrono>
 #include <thread>
 
-WiringServer::WiringServer(const rclcpp::NodeOptions & options)
-: Node("wiring_server", options)
+WiringServer::WiringServer(const rclcpp::NodeOptions &options)
+    : Node("wiring_server", options)
 {
   wire_insertion_service_ = this->create_service<wiring_node::srv::WireInsert>(
-    "wire_insertion",
-    std::bind(&WiringServer::wireInsertionService, this,
-      std::placeholders::_1, std::placeholders::_2));
+      "wire_insertion",
+      std::bind(&WiringServer::wireInsertionService, this,
+                std::placeholders::_1, std::placeholders::_2));
 
   wire_routing_service_ = this->create_service<wiring_node::srv::PlanPath>(
-    "wire_routing",
-    std::bind(&WiringServer::wireRoutingService, this,
-      std::placeholders::_1, std::placeholders::_2));
+      "wire_routing",
+      std::bind(&WiringServer::wireRoutingService, this,
+                std::placeholders::_1, std::placeholders::_2));
 
   display_traj_pub_ = this->create_publisher<moveit_msgs::msg::DisplayTrajectory>(
-    "/display_planned_path", 1);
+      "/display_planned_path", 1);
 
   RCLCPP_INFO(this->get_logger(), "WiringServer ready.");
 }
 
-geometry_msgs::msg::TransformStamped WiringServer::transformCabinetFrameToBaseLink(){
+geometry_msgs::msg::TransformStamped WiringServer::transformCabinetFrameToBaseLink()
+{
 
-    try {
-      transformCabinetFrame = tf_buffer_->lookupTransform("base_link", "cabinet_frame", tf2::TimePointZero);
-    } catch (const tf2::TransformException & ex) {
-      RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
-    }
-    return transformCabinetFrame;
+  try
+  {
+    transformCabinetFrame = tf_buffer_->lookupTransform("base_link", "cabinet_frame", tf2::TimePointZero);
+  }
+  catch (const tf2::TransformException &ex)
+  {
+    RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
+  }
+  return transformCabinetFrame;
 }
 void WiringServer::init()
 {
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
-    shared_from_this(), "gp7_arm");
+      shared_from_this(), "gp7_arm");
   tf_buffer_ = std::make_shared<tf2_ros::Buffer>(this->get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
@@ -60,7 +65,7 @@ void WiringServer::init()
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
   cartesian_planner->setStepSize(0.01);
-  cartesian_planner->setMinFraction(0.95); 
+  cartesian_planner->setMinFraction(0.95);
   frame_id = move_group_interface->getPlanningFrame();
 
   auto pose_msg = geometry_msgs::msg::PoseStamped();
@@ -76,7 +81,7 @@ void WiringServer::init()
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
 
-void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose)
+void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped &target_pose)
 {
 
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
@@ -85,15 +90,16 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & tar
   cabinet.header.frame_id = frame_id;
 
   const std::string cabinet_mesh_path =
-    "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-    "/share/assembly_schaltschrank_description/meshes/base_link.stl";
-  shapes::Mesh * mesh = shapes::createMeshFromResource(
+      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+      "/share/assembly_schaltschrank_description/meshes/base_link.stl";
+  shapes::Mesh *mesh = shapes::createMeshFromResource(
       cabinet_mesh_path,
-      Eigen::Vector3d(0.001, 0.001, 0.001)  // mm → m
+      Eigen::Vector3d(0.001, 0.001, 0.001) // mm → m
   );
-  if (!mesh) {
-      RCLCPP_ERROR(this->get_logger(), "Failed to load cabinet mesh from: %s", cabinet_mesh_path.c_str());
-      return;
+  if (!mesh)
+  {
+    RCLCPP_ERROR(this->get_logger(), "Failed to load cabinet mesh from: %s", cabinet_mesh_path.c_str());
+    return;
   }
   shape_msgs::msg::Mesh cabinet_mesh_msg;
   shapes::ShapeMsg cabinet_shape_msg;
@@ -104,7 +110,7 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & tar
   cabinet.meshes.push_back(cabinet_mesh_msg);
 
   geometry_msgs::msg::Pose pose;
-  pose.position.x = target_pose.pose.position.x;   
+  pose.position.x = target_pose.pose.position.x;
   pose.position.y = target_pose.pose.position.y;
   pose.position.z = target_pose.pose.position.z;
   cabinet.mesh_poses.push_back(pose);
@@ -120,7 +126,8 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & tar
 
   planning_scene_interface.applyCollisionObjects({cabinet}, {cabinet_color});
 
-  if (!tf_broadcaster_) {
+  if (!tf_broadcaster_)
+  {
     tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
   }
 
@@ -134,12 +141,48 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped & tar
   tf_broadcaster_->sendTransform(tf_msg);
 
   RCLCPP_INFO(this->get_logger(), "Cabinet added to planning scene");
-
 }
+static std::vector<geometry_msgs::msg::Pose> convertJointTrajToPoseTraj(moveit_task_constructor_msgs::msg::Solution solution)
+{
+  auto robot_model_ptr = move_group_interface->getRobotModel();
+  auto joint_model_group_ptr = robot_model_ptr->getJointModelGroup(tool_frame);
 
+  moveit_msgs::msg::RobotTrajectory robot_traj = sub_traj.trajectory;
+  const auto &joint_trajectory = robot_traj.joint_trajectory;
+  const auto &joint_names = joint_trajectory.joint_names;
+  std::string tcp = "tcp";
+  moveit::core::RobotState current_state(robot_model);
+
+  std::vector<geometry_msgs::msg::Pose> cartesian_poses;
+
+  visual_tools.publishTrajectoryLine(plan_solution4.trajectory, joint_model_group_ptr);
+  visual_tools.trigger();
+  for (size_t i = 0; i < joint_trajectory.points.size(); ++i)
+  {
+    const auto &waypoint = joint_trajectory.points[i];
+
+    current_state.setVariablePositions(joint_names, waypoint.positions);
+    current_state.update();
+    const Eigen::Isometry3d &ee_transform = current_state.getGlobalLinkTransform(tcp);
+
+    geometry_msgs::msg::Pose pose;
+    pose.position.x = ee_transform.translation().x();
+    pose.position.y = ee_transform.translation().y();
+    pose.position.z = ee_transform.translation().z();
+
+    Eigen::Quaterniond q(ee_transform.rotation());
+    pose.orientation.x = q.x();
+    pose.orientation.y = q.y();
+    pose.orientation.z = q.z();
+    pose.orientation.w = q.w();
+
+    cartesian_poses.push_back(pose);
+  }
+  return cartesian_poses;
+}
 bool WiringServer::planCartesianPath(
-  const geometry_msgs::msg::PoseStamped & target_pose,
-  moveit::planning_interface::MoveGroupInterface::Plan & plan)
+    const geometry_msgs::msg::PoseStamped &target_pose,
+    moveit::planning_interface::MoveGroupInterface::Plan &plan)
 {
   std::vector<geometry_msgs::msg::Pose> waypoints;
   waypoints.push_back(move_group_interface->getCurrentPose().pose);
@@ -147,20 +190,21 @@ bool WiringServer::planCartesianPath(
 
   geometry_msgs::msg::Pose current = move_group_interface->getCurrentPose().pose;
   RCLCPP_INFO(this->get_logger(),
-    "Current pose — position: (%.3f, %.3f, %.3f)  orientation: (x=%.3f, y=%.3f, z=%.3f, w=%.3f)",
-    current.position.x, current.position.y, current.position.z,
-    current.orientation.x, current.orientation.y, current.orientation.z, current.orientation.w);
+              "Current pose — position: (%.3f, %.3f, %.3f)  orientation: (x=%.3f, y=%.3f, z=%.3f, w=%.3f)",
+              current.position.x, current.position.y, current.position.z,
+              current.orientation.x, current.orientation.y, current.orientation.z, current.orientation.w);
 
   moveit_msgs::msg::RobotTrajectory trajectory;
   const double eef_step = 0.01;      // max 1cm between waypoints → smooth straight line
   const double jump_threshold = 0.0; // 0 disables joint-space jump detection
 
   double fraction = move_group_interface->computeCartesianPath(
-    waypoints, eef_step, jump_threshold, trajectory);
+      waypoints, eef_step, jump_threshold, trajectory);
 
   bool success = (fraction >= 0.95); // require at least 95% of path planned
 
-  if (success) {
+  if (success)
+  {
     plan.trajectory_ = trajectory;
     moveit_msgs::msg::DisplayTrajectory display_msg;
     display_msg.model_id = move_group_interface->getRobotModel()->getName();
@@ -168,40 +212,46 @@ bool WiringServer::planCartesianPath(
     display_msg.trajectory_start = plan.start_state_;
     display_traj_pub_->publish(display_msg);
     RCLCPP_INFO(this->get_logger(), "Cartesian plan succeeded (%.1f%% of path)", fraction * 100.0);
-  } else {
+  }
+  else
+  {
     RCLCPP_WARN(this->get_logger(), "Cartesian planning incomplete: %.1f%% achieved", fraction * 100.0);
   }
 
   return success;
 }
 
-bool WiringServer::planPath(moveit::planning_interface::MoveGroupInterface::Plan & plan)
+bool WiringServer::planPath(moveit::planning_interface::MoveGroupInterface::Plan &plan)
 {
   bool success = (move_group_interface->plan(plan) == moveit::core::MoveItErrorCode::SUCCESS);
 
   move_group_interface->clearPathConstraints();
 
-  if (success) {
+  if (success)
+  {
     moveit_msgs::msg::DisplayTrajectory display_msg;
     display_msg.model_id = move_group_interface->getRobotModel()->getName();
     display_msg.trajectory.push_back(plan.trajectory_);
     display_msg.trajectory_start = plan.start_state_;
     display_traj_pub_->publish(display_msg);
     RCLCPP_INFO(this->get_logger(), "Plan succeeded — trajectory published to /display_planned_path");
-  } else {
+  }
+  else
+  {
     RCLCPP_WARN(this->get_logger(), "Planning failed for requested pose");
   }
 
   return success;
 }
 
-void WiringServer::executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan){
-    move_group_interface->execute(plan);
+void WiringServer::executePath(moveit::planning_interface::MoveGroupInterface::Plan &plan)
+{
+  move_group_interface->execute(plan);
 }
 
 void WiringServer::wireInsertionService(
-  const std::shared_ptr<wiring_node::srv::WireInsert::Request> request,
-  std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
+    const std::shared_ptr<wiring_node::srv::WireInsert::Request> request,
+    std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
@@ -211,11 +261,14 @@ void WiringServer::wireInsertionService(
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(pose_in_base_link);
 
-  if (solution.sub_trajectory.empty()){
+  if (solution.sub_trajectory.empty())
+  {
     response->success = false;
     response->solution = solution;
     response->message = "Wire insertion MTC task incompleted";
-  }else{
+  }
+  else
+  {
     response->success = true;
     response->solution = solution;
     response->message = "Wire insertion MTC task completed";
@@ -224,7 +277,7 @@ void WiringServer::wireInsertionService(
 }
 
 moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
-  const geometry_msgs::msg::PoseStamped & target_pose)
+    const geometry_msgs::msg::PoseStamped &target_pose)
 {
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
@@ -236,12 +289,12 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   // Set task properties
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
-  
-  // Disable warnings for this line, as it's a variable that's set but not used 
-  #pragma GCC diagnostic push
-  #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
-    mtc::Stage* current_state_ptr = nullptr; 
-  #pragma GCC diagnostic pop
+
+// Disable warnings for this line, as it's a variable that's set but not used
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+  mtc::Stage *current_state_ptr = nullptr;
+#pragma GCC diagnostic pop
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
@@ -253,7 +306,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     stage->setGroup(arm_group_name);
 
     geometry_msgs::msg::PoseStamped approach_pose = target_pose;
-    
+
     approach_pose.pose.position.z += 0.1; // 10cm above insertion point
 
     stage->setIKFrame(tool_frame);
@@ -306,25 +359,26 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   {
     task.init();
   }
-  catch (mtc::InitStageException& e)
+  catch (mtc::InitStageException &e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
     return moveit_task_constructor_msgs::msg::Solution();
   }
 
   // 3. Plan
-  if (!task.plan(5)) {
+  if (!task.plan(5))
+  {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();
   }
 
   // 4. Execute
-  const auto  solution = task.solutions().front();
-  auto& introspection = task.introspection();
+  const auto solution = task.solutions().front();
+  auto &introspection = task.introspection();
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
   task.execute(*solution);
   introspection.publishSolution(*solution); // Broadcast the best solution
-  
+
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
@@ -332,39 +386,44 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
 }
 
 void WiringServer::wireRoutingService(
-  const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
-  std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
+    const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
+    std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
   // transform it into base_link so MoveIt can plan to it
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  for(const auto & subPath : request->target_pose){
+  for (const auto &subPath : request->target_pose)
+  {
 
-    geometry_msgs::msg::PoseStamped pose_in_base_link; 
+    geometry_msgs::msg::PoseStamped pose_in_base_link;
     tf2::doTransform(subPath, pose_in_base_link, transformCabinetFrame);
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
-  
+
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(pose_in_base_link_v);
 
-  if (solution.sub_trajectory.empty()){
+  if (solution.sub_trajectory.empty())
+  {
     response->success = false;
     response->solution = solution;
     response->message = "Wire Routing MTC task incompleted";
-  }else{
+  }
+  else
+  {
+
     response->success = true;
     response->solution = solution;
     response->message = "Wire Routing MTC task completed";
   }
 }
 
-moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses)
+moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
 
 {
 
   RCLCPP_INFO(this->get_logger(), "wireRoutingService called");
-  
+
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
   task.stages()->setName("wire_wiring");
@@ -373,12 +432,11 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tool_frame);
 
-  if (target_poses.size() < 2) {
-      RCLCPP_ERROR(this->get_logger(), "Need at least 2 poses for routing");
-      return moveit_task_constructor_msgs::msg::Solution();
-
+  if (target_poses.size() < 2)
+  {
+    RCLCPP_ERROR(this->get_logger(), "Need at least 2 poses for routing");
+    return moveit_task_constructor_msgs::msg::Solution();
   }
-
 
   // Stage 1: capture current robot state
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
@@ -410,18 +468,18 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     stage->setIKFrame(tool_frame);
     stage->setGoal(target_poses[0]);
     task.add(std::move(stage));
-
   }
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < target_poses.size() - 1; i++){
-      auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
-      stage->setGroup(arm_group_name);
-      stage->setIKFrame(tool_frame);
-      stage->setGoal(target_poses[i]);
-      task.add(std::move(stage));
+  for (size_t i = 1; i < target_poses.size() - 1; i++)
+  {
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
+    stage->setGroup(arm_group_name);
+    stage->setIKFrame(tool_frame);
+    stage->setGoal(target_poses[i]);
+    task.add(std::move(stage));
   }
 
-  // Stage 4: Approach the goal wire duct 
+  // Stage 4: Approach the goal wire duct
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
@@ -434,47 +492,52 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   {
     task.init();
   }
-  catch (mtc::InitStageException& e)
+  catch (mtc::InitStageException &e)
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning Error");
     return moveit_task_constructor_msgs::msg::Solution();
-
   }
 
   // 3. Plan
-  if (!task.plan(5)) {
+  if (!task.plan(5))
+  {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();
-
   }
 
   // 4. Execute
-  const auto  solution = task.solutions().front();
-  auto& introspection = task.introspection();
+  const auto solution = task.solutions().front();
+  auto &introspection = task.introspection();
   RCLCPP_INFO(this->get_logger(), "MTC plan succeeded — executing");
   task.execute(*solution);
   introspection.publishSolution(*solution); // Broadcast the best solution
-  
+
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
   RCLCPP_INFO(this->get_logger(), "Total Subtrajectory: %zu points",
-                solution_msg.sub_trajectory.size());
+              solution_msg.sub_trajectory.size());
   return solution_msg;
 }
 
-int main(int argc, char ** argv)
+int main(int argc, char **argv)
 {
   rclcpp::init(argc, argv);
 
   rclcpp::NodeOptions options;
-  options.automatically_declare_parameters_from_overrides(true); 
+  options.automatically_declare_parameters_from_overrides(true);
   std::shared_ptr<WiringServer> node = std::make_shared<WiringServer>(options);
   rclcpp::executors::MultiThreadedExecutor executor;
   executor.add_node(node);
-  std::thread spin_thread([&executor]() { executor.spin(); });
+  std::thread spin_thread([&executor]()
+                          { executor.spin(); });
 
   node->init();
+
+  moveit_visual_tools::MoveItVisualTools visual_tools(node, "base_link", "yaskawa_gp7",
+                                                      moveit_cpp_ptr->getPlanningSceneMonitor());
+  visual_tools.deleteAllMarkers();
+  visual_tools.loadRemoteControl();
 
   spin_thread.join();
   rclcpp::shutdown();

@@ -12,12 +12,18 @@
 #include <wiring_node/srv/plan_path.hpp>
 #include <open62541/server.h>
 #include <open62541/plugin/log_stdout.h>
+#include <open62541/client.h>
+#include <open62541/client_highlevel.h>
+#define WireInsertion 0
+#define WireRouting 1
 
 class OpcuaServer : public rclcpp::Node
 {
 public:
-  explicit OpcuaServer(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
+  explicit OpcuaServer(const rclcpp::NodeOptions &options = rclcpp::NodeOptions());
   UA_StatusCode init(); // return status of the opcua server
+  UA_Server *init_opcua_server();
+  UA_Client *init_opcua_client();
 
 private:
   /* Cached results of the last successful plans, read by the OPC UA query methods below */
@@ -34,28 +40,28 @@ private:
   rclcpp::Client<wiring_node::srv::PlanPath>::SharedPtr planPath_client;
 
   void addWiringServerClients();
-  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped & target_pose);
-  bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
+  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose);
+  bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
 
   void updateWireInsertionStageIDsArray();
   void updateWireRoutingStageIDsArray();
 
   /* --- WireInsertion trigger method: plans+executes, caches the Solution --- */
   static UA_StatusCode wireInsertionMethodCallback(UA_Server *server,
-                         const UA_NodeId *sessionId, void *sessionContext,
-                         const UA_NodeId *methodId, void *methodContext,
-                         const UA_NodeId *objectId, void *objectContext,
-                         size_t inputSize, const UA_Variant *input,
-                         size_t outputSize, UA_Variant *output);
+                                                   const UA_NodeId *sessionId, void *sessionContext,
+                                                   const UA_NodeId *methodId, void *methodContext,
+                                                   const UA_NodeId *objectId, void *objectContext,
+                                                   size_t inputSize, const UA_Variant *input,
+                                                   size_t outputSize, UA_Variant *output);
   void addWireInsertionMethod(UA_Server *server);
 
-    /* --- WireRouting trigger method: plans+executes, caches the Solution --- */
+  /* --- WireRouting trigger method: plans+executes, caches the Solution --- */
   static UA_StatusCode wireRoutingMethodCallback(UA_Server *server,
-                         const UA_NodeId *sessionId, void *sessionContext,
-                         const UA_NodeId *methodId, void *methodContext,
-                         const UA_NodeId *objectId, void *objectContext,
-                         size_t inputSize, const UA_Variant *input,
-                         size_t outputSize, UA_Variant *output);
+                                                 const UA_NodeId *sessionId, void *sessionContext,
+                                                 const UA_NodeId *methodId, void *methodContext,
+                                                 const UA_NodeId *objectId, void *objectContext,
+                                                 size_t inputSize, const UA_Variant *input,
+                                                 size_t outputSize, UA_Variant *output);
   void addWireRoutingMethod(UA_Server *server);
 
   /* --- StageIds: live-readable UInt32[] of the cached solution's stage ids --- */
@@ -66,34 +72,41 @@ private:
 
   void addWireInsertionStageIDsArray(UA_Server *server);
   static UA_StatusCode writeCurrentStageIDsArray(UA_Server *server,
-                 const UA_NodeId *sessionId, void *sessionContext,
-                 const UA_NodeId *nodeId, void *nodeContext,
-                 const UA_NumericRange *range, const UA_DataValue *data);
+                                                 const UA_NodeId *sessionId, void *sessionContext,
+                                                 const UA_NodeId *nodeId, void *nodeContext,
+                                                 const UA_NumericRange *range, const UA_DataValue *data);
 
   static UA_StatusCode readCurrentWireRoutingStageIDsArray(
       UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
       const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
       const UA_NumericRange *range, UA_DataValue *value);
-      
+
   void addWireRoutingStageIDsArray(UA_Server *server);
   /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
 
   static UA_StatusCode getTrajectoryPositionsWireInsertionMethodCallback(UA_Server *server,
-                         const UA_NodeId *sessionId, void *sessionContext,
-                         const UA_NodeId *methodId, void *methodContext,
-                         const UA_NodeId *objectId, void *objectContext,
-                         size_t inputSize, const UA_Variant *input,
-                         size_t outputSize, UA_Variant *output);
+                                                                         const UA_NodeId *sessionId, void *sessionContext,
+                                                                         const UA_NodeId *methodId, void *methodContext,
+                                                                         const UA_NodeId *objectId, void *objectContext,
+                                                                         size_t inputSize, const UA_Variant *input,
+                                                                         size_t outputSize, UA_Variant *output);
   void addGetTrajectoryPositionsWireInsertionMethod(UA_Server *server);
 
   static UA_StatusCode getTrajectoryPositionsWireRoutingMethodCallback(UA_Server *server,
-                         const UA_NodeId *sessionId, void *sessionContext,
-                         const UA_NodeId *methodId, void *methodContext,
-                         const UA_NodeId *objectId, void *objectContext,
-                         size_t inputSize, const UA_Variant *input,
-                         size_t outputSize, UA_Variant *output);
+                                                                       const UA_NodeId *sessionId, void *sessionContext,
+                                                                       const UA_NodeId *methodId, void *methodContext,
+                                                                       const UA_NodeId *objectId, void *objectContext,
+                                                                       size_t inputSize, const UA_Variant *input,
+                                                                       size_t outputSize, UA_Variant *output);
   void addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server);
-  
+  /*Transfer ROS Trajectory to the PLC Controller*/
+  static UA_StatusCode transferTrajectoryMethodCallback(UA_Server *server,
+                                                        const UA_NodeId *sessionId, void *sessionContext,
+                                                        const UA_NodeId *methodId, void *methodContext,
+                                                        const UA_NodeId *objectId, void *objectContext,
+                                                        size_t inputSize, const UA_Variant *input,
+                                                        size_t outputSize, UA_Variant *output);
+  void addTransferTrajectoryMethod(UA_Server *server);
 };
 
 #endif // OPCUA_SERVER_NODE_HPP_
