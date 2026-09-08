@@ -464,15 +464,15 @@ void OpcuaServer::addGetTrajectoryPositionsWireInsertionMethod(UA_Server *server
   outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;
-  attr.description = UA_LOCALIZEDTEXT("en-US", "GetTrajectoryPositions");
-  attr.displayName = UA_LOCALIZEDTEXT("en-US", "GetTrajectoryPositions");
+  attr.description = UA_LOCALIZEDTEXT("en-US", "GetWireInsertionTrajectoryPositions");
+  attr.displayName = UA_LOCALIZEDTEXT("en-US", "GetWireInsertionTrajectoryPositions");
   attr.executable = true;
   attr.userExecutable = true;
 
-  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "GetTrajectoryPositions"),
+  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "GetWireInsertionTrajectoryPositions"),
                           UA_NS0ID(OBJECTSFOLDER),
                           UA_NS0ID(HASCOMPONENT),
-                          UA_QUALIFIEDNAME(1, "GetTrajectoryPositions"),
+                          UA_QUALIFIEDNAME(1, "GetWireInsertionTrajectoryPositions"),
                           attr, &getTrajectoryPositionsWireInsertionMethodCallback,
                           1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
@@ -547,15 +547,15 @@ void OpcuaServer::addGetTrajectoryPositionsWireRoutingMethod(UA_Server *server)
   outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;
-  attr.description = UA_LOCALIZEDTEXT("en-US", "GetTrajectoryPositions");
-  attr.displayName = UA_LOCALIZEDTEXT("en-US", "GetTrajectoryPositions");
+  attr.description = UA_LOCALIZEDTEXT("en-US", "GetWireRoutingTrajectoryPositions");
+  attr.displayName = UA_LOCALIZEDTEXT("en-US", "GetWireRoutingTrajectoryPositions");
   attr.executable = true;
   attr.userExecutable = true;
 
-  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "GetTrajectoryPositions"),
+  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "GetWireRoutingTrajectoryPositions"),
                           UA_NS0ID(OBJECTSFOLDER),
                           UA_NS0ID(HASCOMPONENT),
-                          UA_QUALIFIEDNAME(1, "GetTrajectoryPositions"),
+                          UA_QUALIFIEDNAME(1, "GetWireRoutingTrajectoryPositions"),
                           attr, &getTrajectoryPositionsWireRoutingMethodCallback,
                           1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
