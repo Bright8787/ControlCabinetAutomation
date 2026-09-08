@@ -15,6 +15,7 @@
 #include <moveit/task_constructor/task.h>
 #include <moveit/task_constructor/solvers.h>
 #include <moveit/task_constructor/stages.h>
+#include <moveit_visual_tools/moveit_visual_tools.h>
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
@@ -47,6 +48,15 @@ private:
   moveit_task_constructor_msgs::msg::Solution wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
   moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
+  // Run forward kinematics over every waypoint of an MTC solution and return the
+  // corresponding sequence of TCP poses, expressed in the planning frame.
+  std::vector<geometry_msgs::msg::Pose> convertJointTrajToPoseTraj(
+      const moveit_task_constructor_msgs::msg::Solution & solution);
+
+  // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
+  void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution & solution,
+                         const std::string & label);
+
   void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
   geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();
 
@@ -65,6 +75,7 @@ private:
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
   geometry_msgs::msg::TransformStamped transformCabinetFrame;
 
+  std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_;
 };
 
 #endif // WIRING_SERVER_HPP_

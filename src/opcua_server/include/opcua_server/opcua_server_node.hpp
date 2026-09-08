@@ -14,8 +14,11 @@
 #include <open62541/plugin/log_stdout.h>
 #include <open62541/client.h>
 #include <open62541/client_highlevel.h>
-#define WireInsertion 0
-#define WireRouting 1
+#include <open62541/client_config_default.h>
+
+
+#define WIREINSERTION 0
+#define WIREROUTING 1
 
 class OpcuaServer : public rclcpp::Node
 {

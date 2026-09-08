@@ -13,6 +13,7 @@ find_package(moveit_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_task_constructor_core REQUIRED)
 find_package(moveit_task_constructor_msgs REQUIRED)
+find_package(moveit_visual_tools REQUIRED)
 find_package(geometric_shapes REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
@@ -34,6 +35,7 @@ ament_target_dependencies(wiring_server
   moveit_msgs
   moveit_ros_planning_interface
   moveit_task_constructor_core
+  moveit_visual_tools
   geometric_shapes
   tf2_ros
 )

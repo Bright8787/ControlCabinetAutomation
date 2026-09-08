@@ -5,6 +5,7 @@
 #include <moveit_msgs/msg/planning_scene.hpp>
 #include <moveit_msgs/msg/robot_trajectory.hpp>
 #include <moveit_task_constructor_msgs/msg/solution.hpp>
+#include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <shape_msgs/msg/mesh.hpp>
 #include <geometric_shapes/shapes.h>
 #include <geometric_shapes/mesh_operations.h>
@@ -67,6 +68,13 @@ void WiringServer::init()
   cartesian_planner->setStepSize(0.01);
   cartesian_planner->setMinFraction(0.95);
   frame_id = move_group_interface->getPlanningFrame();
+
+  visual_tools_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
+      shared_from_this(), frame_id, "/wiring_markers",
+      move_group_interface->getRobotModel());
+  visual_tools_->loadRemoteControl();
+  visual_tools_->deleteAllMarkers();
+  visual_tools_->trigger();
 
   auto pose_msg = geometry_msgs::msg::PoseStamped();
   pose_msg.header.frame_id = "base_link";
@@ -142,44 +150,93 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped &targ
 
   RCLCPP_INFO(this->get_logger(), "Cabinet added to planning scene");
 }
-static std::vector<geometry_msgs::msg::Pose> convertJointTrajToPoseTraj(moveit_task_constructor_msgs::msg::Solution solution)
+std::vector<geometry_msgs::msg::Pose> WiringServer::convertJointTrajToPoseTraj(
+    const moveit_task_constructor_msgs::msg::Solution &solution)
 {
-  auto robot_model_ptr = move_group_interface->getRobotModel();
-  auto joint_model_group_ptr = robot_model_ptr->getJointModelGroup(tool_frame);
-
-  moveit_msgs::msg::RobotTrajectory robot_traj = sub_traj.trajectory;
-  const auto &joint_trajectory = robot_traj.joint_trajectory;
-  const auto &joint_names = joint_trajectory.joint_names;
-  std::string tcp = "tcp";
-  moveit::core::RobotState current_state(robot_model);
-
   std::vector<geometry_msgs::msg::Pose> cartesian_poses;
 
-  visual_tools.publishTrajectoryLine(plan_solution4.trajectory, joint_model_group_ptr);
-  visual_tools.trigger();
-  for (size_t i = 0; i < joint_trajectory.points.size(); ++i)
+  const moveit::core::RobotModelConstPtr robot_model = move_group_interface->getRobotModel();
+  if (!robot_model->hasLinkModel(tool_frame))
   {
-    const auto &waypoint = joint_trajectory.points[i];
-
-    current_state.setVariablePositions(joint_names, waypoint.positions);
-    current_state.update();
-    const Eigen::Isometry3d &ee_transform = current_state.getGlobalLinkTransform(tcp);
-
-    geometry_msgs::msg::Pose pose;
-    pose.position.x = ee_transform.translation().x();
-    pose.position.y = ee_transform.translation().y();
-    pose.position.z = ee_transform.translation().z();
-
-    Eigen::Quaterniond q(ee_transform.rotation());
-    pose.orientation.x = q.x();
-    pose.orientation.y = q.y();
-    pose.orientation.z = q.z();
-    pose.orientation.w = q.w();
-
-    cartesian_poses.push_back(pose);
+    RCLCPP_ERROR(this->get_logger(),
+                 "Robot model has no link '%s' — cannot compute forward kinematics", tool_frame.c_str());
+    return cartesian_poses;
   }
+
+  moveit::core::RobotState state(robot_model);
+  state.setToDefaultValues();
+
+
+  for (const auto &sub : solution.sub_trajectory)
+  {
+    const trajectory_msgs::msg::JointTrajectory &joint_trajectory = sub.trajectory.joint_trajectory;
+    if (joint_trajectory.joint_names.empty())
+      continue;
+
+    for (const trajectory_msgs::msg::JointTrajectoryPoint &waypoint : joint_trajectory.points)
+    {
+      state.setVariablePositions(joint_trajectory.joint_names, waypoint.positions);
+      state.update();
+
+      const Eigen::Isometry3d &ee_transform = state.getGlobalLinkTransform(tool_frame);
+      const Eigen::Quaterniond q(ee_transform.rotation());
+
+      geometry_msgs::msg::Pose pose;
+      pose.position.x = ee_transform.translation().x();
+      pose.position.y = ee_transform.translation().y();
+      pose.position.z = ee_transform.translation().z();
+      pose.orientation.x = q.x();
+      pose.orientation.y = q.y();
+      pose.orientation.z = q.z();
+      pose.orientation.w = q.w();
+
+      cartesian_poses.push_back(pose);
+    }
+  }
+
+  RCLCPP_INFO(this->get_logger(), "Converted MTC solution to %zu TCP poses", cartesian_poses.size());
   return cartesian_poses;
 }
+
+void WiringServer::visualizeSolution(
+    const moveit_task_constructor_msgs::msg::Solution &solution, const std::string &label)
+{
+  if (!visual_tools_)
+    return;
+
+  auto joint_model_group_ptr  =
+      move_group_interface->getRobotModel()->getJointModelGroup(arm_group_name);
+  const moveit::core::LinkModel *tcp_link =
+      move_group_interface->getRobotModel()->getLinkModel(tool_frame);
+
+  visual_tools_->deleteAllMarkers();
+
+  // Green poly-line tracing the TCP through every stage of the MTC solution.
+  for (const auto &sub : solution.sub_trajectory)
+  {
+    if (sub.trajectory.joint_trajectory.points.empty())
+      continue;
+    visual_tools_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
+  }
+
+  // Coordinate axes at every waypoint pose so the tool orientation is visible.
+  const std::vector<geometry_msgs::msg::Pose> tcp_poses = convertJointTrajToPoseTraj(solution);
+  for (const geometry_msgs::msg::Pose &pose : tcp_poses)
+    visual_tools_->publishAxis(pose, rviz_visual_tools::XXXSMALL);
+
+  if (!tcp_poses.empty())
+  {
+    geometry_msgs::msg::Pose text_pose = tcp_poses.front();
+    text_pose.position.z += 0.2;
+    visual_tools_->publishText(text_pose, label, rviz_visual_tools::WHITE, rviz_visual_tools::XLARGE,
+                               /*static_id=*/false);
+  }
+
+  visual_tools_->trigger();
+  RCLCPP_INFO(this->get_logger(), "Published '%s' path to RViz (%zu waypoints)", label.c_str(),
+              tcp_poses.size());
+}
+
 bool WiringServer::planCartesianPath(
     const geometry_msgs::msg::PoseStamped &target_pose,
     moveit::planning_interface::MoveGroupInterface::Plan &plan)
@@ -382,6 +439,8 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
+  visualizeSolution(solution_msg, "wire insertion");
+
   return solution_msg;
 }
 
@@ -481,7 +540,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
 
   // Stage 4: Approach the goal wire duct
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("approach2", pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tool_frame);
     stage->setGoal(target_poses[target_poses.size() - 1]);
@@ -515,6 +574,8 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   moveit_task_constructor_msgs::msg::Solution solution_msg;
   solution->toMsg(solution_msg, &introspection);
 
+  visualizeSolution(solution_msg, "wire routing");
+
   RCLCPP_INFO(this->get_logger(), "Total Subtrajectory: %zu points",
               solution_msg.sub_trajectory.size());
   return solution_msg;
@@ -532,12 +593,9 @@ int main(int argc, char **argv)
   std::thread spin_thread([&executor]()
                           { executor.spin(); });
 
+  // init() constructs the MoveGroupInterface, the MTC planners and the
+  // MoveItVisualTools instance (WiringServer::visual_tools_) used for RViz preview.
   node->init();
-
-  moveit_visual_tools::MoveItVisualTools visual_tools(node, "base_link", "yaskawa_gp7",
-                                                      moveit_cpp_ptr->getPlanningSceneMonitor());
-  visual_tools.deleteAllMarkers();
-  visual_tools.loadRemoteControl();
 
   spin_thread.join();
   rclcpp::shutdown();

@@ -594,23 +594,24 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   auto *self = static_cast<OpcuaServer *>(methodContext);
   UA_UInt32 requested_tranfer = *static_cast<UA_UInt32 *>(input[0].data);
 
-  std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
-  std::lock_guard<std::mutex> lock(self->cache_mutex_wireRouting_solution);
+  std::lock_guard<std::mutex> lock_wireInsertion(self->cache_mutex_wireInsertion_solution);
+  std::lock_guard<std::mutex> lock_wireRouting(self->cache_mutex_wireRouting_solution);
 
   std::vector<UA_Double> flat;
+  size_t total_point = 0;
 
   switch (requested_tranfer)
   {
 
-  case WireInsertion:
+  case WIREINSERTION:
 
     for (const auto &sub_traj : self->wireInsertion_solution.sub_trajectory)
     {
 
-      const auto &points = sub_traj.trajectory.joint_trajectory.points;
-      const size_t num_points = points.size();
-      const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
-
+        const auto &points = sub_traj.trajectory.joint_trajectory.points;
+        const size_t num_points = points.size();
+        const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+        total_point += num_points;
       for (const auto &pt : points)
       {
         for (double v : pt.positions)
@@ -619,24 +620,9 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
         }
       }
     }
-
-    UA_StatusCode retval = UA_Variant_setArrayCopy(
-        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
-    if (retval != UA_STATUSCODE_GOOD)
-    {
-      return retval;
-    }
-    // Stage containes trajectories
-
-    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
-    dims[0] = static_cast<UA_UInt32>(num_points);
-    dims[1] = static_cast<UA_UInt32>(num_joints);
-    output->arrayDimensions = dims;
-    output->arrayDimensionsSize = 2;
-
     break;
 
-  case WireRouting:
+  case WIREROUTING:
 
     for (const auto &sub_traj : self->wireRouting_solution.sub_trajectory)
     {
@@ -644,6 +630,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
       const auto &points = sub_traj.trajectory.joint_trajectory.points;
       const size_t num_points = points.size();
       const size_t num_joints = num_points > 0 ? points[0].positions.size() : 0; // Gripper or 6 Joints
+      total_point += num_points;
 
       for (const auto &pt : points)
       {
@@ -653,39 +640,41 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
         }
       }
 
-      UA_StatusCode retval = UA_Variant_setArrayCopy(
-          output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
-      if (retval != UA_STATUSCODE_GOOD)
-      {
-        return retval;
-      }
-      // Stage containes trajectories
-      UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
-      dims[0] = static_cast<UA_UInt32>(num_points);
-      dims[1] = static_cast<UA_UInt32>(num_joints);
-      output->arrayDimensions = dims;
-      output->arrayDimensionsSize = 2;
+
+
     }
 
     break;
 
   default:
+    return UA_STATUSCODE_BADINVALIDARGUMENT;
   }
+  
+  UA_StatusCode retval = UA_Variant_setArrayCopy(
+      output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+    if (retval != UA_STATUSCODE_GOOD)
+  {
+    return retval;
+  }
+      // Stage containes trajectories
+    UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
+    dims[0] = static_cast<UA_UInt32>(total_point);
+    dims[1] = static_cast<UA_UInt32>(6);
+    output->arrayDimensions = dims;
+    output->arrayDimensionsSize = 2;
   /*Connect to external PLC OPCUA Server*/
-  UA_Client *client = init_opcua_client();
+  UA_Client *client = self->init_opcua_client();
   UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
   if (status != UA_STATUSCODE_GOOD)
   {
     UA_Client_delete(client);
     return status;
-
     return UA_STATUSCODE_GOOD;
-
     /*Write to the PosTable*/
   }
 }
 
-void addTransferTrajectoryMethod(UA_Server *server)
+void OpcuaServer::addTransferTrajectoryMethod(UA_Server *server)
 {
   UA_Argument inputArgument;
   UA_Argument_init(&inputArgument);
@@ -711,7 +700,7 @@ void addTransferTrajectoryMethod(UA_Server *server)
                           UA_NS0ID(OBJECTSFOLDER),
                           UA_NS0ID(HASCOMPONENT),
                           UA_QUALIFIEDNAME(1, "addTransferTrajectoryMethod"),
-                          attr, &addTransferTrajectoryMethod,
+                          attr, &transferTrajectoryMethodCallback,
                           1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
 
