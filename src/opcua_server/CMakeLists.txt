@@ -31,6 +31,11 @@ ament_target_dependencies(opcua_server
 target_link_libraries(opcua_server open62541::open62541)
 target_include_directories(opcua_server PUBLIC include)
 
+# open62541's UA_STRING / UA_LOCALIZEDTEXT / UA_QUALIFIEDNAME macros cast string
+# literals to char* internally -- silence the resulting -Wwrite-strings noise
+# (it originates in the library headers, not our code).
+target_compile_options(opcua_server PRIVATE -Wno-write-strings)
+
 install(TARGETS
   opcua_server
   DESTINATION lib/${PROJECT_NAME})

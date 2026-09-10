@@ -50,13 +50,11 @@ private:
 
   // Run forward kinematics over every waypoint of an MTC solution and return the
   // corresponding sequence of TCP poses, expressed in the planning frame.
-  std::vector<geometry_msgs::msg::Pose> convertJointTrajToPoseTraj(
+  std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
       const moveit_task_constructor_msgs::msg::Solution & solution);
 
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
-  void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution & solution,
-                         const std::string & label);
-
+  void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
   void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
   geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();
 
@@ -67,7 +65,7 @@ private:
   std::shared_ptr<moveit::task_constructor::solvers::PipelinePlanner> pipeline_planner;
   std::shared_ptr<moveit::task_constructor::solvers::CartesianPath> cartesian_planner;
   const std::string arm_group_name = "gp7_arm";
-  const std::string tool_frame = "tcp";
+  const std::string tcp = "tcp";
   std::string frame_id;
 
   std::shared_ptr<tf2_ros::StaticTransformBroadcaster> tf_broadcaster_;
