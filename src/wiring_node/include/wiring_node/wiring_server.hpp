@@ -55,8 +55,9 @@ private:
 
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
   void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
-  void addCabinetToScene(const geometry_msgs::msg::PoseStamped & target_pose);
-  geometry_msgs::msg::TransformStamped transformCabinetFrameToBaseLink();
+  void addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path);
+
+  geometry_msgs::msg::TransformStamped transformFrameToBaseLink(const std::string &object_frame);
 
   rclcpp::Service<wiring_node::srv::WireInsert>::SharedPtr wire_insertion_service_;
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;
@@ -72,6 +73,7 @@ private:
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
   geometry_msgs::msg::TransformStamped transformCabinetFrame;
+
 
   std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_;
 };

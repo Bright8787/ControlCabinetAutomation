@@ -38,18 +38,19 @@ WiringServer::WiringServer(const rclcpp::NodeOptions &options)
   RCLCPP_INFO(this->get_logger(), "WiringServer ready.");
 }
 
-geometry_msgs::msg::TransformStamped WiringServer::transformCabinetFrameToBaseLink()
+geometry_msgs::msg::TransformStamped WiringServer::transformFrameToBaseLink(const std::string &object_frame)
 {
 
+  geometry_msgs::msg::TransformStamped transformWorkSpaceFrame_;
   try
   {
-    transformCabinetFrame = tf_buffer_->lookupTransform("base_link", "cabinet_frame", tf2::TimePointZero);
+     transformWorkSpaceFrame_ = tf_buffer_->lookupTransform("base_link", object_frame , tf2::TimePointZero);
   }
   catch (const tf2::TransformException &ex)
   {
     RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
   }
-  return transformCabinetFrame;
+  return transformWorkSpaceFrame_;
 }
 void WiringServer::init()
 {
@@ -82,57 +83,66 @@ void WiringServer::init()
   pose_msg.pose.position.y = 0.0;
   pose_msg.pose.position.z = 0.0;
 
-  addCabinetToScene(pose_msg);
+  const std::string gp7_adapter_mesh_path =
+      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+      "/share/assembly_schaltschrank_description/meshes/adapterGP7.stl";
+  const std::string workspace_mesh_path =
+      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+      "/share/assembly_schaltschrank_description/meshes/anlage.stl";
+  const std::string cabinet_mesh_path =
+      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+      "/share/assembly_schaltschrank_description/meshes/schaltschrank.stl";
 
-  auto transformCabinetFrame_ = transformCabinetFrameToBaseLink();
+  addObjectToScene(pose_msg, "workspace",workspace_mesh_path);
+  addObjectToScene(pose_msg, "adapter",gp7_adapter_mesh_path);
+  addObjectToScene(pose_msg, "cabinet",cabinet_mesh_path);
+
+  // addCabinetToScene(pose_msg);
+  transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
 
-void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped &target_pose)
-{
-
+void WiringServer::addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path){
+  
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
-  moveit_msgs::msg::CollisionObject cabinet;
-  cabinet.id = "cabinet";
-  cabinet.header.frame_id = frame_id;
+  moveit_msgs::msg::CollisionObject workspace;
+  workspace.id = object_id;
+  workspace.header.frame_id = frame_id;
 
-  const std::string cabinet_mesh_path =
-      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/schaltschrank.stl";
   shapes::Mesh *mesh = shapes::createMeshFromResource(
-      cabinet_mesh_path,
+      object_path,
       Eigen::Vector3d(0.001, 0.001, 0.001) // mm → m
   );
   if (!mesh)
   {
-    RCLCPP_ERROR(this->get_logger(), "Failed to load cabinet mesh from: %s", cabinet_mesh_path.c_str());
+    RCLCPP_ERROR(this->get_logger(), "Failed to load workspace mesh from: %s", object_path.c_str());
     return;
   }
-  shape_msgs::msg::Mesh cabinet_mesh_msg;
-  shapes::ShapeMsg cabinet_shape_msg;
-  shapes::constructMsgFromShape(mesh, cabinet_shape_msg);
-  cabinet_mesh_msg = boost::get<shape_msgs::msg::Mesh>(cabinet_shape_msg);
+  shape_msgs::msg::Mesh workspace_mesh_msg;
+  shapes::ShapeMsg workspace_shape_msg;
+  shapes::constructMsgFromShape(mesh, workspace_shape_msg);
+  workspace_mesh_msg = boost::get<shape_msgs::msg::Mesh>(workspace_shape_msg);
   delete mesh;
 
-  cabinet.meshes.push_back(cabinet_mesh_msg);
+  workspace.meshes.push_back(workspace_mesh_msg);
 
   geometry_msgs::msg::Pose pose;
   pose.position.x = target_pose.pose.position.x;
   pose.position.y = target_pose.pose.position.y;
   pose.position.z = target_pose.pose.position.z;
-  cabinet.mesh_poses.push_back(pose);
+  workspace.mesh_poses.push_back(pose);
 
-  cabinet.operation = moveit_msgs::msg::CollisionObject::ADD;
+  workspace.operation = moveit_msgs::msg::CollisionObject::ADD;
 
-  moveit_msgs::msg::ObjectColor cabinet_color;
-  cabinet_color.id = cabinet.id;
-  cabinet_color.color.r = 0.0f;
-  cabinet_color.color.g = 0.6f;
-  cabinet_color.color.b = 1.0f;
-  cabinet_color.color.a = 1.0f;
+  moveit_msgs::msg::ObjectColor workspace_color;
+  workspace_color.id = workspace.id;
+  workspace_color.color.r = 0.9f;
+  workspace_color.color.g = 0.9f;
+  workspace_color.color.b = 0.9f;
+  workspace_color.color.a = 1.0f;
 
-  planning_scene_interface.applyCollisionObjects({cabinet}, {cabinet_color});
+  planning_scene_interface.applyCollisionObjects({workspace}, {workspace_color});
 
   if (!tf_broadcaster_)
   {
@@ -142,14 +152,17 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped &targ
   geometry_msgs::msg::TransformStamped tf_msg;
   tf_msg.header.stamp = this->now();
   tf_msg.header.frame_id = frame_id;
-  tf_msg.child_frame_id = "cabinet_frame";
+  tf_msg.child_frame_id = object_id + "_frame";
   tf_msg.transform.translation.x = pose.position.x;
   tf_msg.transform.translation.y = pose.position.y;
   tf_msg.transform.translation.z = pose.position.z;
   tf_broadcaster_->sendTransform(tf_msg);
+  RCLCPP_INFO(this->get_logger(), "%s added to planning scene", object_id.c_str());
 
-  RCLCPP_INFO(this->get_logger(), "Cabinet added to planning scene");
 }
+
+
+
 std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTraj(
     const moveit_task_constructor_msgs::msg::Solution &solution)
 {
