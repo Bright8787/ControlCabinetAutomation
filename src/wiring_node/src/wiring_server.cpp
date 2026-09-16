@@ -99,7 +99,7 @@ void WiringServer::addCabinetToScene(const geometry_msgs::msg::PoseStamped &targ
 
   const std::string cabinet_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/base_link.stl";
+      "/share/assembly_schaltschrank_description/meshes/schaltschrank.stl";
   shapes::Mesh *mesh = shapes::createMeshFromResource(
       cabinet_mesh_path,
       Eigen::Vector3d(0.001, 0.001, 0.001) // mm → m
