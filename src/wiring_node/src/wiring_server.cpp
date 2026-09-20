@@ -68,20 +68,42 @@ void WiringServer::init()
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
   cartesian_planner->setStepSize(0.01);
   cartesian_planner->setMinFraction(0.95);
-  frame_id = move_group_interface->getPlanningFrame();
-
+  base_link_frame_id = move_group_interface->getPlanningFrame();
+  frame_id = "world";
   visual_tools_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
-      shared_from_this(), frame_id, "/wiring_markers",
+      shared_from_this(), base_link_frame_id, "/wiring_markers",
       move_group_interface->getRobotModel());
   visual_tools_->loadRemoteControl();
   visual_tools_->deleteAllMarkers();
   visual_tools_->trigger();
 
-  auto pose_msg = geometry_msgs::msg::PoseStamped();
-  pose_msg.header.frame_id = "base_link";
-  pose_msg.pose.position.x = 0.25;
-  pose_msg.pose.position.y = 0.0;
-  pose_msg.pose.position.z = 0.0;
+  auto workspace_pose_msg = geometry_msgs::msg::PoseStamped();
+  workspace_pose_msg.header.frame_id = "world";
+  workspace_pose_msg.pose.position.x = 0.0;
+  workspace_pose_msg.pose.position.y = 0.0;
+  workspace_pose_msg.pose.position.z = 0.0;
+
+  auto adapter_pose_msg = geometry_msgs::msg::PoseStamped();
+  adapter_pose_msg.header.frame_id = "world";
+  adapter_pose_msg.pose.position.x = -1.15;
+  adapter_pose_msg.pose.position.y = 0.0;
+  adapter_pose_msg.pose.position.z = 0.3;
+
+  auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
+  cabinet_pose_msg.header.frame_id = "world";
+  cabinet_pose_msg.pose.position.x = -0.835;
+  cabinet_pose_msg.pose.position.y = -0.23;
+  cabinet_pose_msg.pose.position.z = 0.610;
+  cabinet_pose_msg.pose.orientation.x = 0.0;
+  cabinet_pose_msg.pose.orientation.y = 0.0;
+  cabinet_pose_msg.pose.orientation.z = -0.707108;
+  cabinet_pose_msg.pose.orientation.w = 0.707105;
+
+  auto ceiling_pose_msg = geometry_msgs::msg::PoseStamped();
+  ceiling_pose_msg.header.frame_id = "world";
+  ceiling_pose_msg.pose.position.x = 0.0;
+  ceiling_pose_msg.pose.position.y = 0.0;
+  ceiling_pose_msg.pose.position.z = 1.3;
 
   const std::string gp7_adapter_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
@@ -93,56 +115,43 @@ void WiringServer::init()
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
       "/share/assembly_schaltschrank_description/meshes/schaltschrank.stl";
 
-  addObjectToScene(pose_msg, "workspace",workspace_mesh_path);
-  addObjectToScene(pose_msg, "adapter",gp7_adapter_mesh_path);
-  addObjectToScene(pose_msg, "cabinet",cabinet_mesh_path);
-
-  // addCabinetToScene(pose_msg);
+  addObjectToScene(workspace_pose_msg, "workspace", workspace_mesh_path);
+  addObjectToScene(adapter_pose_msg, "adapter", gp7_adapter_mesh_path);
+  addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
+  addCeilingToScene(ceiling_pose_msg,"ceiling");
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
 
-void WiringServer::addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path){
+void WiringServer::addCeilingToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id){
   
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
-  moveit_msgs::msg::CollisionObject workspace;
-  workspace.id = object_id;
-  workspace.header.frame_id = frame_id;
-
-  shapes::Mesh *mesh = shapes::createMeshFromResource(
-      object_path,
-      Eigen::Vector3d(0.001, 0.001, 0.001) // mm → m
-  );
-  if (!mesh)
-  {
-    RCLCPP_ERROR(this->get_logger(), "Failed to load workspace mesh from: %s", object_path.c_str());
-    return;
-  }
-  shape_msgs::msg::Mesh workspace_mesh_msg;
-  shapes::ShapeMsg workspace_shape_msg;
-  shapes::constructMsgFromShape(mesh, workspace_shape_msg);
-  workspace_mesh_msg = boost::get<shape_msgs::msg::Mesh>(workspace_shape_msg);
-  delete mesh;
-
-  workspace.meshes.push_back(workspace_mesh_msg);
-
   geometry_msgs::msg::Pose pose;
   pose.position.x = target_pose.pose.position.x;
   pose.position.y = target_pose.pose.position.y;
   pose.position.z = target_pose.pose.position.z;
-  workspace.mesh_poses.push_back(pose);
+  pose.orientation.x = target_pose.pose.orientation.x;
+  pose.orientation.y = target_pose.pose.orientation.y;
+  pose.orientation.z = target_pose.pose.orientation.z;
+  pose.orientation.w = target_pose.pose.orientation.w;
 
-  workspace.operation = moveit_msgs::msg::CollisionObject::ADD;
+  moveit_msgs::msg::CollisionObject collision_object;
+  collision_object.header.frame_id = target_pose.header.frame_id;
+  collision_object.id = "ceiling";
+  shape_msgs::msg::SolidPrimitive primitive;
+  // Define the size of the box in meters
+  primitive.type = primitive.BOX;
+  primitive.dimensions.resize(3);
+  primitive.dimensions[primitive.BOX_X] = 5.0;
+  primitive.dimensions[primitive.BOX_Y] = 2.0;
+  primitive.dimensions[primitive.BOX_Z] = 0.01;
+  
+  collision_object.primitives.push_back(primitive);
+  collision_object.primitive_poses.push_back(pose);
+  collision_object.operation = collision_object.ADD;
 
-  moveit_msgs::msg::ObjectColor workspace_color;
-  workspace_color.id = workspace.id;
-  workspace_color.color.r = 0.9f;
-  workspace_color.color.g = 0.9f;
-  workspace_color.color.b = 0.9f;
-  workspace_color.color.a = 1.0f;
-
-  planning_scene_interface.applyCollisionObjects({workspace}, {workspace_color});
+  planning_scene_interface.applyCollisionObjects({collision_object});
 
   if (!tf_broadcaster_)
   {
@@ -151,17 +160,85 @@ void WiringServer::addObjectToScene(const geometry_msgs::msg::PoseStamped & targ
 
   geometry_msgs::msg::TransformStamped tf_msg;
   tf_msg.header.stamp = this->now();
-  tf_msg.header.frame_id = frame_id;
+  tf_msg.header.frame_id = target_pose.header.frame_id;
   tf_msg.child_frame_id = object_id + "_frame";
   tf_msg.transform.translation.x = pose.position.x;
   tf_msg.transform.translation.y = pose.position.y;
   tf_msg.transform.translation.z = pose.position.z;
+  tf_msg.transform.rotation.x = pose.orientation.x;
+  tf_msg.transform.rotation.y = pose.orientation.y;
+  tf_msg.transform.rotation.z = pose.orientation.z;
+  tf_msg.transform.rotation.w = pose.orientation.w;
   tf_broadcaster_->sendTransform(tf_msg);
   RCLCPP_INFO(this->get_logger(), "%s added to planning scene", object_id.c_str());
 
 }
+void WiringServer::addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path){
+  
+  moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
+  moveit_msgs::msg::CollisionObject object;
+  object.id = object_id;
+  object.header.frame_id = target_pose.header.frame_id;
+  
+  geometry_msgs::msg::Pose pose;
+  pose.position.x = target_pose.pose.position.x;
+  pose.position.y = target_pose.pose.position.y;
+  pose.position.z = target_pose.pose.position.z;
+  pose.orientation.x = target_pose.pose.orientation.x;
+  pose.orientation.y = target_pose.pose.orientation.y;
+  pose.orientation.z = target_pose.pose.orientation.z;
+  pose.orientation.w = target_pose.pose.orientation.w;
 
+  shapes::Mesh *mesh = shapes::createMeshFromResource(
+      object_path,
+      Eigen::Vector3d(0.001, 0.001, 0.001) // mm → m
+  );
 
+  if (!mesh)
+  {
+    RCLCPP_ERROR(this->get_logger(), "Failed to load object mesh from: %s", object_path.c_str());
+    return;
+  }
+
+  shape_msgs::msg::Mesh object_mesh_msg;
+  shapes::ShapeMsg object_shape_msg;
+  shapes::constructMsgFromShape(mesh, object_shape_msg);
+  object_mesh_msg = boost::get<shape_msgs::msg::Mesh>(object_shape_msg);
+  delete mesh;
+
+  object.meshes.push_back(object_mesh_msg);
+  object.mesh_poses.push_back(pose);
+  object.operation = moveit_msgs::msg::CollisionObject::ADD;
+
+  moveit_msgs::msg::ObjectColor object_color;
+  object_color.id = object.id;
+  object_color.color.r = 0.9f;
+  object_color.color.g = 0.9f;
+  object_color.color.b = 0.9f;
+  object_color.color.a = 1.0f;
+
+  planning_scene_interface.applyCollisionObjects({object}, {object_color});
+
+  if (!tf_broadcaster_)
+  {
+    tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
+  }
+
+  geometry_msgs::msg::TransformStamped tf_msg;
+  tf_msg.header.stamp = this->now();
+  tf_msg.header.frame_id = target_pose.header.frame_id;
+  tf_msg.child_frame_id = object_id + "_frame";
+  tf_msg.transform.translation.x = pose.position.x;
+  tf_msg.transform.translation.y = pose.position.y;
+  tf_msg.transform.translation.z = pose.position.z;
+  tf_msg.transform.rotation.x = pose.orientation.x;
+  tf_msg.transform.rotation.y = pose.orientation.y;
+  tf_msg.transform.rotation.z = pose.orientation.z;
+  tf_msg.transform.rotation.w = pose.orientation.w;
+  tf_broadcaster_->sendTransform(tf_msg);
+  RCLCPP_INFO(this->get_logger(), "%s added to planning scene", object_id.c_str());
+
+}
 
 std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTraj(
     const moveit_task_constructor_msgs::msg::Solution &solution)
@@ -339,6 +416,16 @@ void WiringServer::wireInsertionService(
   // transform it into base_link so MoveIt can plan to it
   geometry_msgs::msg::PoseStamped pose_in_base_link;
   tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
+  RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
+                                  "Orientation: x=%f, y=%f, z=%f, w=%f",
+              pose_in_base_link.pose.position.x,
+              pose_in_base_link.pose.position.y,
+              pose_in_base_link.pose.position.z,
+              pose_in_base_link.pose.orientation.x,
+              pose_in_base_link.pose.orientation.y,
+              pose_in_base_link.pose.orientation.z,
+              pose_in_base_link.pose.orientation.w
+              );
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(pose_in_base_link);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);

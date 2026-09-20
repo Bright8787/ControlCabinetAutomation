@@ -133,14 +133,13 @@ def generate_launch_description():
         ],
 
     )
-
     # Static TF
     static_tf_node = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
         name="static_transform_publisher",
         output="log",
-        arguments=["0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "world", "base_link"],
+        arguments=["-0.87", "0.12", "0.32", "-1.5708", "0.0", "0.0", "world", "base_link"],
     )
 
     # Publish TF

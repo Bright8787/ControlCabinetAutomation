@@ -56,6 +56,7 @@ private:
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
   void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
   void addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path);
+  void addCeilingToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id);
 
   geometry_msgs::msg::TransformStamped transformFrameToBaseLink(const std::string &object_frame);
 
@@ -68,7 +69,7 @@ private:
   const std::string arm_group_name = "gp7_arm";
   const std::string tcp = "tcp";
   std::string frame_id;
-
+  std::string base_link_frame_id;
   std::shared_ptr<tf2_ros::StaticTransformBroadcaster> tf_broadcaster_;
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
