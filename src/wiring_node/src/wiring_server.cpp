@@ -64,7 +64,6 @@ void WiringServer::init()
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
   pipeline_planner->setMaxAccelerationScalingFactor(0.3);
   pipeline_planner->setTimeout(5.0);   
-  pipeline_planner->setNumPlanningAttempts(20);   
 
 
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
@@ -73,7 +72,6 @@ void WiringServer::init()
   cartesian_planner->setStepSize(0.01);
   cartesian_planner->setMinFraction(0.95);
   cartesian_planner->setTimeout(5.0);   
-  cartesian_planner->setNumPlanningAttempts(20);   
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
   frame_id = "world";
