@@ -64,7 +64,6 @@ void WiringServer::init()
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
   pipeline_planner->setMaxAccelerationScalingFactor(0.3);
   pipeline_planner->setTimeout(5.0);   
-  pipeline_planner->setNumPlanningAttempts(20);   
 
 
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
@@ -73,7 +72,6 @@ void WiringServer::init()
   cartesian_planner->setStepSize(0.01);
   cartesian_planner->setMinFraction(0.95);
   cartesian_planner->setTimeout(5.0);   
-  cartesian_planner->setNumPlanningAttempts(20);   
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
   frame_id = "world";
@@ -121,11 +119,15 @@ void WiringServer::init()
       "/share/assembly_schaltschrank_description/meshes/anlage.stl";
   const std::string cabinet_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/schaltschrank.stl";
+      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_1_Schrank.stl";
+  const std::string rueckwand_mesh_path =
+      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_1_Rückwand.stl";
 
   addObjectToScene(workspace_pose_msg, "workspace", workspace_mesh_path);
   addObjectToScene(adapter_pose_msg, "adapter", gp7_adapter_mesh_path);
-  addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
+  // addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
+  addObjectToScene(cabinet_pose_msg, "cabinet", rueckwand_mesh_path);
   addCeilingToScene(ceiling_pose_msg,"ceiling");
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
 
@@ -512,13 +514,42 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
 
     geometry_msgs::msg::Vector3Stamped direction;
     direction.header.frame_id = "base_link";
-    direction.vector.z = -0.05;
+    direction.vector.z = 0.05;
 
     stage->setDirection(direction);
     task.add(std::move(stage));
   }
 
-  // // Stage 5: retract straight back up
+    // Stage 5 move straight down 5cm for insertion (Cartesian, world -Z)
+    {
+    auto stage = std::make_unique<mtc::stages::MoveTo>("transfer", pipeline_planner);
+
+    stage->setGroup(arm_group_name);
+
+    geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
+    stage->setIKFrame(tcp);
+
+    // Fix Z-Position
+    moveit_msgs::msg::OrientationConstraint ocm;
+    ocm.header.frame_id = "base_link";
+    ocm.link_name = tcp;
+    ocm.orientation = current_pose.pose.orientation;
+    ocm.absolute_x_axis_tolerance = 0.1 ;
+    ocm.absolute_y_axis_tolerance = 0.1 ;
+    ocm.absolute_z_axis_tolerance = M_PI;
+    ocm.weight = 1.0;
+
+    geometry_msgs::msg::PoseStamped approach_pose = target_pose;
+    approach_pose.pose.position.x += -0.02; // 10cm above insertion point
+    approach_pose.pose.position.z += 0.1; // 10cm above insertion point
+    moveit_msgs::msg::Constraints path_constraints;
+    path_constraints.orientation_constraints.emplace_back(ocm);
+    stage->setPathConstraints(path_constraints);
+    stage->setGoal(approach_pose);
+    task.add(std::move(stage));
+
+    }
+  // // Stage 6: retract straight back up
   // {
   //   auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
   //   stage->setGroup(arm_group_name);

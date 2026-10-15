@@ -3,7 +3,7 @@ ros2 service call /wire_insertion wiring_node/srv/WireInsert "{
     {
       header: {frame_id: 'base_link'},
       pose: {
-        position: {x: 0.234737, y: 0.135937, z: 0.0679},
+        position: {x: 0.070, y: 0.31875, z: 0.0186},
         orientation: {x: 0.0, y: 1.0, z: 0.0, w: 0.0}
       }
     }
