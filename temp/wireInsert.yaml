@@ -1,22 +1,23 @@
-<<<<<<< HEAD
 ros2 service call /wire_insertion wiring_node/srv/WireInsert "{
   target_pose: 
     {
       header: {frame_id: 'base_link'},
       pose: {
-        position: {x: 0.234737, y: 0.135937, z: 0.0679},
+        position: {x: 0.12712, y: 0.2972, z: 0.5712},
         orientation: {x: 0.0, y: 1.0, z: 0.0, w: 0.0}
       }
     }
-=======
+}"
+
+
+
 ros2 service call /wire_insertion wiring_node/srv/WireInsert "{
   target_pose: 
     {
       header: {frame_id: 'base_link'},
       pose: {
-        position: {x: 0.070, y: 0.31875, z: 0.0186},
+        position: {x: 0.320, y: 0.2687, z: 0.04},
         orientation: {x: 0.0, y: 1.0, z: 0.0, w: 0.0}
       }
     }
->>>>>>> e426104e3e2ce0d6fd35f26556f3b2a342ceb75a
 }"
