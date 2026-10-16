@@ -20,6 +20,8 @@
 #define WIREINSERTION 0
 #define WIREROUTING 1
 
+/* Callback Method is required to be static (From OPC UA 62541), Server attributes is passed through UA_Server Pointer*/
+
 class OpcuaServer : public rclcpp::Node
 {
 public:
@@ -79,10 +81,7 @@ private:
       const UA_NumericRange *range, UA_DataValue *value);
 
   void addWireInsertionStageIDsArray(UA_Server *server);
-  static UA_StatusCode writeCurrentStageIDsArray(UA_Server *server,
-                                                 const UA_NodeId *sessionId, void *sessionContext,
-                                                 const UA_NodeId *nodeId, void *nodeContext,
-                                                 const UA_NumericRange *range, const UA_DataValue *data);
+ 
 
   static UA_StatusCode readCurrentWireRoutingStageIDsArray(
       UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
@@ -90,23 +89,43 @@ private:
       const UA_NumericRange *range, UA_DataValue *value);
 
   void addWireRoutingStageIDsArray(UA_Server *server);
-  /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
 
-  static UA_StatusCode getTrajectoryPoseWireInsertionMethodCallback(UA_Server *server,
+  static UA_StatusCode writeDummy(UA_Server *server,
+                                                 const UA_NodeId *sessionId, void *sessionContext,
+                                                 const UA_NodeId *nodeId, void *nodeContext,
+                                                 const UA_NumericRange *range, const UA_DataValue *data);
+  /* --- GetTrajectoryPositions(stage_id): [points x joints] Double matrix for one stage --- */
+  static UA_StatusCode getTrajectoryPoseWireInsertionStageIDMethodCallback(UA_Server *server,
                                                                          const UA_NodeId *sessionId, void *sessionContext,
                                                                          const UA_NodeId *methodId, void *methodContext,
                                                                          const UA_NodeId *objectId, void *objectContext,
                                                                          size_t inputSize, const UA_Variant *input,
                                                                          size_t outputSize, UA_Variant *output);
-  void addGetTrajectoryPoseWireInsertionMethod(UA_Server *server);
+  void addGetTrajectoryPoseWireInsertionStageIDMethod(UA_Server *server);
 
-  static UA_StatusCode getTrajectoryPoseWireRoutingMethodCallback(UA_Server *server,
+  static UA_StatusCode getTrajectoryPoseWireRoutingStageIDMethodCallback(UA_Server *server,
                                                                        const UA_NodeId *sessionId, void *sessionContext,
                                                                        const UA_NodeId *methodId, void *methodContext,
                                                                        const UA_NodeId *objectId, void *objectContext,
                                                                        size_t inputSize, const UA_Variant *input,
                                                                        size_t outputSize, UA_Variant *output);
-  void addGetTrajectoryPoseWireRoutingMethod(UA_Server *server);
+  void addGetTrajectoryPoseWireRoutingStageIDMethod(UA_Server *server);
+
+  /* --- GetTrajectoryPose : live-readable UInt32[] of the cached solution--- */
+  void addGetTrajectoryWireRoutingPoseArrayMethod(UA_Server *server);
+
+  static UA_StatusCode readCurrentWireRoutingPoseArray(
+      UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
+      const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
+      const UA_NumericRange *range, UA_DataValue *value);
+
+  void addGetTrajectoryWireInsertionPoseArrayMethod(UA_Server *server);
+
+  static UA_StatusCode readCurrentWireInsertionPoseArray(
+      UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
+      const UA_NodeId *nodeId, void *nodeContext, UA_Boolean includeSourceTimeStamp,
+      const UA_NumericRange *range, UA_DataValue *value);
+
   /*Transfer ROS Trajectory to the PLC Controller*/
   static UA_StatusCode transferTrajectoryMethodCallback(UA_Server *server,
                                                         const UA_NodeId *sessionId, void *sessionContext,
