@@ -64,7 +64,8 @@ void WiringServer::init()
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
   pipeline_planner->setMaxAccelerationScalingFactor(0.3);
   pipeline_planner->setTimeout(5.0);   
-
+  pipeline_planner->setProperty("goal_position_tolerance", 0.001);    // metres
+  pipeline_planner->setProperty("goal_orientation_tolerance", 5 * M_PI / 180);  // radians
 
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
@@ -686,45 +687,84 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
-
-    // geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
-    // // Fix Z-Position
-    // moveit_msgs::msg::OrientationConstraint ocm;
-
-    // ocm.header.frame_id = "base_link";
-    // ocm.link_name = tcp;
-    // ocm.orientation = current_pose.pose.orientation;
-    // ocm.absolute_x_axis_tolerance = M_PI;
-    // ocm.absolute_y_axis_tolerance = M_PI;
-    // ocm.absolute_z_axis_tolerance = 0.1;
-    // ocm.weight = 1.0;
-
-    // moveit_msgs::msg::Constraints path_constraints;
-    // path_constraints.orientation_constraints.emplace_back(ocm);
-    // stage->setPathConstraints(path_constraints);
+    stage->setTimeout(5.0);
 
     stage->setIKFrame(tcp);
     stage->setGoal(target_poses[0]);
     task.add(std::move(stage));
   }
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < target_poses.size() - 1; i++)
+  for (size_t i = 1; i < target_poses.size(); i++)
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring", cartesian_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
+    stage->setTimeout(10.0);
     stage->setGoal(target_poses[i]);
+
+    geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
+    
+    moveit_msgs::msg::Constraints path_constraints;
+
+    moveit_msgs::msg::OrientationConstraint ocm;
+    double deg_deviation = 5;
+
+    // Set Path Orientation Constraint
+    ocm.header.frame_id = "base_link";
+    ocm.link_name = tcp;
+    ocm.orientation = current_pose.pose.orientation;
+    ocm.absolute_x_axis_tolerance = deg_deviation * M_PI/180;
+    ocm.absolute_y_axis_tolerance = deg_deviation * M_PI/180;
+    ocm.absolute_z_axis_tolerance = deg_deviation * M_PI/180;
+    ocm.weight = 1.0;
+
+    path_constraints.orientation_constraints.emplace_back(ocm);
+
+    // Set Path Position Constraint
+    // Define a tiny bounding volume at your target coordinates [X, Y, Z]
+    const double xy_margin = 0.02;   // sideways freedom around the start→goal line [m]
+    const double z_below   = 0.02;   // how far the TCP may dip below the lower of start/goal [m]
+    const double z_above   = 0.02;   // how far the TCP may rise above the higher of start/goal [m]
+
+    const auto& p0 = target_poses[i - 1].pose.position;  // TCP at the start of this stage
+    const auto& p1 = target_poses[i].pose.position;      // goal
+
+    const double x_min = std::min(p0.x, p1.x) - xy_margin, x_max = std::max(p0.x, p1.x) + xy_margin;
+    const double y_min = std::min(p0.y, p1.y) - xy_margin, y_max = std::max(p0.y, p1.y) + xy_margin;
+    const double z_min = std::min(p0.z, p1.z) - z_below,   z_max = std::max(p0.z, p1.z) + z_above;
+
+    shape_msgs::msg::SolidPrimitive box;
+    box.type = shape_msgs::msg::SolidPrimitive::BOX;
+    box.dimensions = {x_max - x_min, y_max - y_min, z_max - z_min};
+
+    geometry_msgs::msg::Pose box_pose;          // centre of the box
+    box_pose.position.x = 0.5 * (x_min + x_max);
+    box_pose.position.y = 0.5 * (y_min + y_max);
+    box_pose.position.z = 0.5 * (z_min + z_max);
+    box_pose.orientation.w = 1.0;               // axis-aligned with base_link
+
+    moveit_msgs::msg::PositionConstraint pcm;
+    pcm.header.frame_id = "base_link";          // must match the frame of target_poses
+    pcm.link_name = tcp;
+    pcm.constraint_region.primitives.push_back(box);
+    pcm.constraint_region.primitive_poses.push_back(box_pose);
+    pcm.weight = 1.0;
+
+    path_constraints.position_constraints.push_back(pcm);
+
+    stage->setPathConstraints(path_constraints);
+
     task.add(std::move(stage));
   }
 
-  // Stage 4: Approach the goal wire duct
-  {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("approach2", pipeline_planner);
-    stage->setGroup(arm_group_name);
-    stage->setIKFrame(tcp);
-    stage->setGoal(target_poses[target_poses.size() - 1]);
-    task.add(std::move(stage));
-  }
+  // // Stage 4: Approach the goal wire duct
+  // {
+  //   auto stage = std::make_unique<mtc::stages::MoveTo>("approach2", pipeline_planner);
+  //   stage->setGroup(arm_group_name);
+  //   stage->setIKFrame(tcp);
+  //   stage->setGoal(target_poses[target_poses.size() - 1]);
+  //   task.add(std::move(stage));
+  // }
 
   try
   {
@@ -737,7 +777,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   }
 
   // 3. Plan
-  if (!task.plan(5))
+  if (!task.plan(2 + target_poses.size()))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();
