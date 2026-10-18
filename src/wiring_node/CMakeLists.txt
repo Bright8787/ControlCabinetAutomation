@@ -23,6 +23,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/StagePoses.msg"
   "srv/PlanPath.srv"
   "srv/WireInsert.srv"
+  "srv/MeshToPath.srv"
   DEPENDENCIES geometry_msgs moveit_msgs moveit_task_constructor_msgs
 )
 

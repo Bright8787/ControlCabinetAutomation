@@ -1,0 +1,5 @@
+string stl_file          
+---
+geometry_msgs/PoseStamped[] path
+bool success
+string message
