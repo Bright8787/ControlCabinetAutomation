@@ -5,14 +5,16 @@ from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch.conditions import IfCondition, UnlessCondition
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch.actions import ExecuteProcess
 from ament_index_python.packages import get_package_share_directory
 from moveit_configs_utils import MoveItConfigsBuilder
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
 
-
+    stage_arg = DeclareLaunchArgument("stage_nr", default_value="5")   # (2) first line in the function
     moveit_config = (
         MoveItConfigsBuilder("motoman_gp7", package_name=("yaskawa_gp7_moveit_config"))
         .robot_description(
@@ -100,6 +102,7 @@ def generate_launch_description():
             moveit_config.robot_description_kinematics,
             moveit_config.planning_pipelines,
             joint_limits,
+            {"stage_nr": ParameterValue(LaunchConfiguration("stage_nr"), value_type=int)},
         ],
     )
 
@@ -110,6 +113,7 @@ def generate_launch_description():
         name="opcua_server",
         output="both",
     )
+
     stl_path_planner_node = Node(
         package="stl_path_planner",
         executable="stl_to_path_node",
@@ -159,7 +163,7 @@ def generate_launch_description():
 
 
     return LaunchDescription(
-        [
+        [   stage_arg,
             rviz_node,
             static_tf_node,
             robot_state_publisher,

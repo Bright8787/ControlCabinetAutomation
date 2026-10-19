@@ -35,6 +35,12 @@ WiringServer::WiringServer(const rclcpp::NodeOptions &options)
 
   display_traj_pub_ = this->create_publisher<moveit_msgs::msg::DisplayTrajectory>(
       "/display_planned_path", 1);
+  // Already declared when set via launch (automatically_declare_parameters_from_overrides)
+  if (!this->has_parameter("stage_nr"))
+  {
+    this->declare_parameter<int>("stage_nr", 5);
+  }
+  stage_nr = this->get_parameter("stage_nr").as_int();
 
   RCLCPP_INFO(this->get_logger(), "WiringServer ready.");
 }
@@ -163,9 +169,9 @@ void WiringServer::init()
 
   addObjectToScene(workspace_pose_msg, "workspace", workspace_mesh_path);
   addObjectToScene(adapter_pose_msg, "adapter", gp7_adapter_mesh_path);
-  addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
+  // addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
   addObjectToScene(vorrichtung_pose_msg, "vorrichtung", vorrichtung_mesh_path);
-  addObjectToScene(cabinet_pose_msg, "cabinet_ruckwand", rueckwand_mesh_path);
+  addObjectToScene(cabinet_pose_msg, "cabinet", rueckwand_mesh_path);
   addCeilingToScene(ceiling_pose_msg,"ceiling");
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
 
@@ -793,12 +799,13 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     task.add(std::move(stage));
   }
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < 5; i++)
+  for (size_t i = 1; i < stage_nr; i++)
   {
+    if(i==5) continue;
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
-    stage->setTimeout(10.0);
+    stage->setTimeout(60.0);
     target_poses[i].pose.position.z += 0.05;
     stage->setGoal(target_poses[i]);
     geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
@@ -876,7 +883,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   }
 
   // 3. Plan
-  if (!task.plan(1))
+  if (!task.plan(5))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();

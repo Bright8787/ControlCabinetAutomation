@@ -74,6 +74,7 @@ private:
   const std::string tcp = "tcp";
   std::string frame_id;
   std::string base_link_frame_id;
+  int stage_nr;
   std::shared_ptr<tf2_ros::StaticTransformBroadcaster> tf_broadcaster_;
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
