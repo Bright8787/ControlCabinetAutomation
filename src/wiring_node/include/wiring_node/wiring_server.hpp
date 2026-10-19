@@ -45,8 +45,10 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
+  std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps);
+
   moveit_task_constructor_msgs::msg::Solution wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
-  moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
+  moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   // Run forward kinematics over every waypoint of an MTC solution and return the
   // corresponding sequence of TCP poses, expressed in the planning frame.
@@ -55,11 +57,13 @@ private:
 
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
   void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
+  void visualizePath( const std::vector<geometry_msgs::msg::PoseStamped> &poses ,const std::string &label);
+  
   void addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path);
   void addCeilingToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id);
-
+  
   geometry_msgs::msg::TransformStamped transformFrameToBaseLink(const std::string &object_frame);
-
+  
   rclcpp::Service<wiring_node::srv::WireInsert>::SharedPtr wire_insertion_service_;
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;
   rclcpp::Publisher<moveit_msgs::msg::DisplayTrajectory>::SharedPtr display_traj_pub_;
@@ -76,7 +80,9 @@ private:
   geometry_msgs::msg::TransformStamped transformCabinetFrame;
 
 
-  std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_;
+  std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_solution_;
+  std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_path_;
+
 };
 
 #endif // WIRING_SERVER_HPP_

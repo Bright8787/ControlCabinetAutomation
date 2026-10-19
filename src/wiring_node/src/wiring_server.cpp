@@ -18,6 +18,7 @@
 #include <moveit_visual_tools/moveit_visual_tools.h>
 #include <chrono>
 #include <thread>
+#include <tf2_eigen/tf2_eigen.hpp>   
 
 WiringServer::WiringServer(const rclcpp::NodeOptions &options)
     : Node("wiring_server", options)
@@ -79,12 +80,19 @@ void WiringServer::init()
 
   frame_id = "world";
 
-  visual_tools_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
-      shared_from_this(), base_link_frame_id, "/wiring_markers",
+  visual_tools_solution_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
+      shared_from_this(), base_link_frame_id, "/wiring_solution",
       move_group_interface->getRobotModel());
-  visual_tools_->loadRemoteControl();
-  visual_tools_->deleteAllMarkers();
-  visual_tools_->trigger();
+  visual_tools_solution_->loadRemoteControl();
+  visual_tools_solution_->deleteAllMarkers();
+  visual_tools_solution_->trigger();
+
+  visual_tools_path_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
+      shared_from_this(), "cabinet_frame", "/wiring_path",
+      move_group_interface->getRobotModel());
+  visual_tools_path_->loadRemoteControl();
+  visual_tools_path_->deleteAllMarkers();
+  visual_tools_path_->trigger();
 
   auto workspace_pose_msg = geometry_msgs::msg::PoseStamped();
   workspace_pose_msg.header.frame_id = "world";
@@ -334,10 +342,53 @@ std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTr
   return cartesian_poses;
 }
 
+void WiringServer::visualizePath(const std::vector<geometry_msgs::msg::PoseStamped> &poses,
+                                 const std::string &label)
+{
+  if (!visual_tools_path_ || poses.empty())
+    return;
+
+  // publishPath() needs plain Pose
+  std::vector<geometry_msgs::msg::Pose> path;
+  path.reserve(poses.size());
+  for (const auto &ps : poses)
+    path.push_back(ps.pose);
+  visual_tools_path_->deleteAllMarkers();
+
+  // Line through all waypoints (the route itself)
+  if (path.size() >= 2)
+    visual_tools_path_->publishPath(path, rviz_visual_tools::ORANGE, rviz_visual_tools::XSMALL);
+
+  // Axis + index at every waypoint so orientation and order are visible
+  for (size_t i = 0; i < path.size(); ++i)
+  {
+    visual_tools_path_->publishAxis(path[i], rviz_visual_tools::XXXSMALL);
+
+    geometry_msgs::msg::Pose idx_pose = path[i];
+    idx_pose.position.z += 0.005;
+    visual_tools_path_->publishText(idx_pose, std::to_string(i), rviz_visual_tools::WHITE,
+                                    rviz_visual_tools::SMALL, false);
+  }
+
+  // Start / end highlighted
+  visual_tools_path_->publishSphere(path.front(), rviz_visual_tools::GREEN, rviz_visual_tools::SMALL);
+  visual_tools_path_->publishSphere(path.back(), rviz_visual_tools::RED, rviz_visual_tools::SMALL);
+
+  // Label
+  geometry_msgs::msg::Pose text_pose = path.front();
+  text_pose.position.z += 0.02;
+  visual_tools_path_->publishText(text_pose, label, rviz_visual_tools::WHITE, rviz_visual_tools::XLARGE, false);
+
+  visual_tools_path_->trigger();
+  RCLCPP_INFO(this->get_logger(), "Published '%s' path to RViz (%zu waypoints)", label.c_str(), path.size());
+}
+
+
+
 void WiringServer::visualizeSolution(
     const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label)
 {
-  if (!visual_tools_)
+  if (!visual_tools_solution_)
     return;
   size_t total_waypoint = 0; 
   auto joint_model_group_ptr  =
@@ -345,21 +396,21 @@ void WiringServer::visualizeSolution(
   const moveit::core::LinkModel *tcp_link =
       move_group_interface->getRobotModel()->getLinkModel(tcp);
 
-  visual_tools_->deleteAllMarkers();
+  visual_tools_solution_->deleteAllMarkers();
 
   // Green poly-line tracing the TCP through every stage of the MTC solution.
   for (const auto &sub : solution.sub_trajectory)
   {
     if (sub.trajectory.joint_trajectory.points.empty())
       continue;
-    visual_tools_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
+    visual_tools_solution_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
   }
 
   // Waypoints of each stage 
   for (const wiring_node::msg::StagePoses &stage : stage_poses){
     // Coordinate axes at every waypoint pose so the tool orientation is visible.
     for (const geometry_msgs::msg::Pose &pose : stage.poses)
-      visual_tools_->publishAxis(pose, rviz_visual_tools::XXXSMALL);
+      visual_tools_solution_->publishAxis(pose, rviz_visual_tools::XXXSMALL);
 
     total_waypoint += stage.poses.size();
   }
@@ -368,12 +419,12 @@ void WiringServer::visualizeSolution(
   {
     geometry_msgs::msg::Pose text_pose = stage_poses.front().poses.front();
     text_pose.position.z += 0.01;
-    visual_tools_->publishText(text_pose, label, rviz_visual_tools::WHITE, rviz_visual_tools::XLARGE,
+    visual_tools_solution_->publishText(text_pose, label, rviz_visual_tools::WHITE, rviz_visual_tools::XLARGE,
                                /*static_id=*/false);
   }
 
  
-  visual_tools_->trigger();
+  visual_tools_solution_->trigger();
   RCLCPP_INFO(this->get_logger(), "Published '%s' path to RViz (%zu waypoints)", label.c_str(),
               total_waypoint);
 }
@@ -466,7 +517,7 @@ void WiringServer::wireInsertionService(
               pose_in_base_link.pose.orientation.z,
               pose_in_base_link.pose.orientation.w
               );
-
+  
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(pose_in_base_link);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
   response->solution = solution;
@@ -482,6 +533,7 @@ void WiringServer::wireInsertionService(
     response->success = true;
     response->message = "Wire insertion MTC task completed";
     visualizeSolution(solution, stagesPose, "Wire Insertion");
+    
   }
   return;
 }
@@ -629,11 +681,13 @@ void WiringServer::wireRoutingService(
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
-  // transform it into base_link so MoveIt can plan to it
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  for (const auto &subPath : request->target_pose)
-  {
 
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(request->target_pose);
+  visualizePath(processed_target_pses, "Routing Path");
+    // transform it into base_link so MoveIt can plan to it
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
+  for (const auto &subPath : processed_target_pses)
+  {
     geometry_msgs::msg::PoseStamped pose_in_base_link;
     tf2::doTransform(subPath, pose_in_base_link, transformCabinetFrame);
     pose_in_base_link_v.push_back(pose_in_base_link);
@@ -644,6 +698,7 @@ void WiringServer::wireRoutingService(
 
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
+
   if (solution.sub_trajectory.empty())
   {
     response->success = false;
@@ -657,8 +712,52 @@ void WiringServer::wireRoutingService(
   }
 }
 
-moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
 
+std::vector<geometry_msgs::msg::PoseStamped> WiringServer::processWiringRoute(
+    const std::vector<geometry_msgs::msg::PoseStamped> &ps)
+{
+  std::vector<geometry_msgs::msg::PoseStamped> result = ps;
+
+  const Eigen::Vector3d z(0.0, 0.0, -1.0);          // TCP z = down in cabinet_frame
+  Eigen::Vector3d prev_y(0.0, 1.0, 0.0);            // fallback for the first vertical segment
+  bool have_prev = false;
+
+  for (size_t i = 0; i < ps.size() - 1; ++i)
+  {
+    // direction to the next pose; the last pose uses the previous segment
+    const auto &p0 = ps[i].pose.position;
+    const auto &p1 = ps[i + 1].pose.position;
+    Eigen::Vector3d v(p1.x - p0.x, p1.y - p0.y, p1.z - p0.z);
+
+    Eigen::Vector3d y = v - v.dot(z) * z;           // project onto plane ⟂ z
+    if (y.norm() < 1e-6)
+    {
+      if (!have_prev)
+        RCLCPP_WARN(this->get_logger(), "pose %zu: vertical/zero segment, using default heading", i);
+      y = prev_y;
+    }
+    else
+    {
+      y.normalize();
+    }
+    prev_y = y;
+    have_prev = true;
+
+    const Eigen::Vector3d x = y.cross(z);           // right-handed
+
+    Eigen::Matrix3d R;
+    R.col(0) = x;
+    R.col(1) = y;
+    R.col(2) = z;
+  
+    result[i].header.frame_id = "cabinet_frame";
+    result[i].pose.orientation = tf2::toMsg(Eigen::Quaterniond(R));
+  }
+  return result;
+}
+
+
+moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
 {
 
   RCLCPP_INFO(this->get_logger(), "wireRoutingService called");
@@ -694,65 +793,65 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     task.add(std::move(stage));
   }
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < target_poses.size(); i++)
+  for (size_t i = 1; i < 5; i++)
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
     stage->setTimeout(10.0);
+    target_poses[i].pose.position.z += 0.05;
     stage->setGoal(target_poses[i]);
-
     geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
     
-    moveit_msgs::msg::Constraints path_constraints;
+    // moveit_msgs::msg::Constraints path_constraints;
 
-    moveit_msgs::msg::OrientationConstraint ocm;
-    double deg_deviation = 5;
+    // moveit_msgs::msg::OrientationConstraint ocm;
+    // double deg_deviation = 5;
 
-    // Set Path Orientation Constraint
-    ocm.header.frame_id = "base_link";
-    ocm.link_name = tcp;
-    ocm.orientation = current_pose.pose.orientation;
-    ocm.absolute_x_axis_tolerance = deg_deviation * M_PI/180;
-    ocm.absolute_y_axis_tolerance = deg_deviation * M_PI/180;
-    ocm.absolute_z_axis_tolerance = deg_deviation * M_PI/180;
-    ocm.weight = 1.0;
+    // // Set Path Orientation Constraint
+    // ocm.header.frame_id = "base_link";
+    // ocm.link_name = tcp;
+    // ocm.orientation = current_pose.pose.orientation;
+    // ocm.absolute_x_axis_tolerance = deg_deviation * M_PI/180;
+    // ocm.absolute_y_axis_tolerance = deg_deviation * M_PI/180;
+    // ocm.absolute_z_axis_tolerance = M_PI;
+    // ocm.weight = 1.0;
 
-    path_constraints.orientation_constraints.emplace_back(ocm);
+    // path_constraints.orientation_constraints.emplace_back(ocm);
 
-    // Set Path Position Constraint
-    // Define a tiny bounding volume at your target coordinates [X, Y, Z]
-    const double xy_margin = 0.02;   // sideways freedom around the start→goal line [m]
-    const double z_below   = 0.02;   // how far the TCP may dip below the lower of start/goal [m]
-    const double z_above   = 0.02;   // how far the TCP may rise above the higher of start/goal [m]
+    // // Set Path Position Constraint
+    // // Define a tiny bounding volume at your target coordinates [X, Y, Z]
+    // const double xy_margin = 0.02;   // sideways freedom around the start→goal line [m]
+    // const double z_below   = 0.02;   // how far the TCP may dip below the lower of start/goal [m]
+    // const double z_above   = 0.02;   // how far the TCP may rise above the higher of start/goal [m]
 
-    const auto& p0 = target_poses[i - 1].pose.position;  // TCP at the start of this stage
-    const auto& p1 = target_poses[i].pose.position;      // goal
+    // const auto& p0 = target_poses[i - 1].pose.position;  // TCP at the start of this stage
+    // const auto& p1 = target_poses[i].pose.position;      // goal
 
-    const double x_min = std::min(p0.x, p1.x) - xy_margin, x_max = std::max(p0.x, p1.x) + xy_margin;
-    const double y_min = std::min(p0.y, p1.y) - xy_margin, y_max = std::max(p0.y, p1.y) + xy_margin;
-    const double z_min = std::min(p0.z, p1.z) - z_below,   z_max = std::max(p0.z, p1.z) + z_above;
+    // const double x_min = std::min(p0.x, p1.x) - xy_margin, x_max = std::max(p0.x, p1.x) + xy_margin;
+    // const double y_min = std::min(p0.y, p1.y) - xy_margin, y_max = std::max(p0.y, p1.y) + xy_margin;
+    // const double z_min = std::min(p0.z, p1.z) - z_below,   z_max = std::max(p0.z, p1.z) + z_above;
 
-    shape_msgs::msg::SolidPrimitive box;
-    box.type = shape_msgs::msg::SolidPrimitive::BOX;
-    box.dimensions = {x_max - x_min, y_max - y_min, z_max - z_min};
+    // shape_msgs::msg::SolidPrimitive box;
+    // box.type = shape_msgs::msg::SolidPrimitive::BOX;
+    // box.dimensions = {x_max - x_min, y_max - y_min, z_max - z_min};
 
-    geometry_msgs::msg::Pose box_pose;          // centre of the box
-    box_pose.position.x = 0.5 * (x_min + x_max);
-    box_pose.position.y = 0.5 * (y_min + y_max);
-    box_pose.position.z = 0.5 * (z_min + z_max);
-    box_pose.orientation.w = 1.0;               // axis-aligned with base_link
+    // geometry_msgs::msg::Pose box_pose;          // centre of the box
+    // box_pose.position.x = 0.5 * (x_min + x_max);
+    // box_pose.position.y = 0.5 * (y_min + y_max);
+    // box_pose.position.z = 0.5 * (z_min + z_max);
+    // box_pose.orientation.w = 1.0;               // axis-aligned with base_link
 
-    moveit_msgs::msg::PositionConstraint pcm;
-    pcm.header.frame_id = "base_link";          // must match the frame of target_poses
-    pcm.link_name = tcp;
-    pcm.constraint_region.primitives.push_back(box);
-    pcm.constraint_region.primitive_poses.push_back(box_pose);
-    pcm.weight = 1.0;
+    // moveit_msgs::msg::PositionConstraint pcm;
+    // pcm.header.frame_id = "base_link";          // must match the frame of target_poses
+    // pcm.link_name = tcp;
+    // pcm.constraint_region.primitives.push_back(box);
+    // pcm.constraint_region.primitive_poses.push_back(box_pose);
+    // pcm.weight = 1.0;
 
-    path_constraints.position_constraints.push_back(pcm);
+    // path_constraints.position_constraints.push_back(pcm);
 
-    stage->setPathConstraints(path_constraints);
+    // stage->setPathConstraints(path_constraints);
 
     task.add(std::move(stage));
   }
@@ -777,7 +876,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   }
 
   // 3. Plan
-  if (!task.plan(2 + target_poses.size()))
+  if (!task.plan(1))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();

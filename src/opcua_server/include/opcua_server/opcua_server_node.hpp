@@ -6,10 +6,13 @@
 #include <mutex>
 #include <vector>
 #include <cstdint>
+#include <string>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit_task_constructor_msgs/msg/solution.hpp>
 #include <wiring_node/srv/wire_insert.hpp>
 #include <wiring_node/srv/plan_path.hpp>
+#include <wiring_node/srv/mesh_to_path.hpp>
+
 #include <open62541/server.h>
 #include <open62541/plugin/log_stdout.h>
 #include <open62541/client.h>
@@ -48,10 +51,13 @@ private:
   /*ROS2 Wiring Node*/
   rclcpp::Client<wiring_node::srv::WireInsert>::SharedPtr wireInsert_client;
   rclcpp::Client<wiring_node::srv::PlanPath>::SharedPtr planPath_client;
+  rclcpp::Client<wiring_node::srv::MeshToPath>::SharedPtr meshToPath_client;
 
+  
   void addWiringServerClients();
   bool callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose);
   bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
+  bool callMeshToPathService(const std::string &mesh_name, std::vector<geometry_msgs::msg::PoseStamped> &return_path);
 
   void updateWireInsertionStageIDsArray();
   void updateWireRoutingStageIDsArray();

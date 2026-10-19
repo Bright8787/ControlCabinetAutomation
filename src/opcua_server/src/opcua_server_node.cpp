@@ -16,6 +16,37 @@ void OpcuaServer::addWiringServerClients()
 {
   wireInsert_client = this->create_client<wiring_node::srv::WireInsert>("wire_insertion");
   planPath_client = this->create_client<wiring_node::srv::PlanPath>("wire_routing");
+  meshToPath_client = this->create_client<wiring_node::srv::MeshToPath>("mesh_to_path");
+}
+
+bool OpcuaServer::callMeshToPathService(const std::string &mesh_name, std::vector<geometry_msgs::msg::PoseStamped> &return_path){
+
+  auto request = std::make_shared<wiring_node::srv::MeshToPath::Request>();
+  request->stl_file = mesh_name;
+
+  while (!meshToPath_client->wait_for_service(1s))
+  {
+    if (!rclcpp::ok())
+    {
+      RCLCPP_ERROR(this->get_logger(), "Interrupted while waiting for mesh_to_path service.");
+      return false;
+    }
+    RCLCPP_INFO(this->get_logger(), "mesh_to_path service not available, waiting...");
+  }
+
+  auto future = meshToPath_client->async_send_request(request);
+  auto response = future.get();
+
+  {
+    return_path = response->path;
+  }
+
+  if (!response->success)
+  {
+    RCLCPP_WARN(this->get_logger(), "mesh_to_path service returned failure: %s",
+                response->message.c_str());
+  }
+  return response->success;
 }
 
 bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose)
@@ -208,31 +239,15 @@ UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
 {
   auto *self = static_cast<OpcuaServer *>(methodContext);
 
-  const UA_Variant &positionsVar = input[0];
-  const UA_Variant &orientationsVar = input[1];
+  if (!UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_STRING]))
+    return UA_STATUSCODE_BADTYPEMISMATCH;
 
-  const UA_Double *positionArray = static_cast<UA_Double *>(input[0].data);
-  const UA_Double *orientationArray = static_cast<UA_Double *>(input[1].data);
+  const auto *ua_str = static_cast<const UA_String *>(input[0].data);
+  std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);  // UA_String is NOT null-terminated
 
-  UA_UInt32 num_poses = positionsVar.arrayDimensions[0];
-  std::vector<geometry_msgs::msg::PoseStamped> target_poses;
-  target_poses.reserve(num_poses);
-
-  for (UA_UInt32 i = 0; i < num_poses; ++i)
-  {
-    geometry_msgs::msg::PoseStamped poseStamp;
-    poseStamp.header.frame_id = "cabinet_frame";
-    poseStamp.pose.position.x = positionArray[i * 3];
-    poseStamp.pose.position.y = positionArray[i * 3 + 1];
-    poseStamp.pose.position.z = positionArray[i * 3 + 2];
-    poseStamp.pose.orientation.x = orientationArray[i * 4];
-    poseStamp.pose.orientation.y = orientationArray[i * 4 + 1];
-    poseStamp.pose.orientation.z = orientationArray[i * 4 + 2];
-    poseStamp.pose.orientation.w = orientationArray[i * 4 + 3];
-    target_poses.push_back(poseStamp);
-  }
-
-  bool ok = self->callWireRoutingService(target_poses);
+  std::vector<geometry_msgs::msg::PoseStamped> path;
+  bool ok = self->callMeshToPathService(stl_file, path) &&
+            self->callWireRoutingService(path);
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
@@ -247,25 +262,12 @@ UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
 
 void OpcuaServer::addWireRoutingMethod(UA_Server *server)
 {
-  UA_Argument inputArguments[2];
-
-  UA_Argument_init(&inputArguments[0]);
-  inputArguments[0].description = UA_LOCALIZEDTEXT("en-US", "Position double[3] array");
-  inputArguments[0].name = UA_STRING("Position Array");
-  inputArguments[0].dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
-  inputArguments[0].valueRank = UA_VALUERANK_ONE_DIMENSION;
-  UA_UInt32 posDims[2] = {0, 0};
-  inputArguments[0].arrayDimensionsSize = 2;
-  inputArguments[0].arrayDimensions = posDims;
-
-  UA_Argument_init(&inputArguments[1]);
-  inputArguments[1].description = UA_LOCALIZEDTEXT("en-US", "Orientation double[4] array (x,y,z,w)");
-  inputArguments[1].name = UA_STRING("Orientation Array");
-  inputArguments[1].dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
-  inputArguments[1].valueRank = UA_VALUERANK_ONE_DIMENSION;
-  UA_UInt32 oriDims[2] = {0, 0};
-  inputArguments[1].arrayDimensionsSize = 2;
-  inputArguments[1].arrayDimensions = oriDims;
+  UA_Argument inputArgument;
+  UA_Argument_init(&inputArgument);
+  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "STL file name in the meshes folder, e.g. Route1.stl");
+  inputArgument.name = UA_STRING("StlFile");
+  inputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  inputArgument.valueRank = UA_VALUERANK_SCALAR;
 
   UA_Argument outputArgument;
   UA_Argument_init(&outputArgument);
@@ -279,14 +281,13 @@ void OpcuaServer::addWireRoutingMethod(UA_Server *server)
   wireRoutingAttr.displayName = UA_LOCALIZEDTEXT("en-US", "WireRouting");
   wireRoutingAttr.executable = true;
   wireRoutingAttr.userExecutable = true;
-
   UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "WireRouting"),
-                          UA_NS0ID(OBJECTSFOLDER),
-                          UA_NS0ID(HASCOMPONENT),
-                          UA_QUALIFIEDNAME(1, "WireRouting"),
-                          wireRoutingAttr, &wireRoutingMethodCallback,
-                          2, inputArguments, 1, &outputArgument,
-                          /*nodeContext=*/this, NULL);
+                            UA_NS0ID(OBJECTSFOLDER),
+                            UA_NS0ID(HASCOMPONENT),
+                            UA_QUALIFIEDNAME(1, "WireRouting"),
+                            wireRoutingAttr, &wireRoutingMethodCallback,
+                            1, &inputArgument, 1, &outputArgument,     // <- 1 input now
+                            /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireRoutingMethod called");
 }

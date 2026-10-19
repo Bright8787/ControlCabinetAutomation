@@ -110,6 +110,12 @@ def generate_launch_description():
         name="opcua_server",
         output="both",
     )
+    stl_path_planner_node = Node(
+        package="stl_path_planner",
+        executable="stl_to_path_node",
+        name="stl_path_planner",
+        output="both",
+    )
 
     # RViz
     tutorial_mode = LaunchConfiguration("rviz_tutorial")
@@ -164,5 +170,6 @@ def generate_launch_description():
             gripper_controller_spawner,
             wiring_node,
             opcua_node,
+            stl_path_planner_node,
         ]
     )
