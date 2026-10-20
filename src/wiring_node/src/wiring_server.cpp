@@ -19,6 +19,9 @@
 #include <chrono>
 #include <thread>
 #include <tf2_eigen/tf2_eigen.hpp>   
+#include <moveit/task_constructor/container.h>
+#include <moveit/task_constructor/stages/generate_pose.h>
+#include <moveit/task_constructor/stages/compute_ik.h>
 
 WiringServer::WiringServer(const rclcpp::NodeOptions &options)
     : Node("wiring_server", options)
@@ -71,15 +74,16 @@ void WiringServer::init()
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
   pipeline_planner->setMaxAccelerationScalingFactor(0.3);
   pipeline_planner->setTimeout(5.0);   
-  pipeline_planner->setProperty("goal_position_tolerance", 0.001);    // metres
-  pipeline_planner->setProperty("goal_orientation_tolerance", 5 * M_PI / 180);  // radians
+  // pipeline_planner->setProperty("goal_position_tolerance", 0.001);    // metres
+  // pipeline_planner->setProperty("goal_orientation_tolerance", 5 * M_PI / 180);  // radians
 
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
-  cartesian_planner->setStepSize(0.01);
-  cartesian_planner->setMinFraction(0.95);
+  cartesian_planner->setStepSize(0.005);
+  cartesian_planner->setMinFraction(0.98);
   cartesian_planner->setTimeout(5.0);   
+
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
   move_group_interface->setPlanningTime(5.0);
@@ -159,19 +163,19 @@ void WiringServer::init()
       "/share/assembly_schaltschrank_description/meshes/anlage.stl";
   const std::string cabinet_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_1_Schrank.stl";
-  const std::string rueckwand_mesh_path =
-      "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_Rückwand.stl";
+      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_stl.stl";
+  // const std::string rueckwand_mesh_path =
+  //     "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
+  //     "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_Rückwand.stl";
   const std::string vorrichtung_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
       "/share/assembly_schaltschrank_description/meshes/Vorrichtung_Leer.stl";
 
   addObjectToScene(workspace_pose_msg, "workspace", workspace_mesh_path);
   addObjectToScene(adapter_pose_msg, "adapter", gp7_adapter_mesh_path);
-  // addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
+  addObjectToScene(cabinet_pose_msg, "cabinet", cabinet_mesh_path);
   addObjectToScene(vorrichtung_pose_msg, "vorrichtung", vorrichtung_mesh_path);
-  addObjectToScene(cabinet_pose_msg, "cabinet", rueckwand_mesh_path);
+  // addObjectToScene(cabinet_pose_msg, "rueckwand", rueckwand_mesh_path);
   addCeilingToScene(ceiling_pose_msg,"ceiling");
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
 
@@ -402,7 +406,6 @@ void WiringServer::visualizeSolution(
   const moveit::core::LinkModel *tcp_link =
       move_group_interface->getRobotModel()->getLinkModel(tcp);
 
-  visual_tools_solution_->deleteAllMarkers();
 
   // Green poly-line tracing the TCP through every stage of the MTC solution.
   for (const auto &sub : solution.sub_trajectory)
@@ -434,6 +437,51 @@ void WiringServer::visualizeSolution(
   RCLCPP_INFO(this->get_logger(), "Published '%s' path to RViz (%zu waypoints)", label.c_str(),
               total_waypoint);
 }
+
+void WiringServer::visualizeConstraints(const moveit_msgs::msg::Constraints &c,
+                                        const std::string &label, size_t id)
+{
+  if (!visual_tools_solution_)
+    return;
+  auto &vt = *visual_tools_solution_;
+  visual_tools_solution_->deleteAllMarkers();
+  // Position constraints -> wireframe box
+  for (const auto &pc : c.position_constraints)
+  {
+    for (size_t k = 0; k < pc.constraint_region.primitives.size(); ++k)
+    {
+      const auto &prim = pc.constraint_region.primitives[k];
+      if (prim.type != shape_msgs::msg::SolidPrimitive::BOX)
+        continue;
+      Eigen::Isometry3d box_pose;
+      tf2::fromMsg(pc.constraint_region.primitive_poses[k], box_pose);
+      vt.publishWireframeCuboid(box_pose,
+                                prim.dimensions[0], prim.dimensions[1], prim.dimensions[2],
+                                rviz_visual_tools::YELLOW, "pos_constraint", id * 10 + k);
+
+      geometry_msgs::msg::Pose text_pose = pc.constraint_region.primitive_poses[k];
+      text_pose.position.z += 0.5 * prim.dimensions[2] + 0.01;
+      vt.publishText(text_pose, label, rviz_visual_tools::YELLOW, rviz_visual_tools::SMALL, false);
+    }
+  }
+
+  // Orientation constraints -> nominal axes + tool-axis arrow + tilt cone, at the box centre
+  for (const auto &oc : c.orientation_constraints)
+  {
+    geometry_msgs::msg::Pose p;
+    p.orientation = oc.orientation;
+    if (!c.position_constraints.empty() && !c.position_constraints[0].constraint_region.primitive_poses.empty())
+      p.position = c.position_constraints[0].constraint_region.primitive_poses[0].position;
+
+    vt.publishAxis(p, rviz_visual_tools::SMALL, "ori_constraint");   // nominal TCP frame
+    vt.publishZArrow(p, rviz_visual_tools::BLUE, rviz_visual_tools::SMALL, 0.05);  // tool axis
+
+    // cone showing the allowed tilt of the tool axis (x/y tolerance)
+    const double tilt = std::max(oc.absolute_x_axis_tolerance, oc.absolute_y_axis_tolerance);
+    vt.publishCone(p, tilt, rviz_visual_tools::TRANSLUCENT_LIGHT, 0.05);
+  }
+}
+
 
 bool WiringServer::planCartesianPath(
     const geometry_msgs::msg::PoseStamped &target_pose,
@@ -510,9 +558,21 @@ void WiringServer::wireInsertionService(
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
+  std::vector<geometry_msgs::msg::PoseStamped> target_pose_array;
+  request->target_pose.pose.orientation.x = 0.0;
+  request->target_pose.pose.orientation.y = 1.0;
+  request->target_pose.pose.orientation.z = 0.0;
+  request->target_pose.pose.orientation.w = 0.0;
+  target_pose_array.push_back(request->target_pose);
+  visualizePath(target_pose_array, "Insertion Point");
+
   // transform it into base_link so MoveIt can plan to it
   geometry_msgs::msg::PoseStamped pose_in_base_link;
+
+
   tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
+
+  
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
                                   "Orientation: x=%f, y=%f, z=%f, w=%f",
               pose_in_base_link.pose.position.x,
@@ -523,7 +583,7 @@ void WiringServer::wireInsertionService(
               pose_in_base_link.pose.orientation.z,
               pose_in_base_link.pose.orientation.w
               );
-  
+
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(pose_in_base_link);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
   response->solution = solution;
@@ -544,9 +604,45 @@ void WiringServer::wireInsertionService(
   return;
 }
 
-moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
-    const geometry_msgs::msg::PoseStamped &target_pose)
+std::unique_ptr<moveit::task_constructor::Stage> WiringServer::makeYawCandidates(
+    const std::string &name,
+    const geometry_msgs::msg::PoseStamped &pose,
+    const std::vector<double> &yaws_deg,
+    moveit::task_constructor::Stage *monitored)
 {
+  namespace mtc = moveit::task_constructor;
+  auto alts = std::make_unique<mtc::Alternatives>(name);
+
+  Eigen::Quaterniond q0;
+  tf2::fromMsg(pose.pose.orientation, q0);
+
+  for (double yaw : yaws_deg)
+  {
+    geometry_msgs::msg::PoseStamped p = pose;
+    // rotate about the TCP's own z axis -> tool keeps pointing down
+    p.pose.orientation = tf2::toMsg(q0 * Eigen::AngleAxisd(yaw * M_PI / 180.0, Eigen::Vector3d::UnitZ()));
+
+    auto gen = std::make_unique<mtc::stages::GeneratePose>(name + " pose " + std::to_string(int(yaw)));
+    gen->setPose(p);
+    gen->setMonitoredStage(monitored);
+
+    auto ik = std::make_unique<mtc::stages::ComputeIK>(name + " IK " + std::to_string(int(yaw)), std::move(gen));
+    ik->setGroup(arm_group_name);
+    ik->setIKFrame(tcp);
+    ik->setMaxIKSolutions(2);
+    ik->setMinSolutionDistance(1.0);
+    ik->properties().configureInitFrom(mtc::Stage::INTERFACE, {"target_pose"});
+
+    alts->add(std::move(ik));
+  }
+  return alts;
+}
+
+moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
+     geometry_msgs::msg::PoseStamped &target_pose)
+{
+  
+
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
   task.enableIntrospection();
@@ -568,87 +664,38 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
-  // Stage 2: move to approach pose (10cm above target, tool pointing down)
+  // 2) Transit to the pre-insert state of whichever candidate works
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
-    stage->setGroup(arm_group_name);
-
-    geometry_msgs::msg::PoseStamped approach_pose = target_pose;
-    approach_pose.pose.position.z += 0.1; // 10cm above insertion point
-    stage->setTimeout(5.0);
-    stage->setIKFrame(tcp);
-    stage->setGoal(approach_pose);
-    task.add(std::move(stage));
+    auto connect = std::make_unique<mtc::stages::Connect>(
+        "move to pre-insert",
+        mtc::stages::Connect::GroupPlannerVector{{arm_group_name, pipeline_planner}});
+    connect->setTimeout(10.0);
+    connect->properties().configureInitFrom(mtc::Stage::PARENT);
+    task.add(std::move(connect));
   }
-  // Stage 3: move to approach pose (5cm above target, tool pointing down)
+  // 3) Insertion block
   {
-    auto stage = std::make_unique<mtc::stages::MoveRelative>("approach2", cartesian_planner);
-    stage->setGroup(arm_group_name);
-    stage->setIKFrame(tcp);
-    stage->setTimeout(5.0);
-    geometry_msgs::msg::Vector3Stamped direction;
-    direction.header.frame_id = "base_link";
-    direction.vector.z = -0.05;
+    auto insert = std::make_unique<mtc::SerialContainer>("insert wire");
 
-    stage->setDirection(direction);
-    task.add(std::move(stage));
+
+    geometry_msgs::msg::PoseStamped pre_insert = target_pose;
+    pre_insert.pose.position.z += 0.001;
+    // 3a) Candidates directly ABOVE the hole (same x/y, +z), different yaws
+    insert->insert(makeYawCandidates("valid hole pose", pre_insert, {0, 45, 90, 135, 180, 225, 270, 315}, current_state_ptr));
+    // 3b) Blindly insert the wire with offset of vector.z
+    {
+      auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
+      stage->setGroup(arm_group_name);
+      stage->setIKFrame(tcp);                              // converts the string correctly
+      geometry_msgs::msg::Vector3Stamped dir;
+      dir.header.frame_id = "base_link";
+      dir.vector.z = -0.001;
+      stage->setDirection(dir);
+      insert->insert(std::move(stage));
+    }
+
+    task.add(std::move(insert));
   }
-  // Stage 4: move straight down 5cm for insertion (Cartesian, world -Z)
-  {
-    auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
-    stage->setGroup(arm_group_name);
-    stage->setIKFrame(tcp);
-    stage->setTimeout(5.0);
-    geometry_msgs::msg::Vector3Stamped direction;
-    direction.header.frame_id = "base_link";
-    direction.vector.z = 0.05;
-
-    stage->setDirection(direction);
-    task.add(std::move(stage));
-  }
-
-    // Stage 5 move straight down 5cm for insertion (Cartesian, world -Z)
-      // {
-      // auto stage = std::make_unique<mtc::stages::MoveTo>("transfer", pipeline_planner);
-
-      // stage->setGroup(arm_group_name);
-
-      // geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
-      // stage->setIKFrame(tcp);
-
-      // // Fix Z-Position
-      // moveit_msgs::msg::OrientationConstraint ocm;
-      // ocm.header.frame_id = "base_link";
-      // ocm.link_name = tcp;
-      // ocm.orientation = current_pose.pose.orientation;
-      // ocm.absolute_x_axis_tolerance = 0.1 ;
-      // ocm.absolute_y_axis_tolerance = 0.1 ;
-      // ocm.absolute_z_axis_tolerance = M_PI;
-      // ocm.weight = 1.0;
-
-      // geometry_msgs::msg::PoseStamped approach_pose = target_pose;
-      // approach_pose.pose.position.x += -0.02; // 10cm above insertion point
-      // approach_pose.pose.position.z += 0.1; // 10cm above insertion point
-      // moveit_msgs::msg::Constraints path_constraints;
-      // path_constraints.orientation_constraints.emplace_back(ocm);
-      // stage->setPathConstraints(path_constraints);
-      // stage->setGoal(approach_pose);
-      // task.add(std::move(stage));
-
-      // }
-  // // Stage 6: retract straight back up
-  // {
-  //   auto stage = std::make_unique<mtc::stages::MoveRelative>("retract", cartesian_planner);
-  //   stage->setGroup(arm_group_name);
-  //   stage->setIKFrame(tcp);
-
-  //   geometry_msgs::msg::Vector3Stamped direction;
-  //   direction.header.frame_id = "base_link";
-  //   direction.vector.z = 0.05;
-
-  //   stage->setDirection(direction);
-  //   task.add(std::move(stage));
-  // }
 
   // Plan — solutions are sent to RViz automatically for preview
   try
@@ -686,7 +733,6 @@ void WiringServer::wireRoutingService(
     std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
-
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(request->target_pose);
   visualizePath(processed_target_pses, "Routing Path");
@@ -793,44 +839,43 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
     stage->setGroup(arm_group_name);
     stage->setTimeout(5.0);
-
+    target_poses[0].pose.position.z += 0.01;
     stage->setIKFrame(tcp);
     stage->setGoal(target_poses[0]);
     task.add(std::move(stage));
   }
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < stage_nr; i++)
+  for (size_t i = 1; i < target_poses.size()-1; i++)
   {
-    if(i==5) continue;
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), pipeline_planner);
+    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
     stage->setTimeout(60.0);
-    target_poses[i].pose.position.z += 0.05;
-    stage->setGoal(target_poses[i]);
-    geometry_msgs::msg::PoseStamped current_pose = move_group_interface->getCurrentPose();
-    
-    // moveit_msgs::msg::Constraints path_constraints;
 
+    target_poses[i].pose.position.z += 0.05;
+
+    stage->setGoal(target_poses[i]);
+    // moveit_msgs::msg::Constraints path_constraints;
     // moveit_msgs::msg::OrientationConstraint ocm;
     // double deg_deviation = 5;
 
     // // Set Path Orientation Constraint
-    // ocm.header.frame_id = "base_link";
+    // ocm.header.frame_id = target_poses[i - 1].header.frame_id;   // same frame as the route poses
     // ocm.link_name = tcp;
-    // ocm.orientation = current_pose.pose.orientation;
-    // ocm.absolute_x_axis_tolerance = deg_deviation * M_PI/180;
-    // ocm.absolute_y_axis_tolerance = deg_deviation * M_PI/180;
-    // ocm.absolute_z_axis_tolerance = M_PI;
+    // ocm.orientation = target_poses[i - 1].pose.orientation;      // orientation at the START of this stage
+    // ocm.parameterization = moveit_msgs::msg::OrientationConstraint::ROTATION_VECTOR;
+    // ocm.absolute_x_axis_tolerance = 5.0 * M_PI / 180;           // tilt > goal tolerance (5°)
+    // ocm.absolute_y_axis_tolerance = 5.0 * M_PI / 180;
+    // ocm.absolute_z_axis_tolerance = M_PI;                        // yaw free
     // ocm.weight = 1.0;
 
-    // path_constraints.orientation_constraints.emplace_back(ocm);
+    // // path_constraints.orientation_constraints.emplace_back(ocm);
 
     // // Set Path Position Constraint
     // // Define a tiny bounding volume at your target coordinates [X, Y, Z]
     // const double xy_margin = 0.02;   // sideways freedom around the start→goal line [m]
-    // const double z_below   = 0.02;   // how far the TCP may dip below the lower of start/goal [m]
-    // const double z_above   = 0.02;   // how far the TCP may rise above the higher of start/goal [m]
+    // const double z_below   = 0.04;   // how far the TCP may dip below the lower of start/goal [m]
+    // const double z_above   = 0.04;   // how far the TCP may rise above the higher of start/goal [m]
 
     // const auto& p0 = target_poses[i - 1].pose.position;  // TCP at the start of this stage
     // const auto& p1 = target_poses[i].pose.position;      // goal
@@ -859,7 +904,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     // path_constraints.position_constraints.push_back(pcm);
 
     // stage->setPathConstraints(path_constraints);
-
+    // visualizeConstraints(path_constraints, "Goal wiring" + std::to_string(i), i);
     task.add(std::move(stage));
   }
 
@@ -883,7 +928,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   }
 
   // 3. Plan
-  if (!task.plan(5))
+  if (!task.plan(8))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();

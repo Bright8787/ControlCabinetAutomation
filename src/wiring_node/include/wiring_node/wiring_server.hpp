@@ -47,7 +47,7 @@ private:
 
   std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps);
 
-  moveit_task_constructor_msgs::msg::Solution wireInsertionMTC(const geometry_msgs::msg::PoseStamped & target_pose);
+  moveit_task_constructor_msgs::msg::Solution wireInsertionMTC( geometry_msgs::msg::PoseStamped & target_pose);
   moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   // Run forward kinematics over every waypoint of an MTC solution and return the
@@ -58,10 +58,17 @@ private:
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
   void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
   void visualizePath( const std::vector<geometry_msgs::msg::PoseStamped> &poses ,const std::string &label);
-  
+  void visualizeConstraints(const moveit_msgs::msg::Constraints &c, const std::string &label, size_t id);
+
   void addObjectToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id, const std::string &object_path);
   void addCeilingToScene(const geometry_msgs::msg::PoseStamped & target_pose, const std::string &object_id);
-  
+ 
+  std::unique_ptr<moveit::task_constructor::Stage> makeYawCandidates(
+      const std::string &name,
+      const geometry_msgs::msg::PoseStamped &pose,
+      const std::vector<double> &yaws_deg,
+      moveit::task_constructor::Stage *monitored);
+
   geometry_msgs::msg::TransformStamped transformFrameToBaseLink(const std::string &object_frame);
   
   rclcpp::Service<wiring_node::srv::WireInsert>::SharedPtr wire_insertion_service_;

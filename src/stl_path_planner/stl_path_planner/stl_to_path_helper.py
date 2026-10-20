@@ -265,7 +265,7 @@ def corner_waypoints(path, dia, return_kind=False):
     eps = dia
     _, idx = rdp(path, eps=eps)
     idx = list(idx)
-    min_turn = np.radians(30)
+    min_turn = np.radians(45)
     while True:
         out, kind, rad = _refine_corners(path, idx, dia)
         changed = False

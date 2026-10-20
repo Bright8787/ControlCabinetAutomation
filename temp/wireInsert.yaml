@@ -21,3 +21,6 @@ ros2 service call /wire_insertion wiring_node/srv/WireInsert "{
       }
     }
 }"
+
+
+ros2 service call /mesh_to_path wiring_node/srv/MeshToPath "{stl_file: 'Route1.stl'}"

@@ -155,22 +155,18 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
     size_t, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
+
   auto *self = static_cast<OpcuaServer *>(methodContext);
 
-  const UA_Double *positionArray = static_cast<UA_Double *>(input[0].data);
-  const UA_Double *orientationArray = static_cast<UA_Double *>(input[1].data);
+  if (!UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_STRING]))
+    return UA_STATUSCODE_BADTYPEMISMATCH;
 
-  geometry_msgs::msg::PoseStamped target_pose;
-  target_pose.header.frame_id = "cabinet_frame";
-  target_pose.pose.position.x = positionArray[0];
-  target_pose.pose.position.y = positionArray[1];
-  target_pose.pose.position.z = positionArray[2];
-  target_pose.pose.orientation.x = orientationArray[0];
-  target_pose.pose.orientation.y = orientationArray[1];
-  target_pose.pose.orientation.z = orientationArray[2];
-  target_pose.pose.orientation.w = orientationArray[3];
+  const auto *ua_str = static_cast<const UA_String *>(input[0].data);
+  std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);  // UA_String is NOT null-terminated
 
-  bool ok = self->callWireInsertionService(target_pose);
+  std::vector<geometry_msgs::msg::PoseStamped> path;
+  bool ok = self->callMeshToPathService(stl_file, path) &&
+            self->callWireInsertionService(path[0]);
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")
@@ -185,25 +181,12 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
 
 void OpcuaServer::addWireInsertionMethod(UA_Server *server)
 {
-  UA_Argument inputArguments[2];
-
-  UA_Argument_init(&inputArguments[0]);
-  inputArguments[0].description = UA_LOCALIZEDTEXT("en-US", "Position double[3] array");
-  inputArguments[0].name = UA_STRING("Position");
-  inputArguments[0].dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
-  inputArguments[0].valueRank = UA_VALUERANK_ONE_DIMENSION;
-  UA_UInt32 pInputDimension0 = 3;
-  inputArguments[0].arrayDimensionsSize = 1;
-  inputArguments[0].arrayDimensions = &pInputDimension0;
-
-  UA_Argument_init(&inputArguments[1]);
-  inputArguments[1].description = UA_LOCALIZEDTEXT("en-US", "Orientation double[4] array (x,y,z,w)");
-  inputArguments[1].name = UA_STRING("Orientation");
-  inputArguments[1].dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
-  inputArguments[1].valueRank = UA_VALUERANK_ONE_DIMENSION;
-  UA_UInt32 pInputDimension1 = 4;
-  inputArguments[1].arrayDimensionsSize = 1;
-  inputArguments[1].arrayDimensions = &pInputDimension1;
+  UA_Argument inputArgument;
+  UA_Argument_init(&inputArgument);
+  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "STL file name in the meshes folder, e.g. Route1.stl");
+  inputArgument.name = UA_STRING("StlFile");
+  inputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  inputArgument.valueRank = UA_VALUERANK_SCALAR;
 
   UA_Argument outputArgument;
   UA_Argument_init(&outputArgument);
@@ -223,7 +206,7 @@ void OpcuaServer::addWireInsertionMethod(UA_Server *server)
                           UA_NS0ID(HASCOMPONENT),
                           UA_QUALIFIEDNAME(1, "WireInsertion"),
                           wireInsertionAttr, &wireInsertionMethodCallback,
-                          2, inputArguments, 1, &outputArgument,
+                          1, &inputArgument, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addWireInsertionMethod called");
