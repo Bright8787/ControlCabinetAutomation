@@ -39,6 +39,11 @@ private:
   std::mutex cache_mutex_wireRouting_solution;
   std::mutex cache_mutex_wireInsertion_pose_solution;
   std::mutex cache_mutex_wireRouting_pose_solution;
+    // opcua_server_node.hpp
+    static inline std::mutex async_mutex_;
+    static void onAsyncCancelled(UA_Server *server, const void *out);
+    static inline std::set<const void *> cancelled_ops_;
+
 
   std::vector<wiring_node::msg::StagePoses>  wireInsertion_pose_solution;
   std::vector<wiring_node::msg::StagePoses>  wireRouting_pose_solution;

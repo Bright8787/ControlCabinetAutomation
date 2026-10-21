@@ -213,8 +213,44 @@ void OpcuaServer::addWireInsertionMethod(UA_Server *server)
 }
 
 /*******************************WireRouting trigger method*******************************/
+// UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
+//     UA_Server *, const UA_NodeId *, void *,
+//     const UA_NodeId *, void *methodContext,
+//     const UA_NodeId *, void *,
+//     size_t, const UA_Variant *input,
+//     size_t, UA_Variant *output)
+// {
+//   auto *self = static_cast<OpcuaServer *>(methodContext);
+
+//   if (!UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_STRING]))
+//     return UA_STATUSCODE_BADTYPEMISMATCH;
+
+//   const auto *ua_str = static_cast<const UA_String *>(input[0].data);
+//   std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);  // UA_String is NOT null-terminated
+
+//   std::vector<geometry_msgs::msg::PoseStamped> path;
+//   bool ok = self->callMeshToPathService(stl_file, path) &&
+//             self->callWireRoutingService(path);
+
+//   UA_String ret = ok
+//                       ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
+//                       : UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Failed");
+
+//   UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
+//   UA_String_clear(&ret);
+//   UA_LOG_INFO(UA_Log_Stdout, UA_LOGCATEGORY_SERVER, "WireRouting method was called");
+
+//   return UA_STATUSCODE_GOOD;
+// }
+
+void OpcuaServer::onAsyncCancelled(UA_Server *, const void *out)
+{
+  std::lock_guard<std::mutex> lock(async_mutex_);
+  cancelled_ops_.insert(out);
+}
+
 UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
-    UA_Server *, const UA_NodeId *, void *,
+    UA_Server *server, const UA_NodeId *, void *,
     const UA_NodeId *, void *methodContext,
     const UA_NodeId *, void *,
     size_t, const UA_Variant *input,
@@ -224,23 +260,28 @@ UA_StatusCode OpcuaServer::wireRoutingMethodCallback(
 
   if (!UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_STRING]))
     return UA_STATUSCODE_BADTYPEMISMATCH;
-
   const auto *ua_str = static_cast<const UA_String *>(input[0].data);
-  std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);  // UA_String is NOT null-terminated
+  std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);
 
-  std::vector<geometry_msgs::msg::PoseStamped> path;
-  bool ok = self->callMeshToPathService(stl_file, path) &&
-            self->callWireRoutingService(path);
+  // Long work in a worker thread; the server loop keeps running
+  std::thread([self, server, output, stl_file]() {
+    std::vector<geometry_msgs::msg::PoseStamped> path;
+    bool ok = self->callMeshToPathService(stl_file, path) &&
+              self->callWireRoutingService(path);
+    {
+      std::lock_guard<std::mutex> lock(async_mutex_);
+      if (cancelled_ops_.erase(output))        // client gave up -> output memory is gone
+        return;
+      UA_String ret = ok ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
+                         : UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Failed");
+      UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
+      UA_String_clear(&ret);
+    }
 
-  UA_String ret = ok
-                      ? UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Success")
-                      : UA_STRING_ALLOC("Update wireRouting StageID and Trajectory Failed");
+    UA_Server_setAsyncCallMethodResult(server, output, UA_STATUSCODE_GOOD);   // send the response
+  }).detach();
 
-  UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
-  UA_String_clear(&ret);
-  UA_LOG_INFO(UA_Log_Stdout, UA_LOGCATEGORY_SERVER, "WireRouting method was called");
-
-  return UA_STATUSCODE_GOOD;
+  return UA_STATUSCODE_GOODCOMPLETESASYNCHRONOUSLY;
 }
 
 void OpcuaServer::addWireRoutingMethod(UA_Server *server)
@@ -840,8 +881,12 @@ UA_StatusCode OpcuaServer::init()
 {
   UA_Server *server = init_opcua_server();
 
-  UA_StatusCode status = UA_Server_runUntilInterrupt(server);
+  /* Set the cancel callback */
+  UA_ServerConfig *sc = UA_Server_getConfig(server);
+  sc->asyncOperationTimeout = 10 * 60 * 1000.0;            // 10 min before the server cancels (0 = never)
+  sc->asyncOperationCancelCallback = &OpcuaServer::onAsyncCancelled;
 
+  UA_StatusCode status = UA_Server_runUntilInterrupt(server);
   UA_Server_delete(server);
   return status;
 }
