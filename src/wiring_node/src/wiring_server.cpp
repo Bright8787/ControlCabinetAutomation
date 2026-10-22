@@ -144,16 +144,27 @@ void WiringServer::init()
   // vorrichtung_pose_msg.pose.orientation.z = -0.707108;
   // vorrichtung_pose_msg.pose.orientation.w = 0.707105;
 
-  auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
-  cabinet_pose_msg.header.frame_id = "world";
-  cabinet_pose_msg.pose.position.x = -0.840;
-  cabinet_pose_msg.pose.position.y = -0.174;
-  cabinet_pose_msg.pose.position.z = 0.620;
-  cabinet_pose_msg.pose.orientation.x = 0.0;
-  cabinet_pose_msg.pose.orientation.y = 0.0;
-  cabinet_pose_msg.pose.orientation.z = -0.707108;
-  cabinet_pose_msg.pose.orientation.w = 0.707105;
+    // Mit Schaltschrank
+    // auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
+    // cabinet_pose_msg.header.frame_id = "world";
+    // cabinet_pose_msg.pose.position.x = -0.840;
+    // cabinet_pose_msg.pose.position.y = -0.174;
+    // cabinet_pose_msg.pose.position.z = 0.620;
+    // cabinet_pose_msg.pose.orientation.x = 0.0;
+    // cabinet_pose_msg.pose.orientation.y = 0.0;
+    // cabinet_pose_msg.pose.orientation.z = -0.707108;
+    // cabinet_pose_msg.pose.orientation.w = 0.707105;
 
+    // Ohne Schaltschrank
+    auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
+    cabinet_pose_msg.header.frame_id = "world";
+    cabinet_pose_msg.pose.position.x = -0.340;
+    cabinet_pose_msg.pose.position.y = -0.605;
+    cabinet_pose_msg.pose.position.z = 0.6152;
+    cabinet_pose_msg.pose.orientation.x = 0.0;
+    cabinet_pose_msg.pose.orientation.y = 0.0;
+    cabinet_pose_msg.pose.orientation.z = 0.707108;
+    cabinet_pose_msg.pose.orientation.w = 0.707105;
 
   const std::string gp7_adapter_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
@@ -166,10 +177,10 @@ void WiringServer::init()
       "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_stl.stl";
   const std::string rueckwand_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_Rückwand.stl";
+      "/share/assembly_schaltschrank_description/meshes/Schatlschrank_Demo_Versuch_3_Rückwand_kollision.stl";
   const std::string vorrichtung_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/Vorrichtung_Leer.stl";
+      "/share/assembly_schaltschrank_description/meshes/Vorrichtung_Leer_Rückwand.stl";
 
   addObjectToScene(workspace_pose_msg, "workspace", workspace_mesh_path);
   addObjectToScene(adapter_pose_msg, "adapter", gp7_adapter_mesh_path);
@@ -676,8 +687,6 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   // 3) Insertion block
   {
     auto insert = std::make_unique<mtc::SerialContainer>("insert wire");
-
-
     geometry_msgs::msg::PoseStamped pre_insert = target_pose;
     pre_insert.pose.position.z += 0.01;
     // 3a) Candidates directly ABOVE the hole (same x/y, +z), different yaws
@@ -848,7 +857,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
   // Stage 3: Move along sub paths
-  for (size_t i = 1; i < target_poses.size(); i++)
+  for (size_t i = 2; i < target_poses.size(); i++)
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
     stage->setGroup(arm_group_name);
