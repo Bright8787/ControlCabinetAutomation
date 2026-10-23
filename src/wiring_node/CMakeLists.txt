@@ -18,6 +18,7 @@ find_package(geometric_shapes REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(opw_kinematics REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/StagePoses.msg"
@@ -42,7 +43,7 @@ ament_target_dependencies(wiring_server
   tf2_ros
 )
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
-target_link_libraries(wiring_server "${cpp_typesupport_target}")
+target_link_libraries(wiring_server "${cpp_typesupport_target}" opw_kinematics::opw_kinematics)
 
 install(TARGETS wiring_server
   DESTINATION lib/${PROJECT_NAME})
