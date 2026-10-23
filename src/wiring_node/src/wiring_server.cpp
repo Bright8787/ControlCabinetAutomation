@@ -177,7 +177,7 @@ void WiringServer::init()
       "/share/assembly_schaltschrank_description/meshes/Schaltschrank_Demo_Versuch_3_stl.stl";
   const std::string rueckwand_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
-      "/share/assembly_schaltschrank_description/meshes/Schatlschrank_Demo_Versuch_3_Rückwand_kollision.stl";
+      "/share/assembly_schaltschrank_description/meshes/Schatlschrank_Demo_Versuch_4_Rückwand.stl";
   const std::string vorrichtung_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
       "/share/assembly_schaltschrank_description/meshes/Vorrichtung_Leer_Rückwand.stl";
