@@ -28,7 +28,10 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES geometry_msgs moveit_msgs moveit_task_constructor_msgs
 )
 
-add_executable(wiring_server src/wiring_server.cpp)
+add_executable(wiring_server
+  src/wiring_server.cpp
+  src/global_planner.cpp
+)
 target_include_directories(wiring_server PUBLIC include)
 ament_target_dependencies(wiring_server
   rclcpp

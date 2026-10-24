@@ -22,6 +22,7 @@
 #include <moveit/task_constructor/container.h>
 #include <moveit/task_constructor/stages/generate_pose.h>
 #include <moveit/task_constructor/stages/compute_ik.h>
+#include "wiring_node/global_planner.hpp"
 
 WiringServer::WiringServer(const rclcpp::NodeOptions &options)
     : Node("wiring_server", options)
