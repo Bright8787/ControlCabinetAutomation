@@ -1,0 +1,6 @@
+[submodule "src/launch_param_builder"]
+	path = src/launch_param_builder
+[submodule "src/opw_kinematics"]
+	path = src/opw_kinematics
+[submodule "src/ros_industrial_cmake_boilerplate"]
+	path = src/ros_industrial_cmake_boilerplate
