@@ -602,11 +602,11 @@ void WiringServer::wireInsertionService(
   std::vector<geometry_msgs::msg::PoseStamped> target_pose_array_base_link;
   target_pose_array_base_link.push_back(pose_in_base_link);
 
+  pose_in_base_link.pose.orientation.x = 0.0;
+  pose_in_base_link.pose.orientation.y = 1.0;
+  pose_in_base_link.pose.orientation.z = 0.0;
+  pose_in_base_link.pose.orientation.w = 0.0;
   visualizePath(target_pose_array_base_link, "Insertion Point");
-  pose_in_base_link.pose.orientation.x = 0;
-  pose_in_base_link.pose.orientation.y = 1;
-  pose_in_base_link.pose.orientation.z = 0;
-  pose_in_base_link.pose.orientation.w = 0;
   
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
                                   "Orientation: x=%f, y=%f, z=%f, w=%f",
