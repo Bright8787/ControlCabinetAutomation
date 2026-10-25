@@ -21,6 +21,8 @@
 #include <tf2_ros/transform_listener.h>
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <memory>
+#include "wiring_node/global_planner.hpp"
+#include <moveit_msgs/msg/planning_scene.hpp>
 
 class WiringServer : public rclcpp::Node
 {
@@ -45,7 +47,7 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
-  std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps);
+  std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link);
 
   moveit_task_constructor_msgs::msg::Solution wireInsertionMTC( geometry_msgs::msg::PoseStamped & target_pose);
   moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
@@ -86,7 +88,9 @@ private:
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
   geometry_msgs::msg::TransformStamped transformCabinetFrame;
-
+  planning_scene_monitor::PlanningSceneMonitorPtr psm_;
+  
+  std::unique_ptr<GlobalPlannerSpace::GlobalPlanner> global_planner_;
 
   std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_solution_;
   std::shared_ptr<moveit_visual_tools::MoveItVisualTools> visual_tools_path_;

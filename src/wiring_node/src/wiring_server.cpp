@@ -10,8 +10,8 @@
 #include <geometric_shapes/shapes.h>
 #include <geometric_shapes/mesh_operations.h>
 #include <geometric_shapes/shape_operations.h>
-#include <tf2_ros/static_transform_broadcaster.h>
 #include <geometry_msgs/msg/transform_stamped.hpp>
+#include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
@@ -22,7 +22,9 @@
 #include <moveit/task_constructor/container.h>
 #include <moveit/task_constructor/stages/generate_pose.h>
 #include <moveit/task_constructor/stages/compute_ik.h>
-#include "wiring_node/global_planner.hpp"
+#include <moveit/planning_scene_monitor/planning_scene_monitor.h>
+#include <utility>
+                           // current joint states
 
 WiringServer::WiringServer(const rclcpp::NodeOptions &options)
     : Node("wiring_server", options)
@@ -65,11 +67,22 @@ geometry_msgs::msg::TransformStamped WiringServer::transformFrameToBaseLink(cons
 }
 void WiringServer::init()
 {
+
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
-      shared_from_this(), "gp7_arm");
+    shared_from_this(), "gp7_arm");
+
+  global_planner_ = std::make_unique<GlobalPlannerSpace::GlobalPlanner>(move_group_interface->getRobotModel(), tcp, arm_group_name);
+
   tf_buffer_ = std::make_shared<tf2_ros::Buffer>(this->get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
+  psm_ = std::make_shared<planning_scene_monitor::PlanningSceneMonitor>(shared_from_this(), "robot_description");
+  psm_->startSceneMonitor("/monitored_planning_scene");      // updates published by move_group
+  psm_->requestPlanningSceneState("/get_planning_scene");    // initial full copy
+  psm_->startStateMonitor();   
+
+
+  
   namespace mtc = moveit::task_constructor;
   pipeline_planner = std::make_shared<mtc::solvers::PipelinePlanner>(shared_from_this(), "ompl");
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
@@ -99,7 +112,7 @@ void WiringServer::init()
   visual_tools_solution_->trigger();
 
   visual_tools_path_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
-      shared_from_this(), "cabinet_frame", "/wiring_path",
+      shared_from_this(), "base_link", "/wiring_path",
       move_group_interface->getRobotModel());
   visual_tools_path_->loadRemoteControl();
   visual_tools_path_->deleteAllMarkers();
@@ -189,7 +202,19 @@ void WiringServer::init()
   addObjectToScene(vorrichtung_pose_msg, "vorrichtung", vorrichtung_mesh_path);
   addObjectToScene(cabinet_pose_msg, "cabinet", rueckwand_mesh_path);
   addCeilingToScene(ceiling_pose_msg,"ceiling");
+
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
+  // Solve touching problem of adapter and base_link
+  moveit_msgs::msg::PlanningScene ps;
+  ps.is_diff = true;
+  {
+    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);
+    collision_detection::AllowedCollisionMatrix acm = locked->getAllowedCollisionMatrix();
+    acm.setEntry("adapter", "base_link", true);
+    acm.getMessage(ps.allowed_collision_matrix);
+  }
+  moveit::planning_interface::PlanningSceneInterface psi;
+  psi.applyPlanningScene(ps);
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
@@ -569,21 +594,19 @@ void WiringServer::wireInsertionService(
     std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
-
-  std::vector<geometry_msgs::msg::PoseStamped> target_pose_array;
-  request->target_pose.pose.orientation.x = 0.0;
-  request->target_pose.pose.orientation.y = 1.0;
-  request->target_pose.pose.orientation.z = 0.0;
-  request->target_pose.pose.orientation.w = 0.0;
-  target_pose_array.push_back(request->target_pose);
-  visualizePath(target_pose_array, "Insertion Point");
-
+  
   // transform it into base_link so MoveIt can plan to it
   geometry_msgs::msg::PoseStamped pose_in_base_link;
-
-
   tf2::doTransform(request->target_pose, pose_in_base_link, transformCabinetFrame);
 
+  std::vector<geometry_msgs::msg::PoseStamped> target_pose_array_base_link;
+  target_pose_array_base_link.push_back(pose_in_base_link);
+
+  visualizePath(target_pose_array_base_link, "Insertion Point");
+  pose_in_base_link.pose.orientation.x = 0;
+  pose_in_base_link.pose.orientation.y = 1;
+  pose_in_base_link.pose.orientation.z = 0;
+  pose_in_base_link.pose.orientation.w = 0;
   
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
                                   "Orientation: x=%f, y=%f, z=%f, w=%f",
@@ -752,18 +775,26 @@ void WiringServer::wireRoutingService(
     const std::shared_ptr<wiring_node::srv::PlanPath::Request> request,
     std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
 {
-  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
-  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(request->target_pose);
-  visualizePath(processed_target_pses, "Routing Path");
-    // transform it into base_link so MoveIt can plan to it
+  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  for (const auto &subPath : processed_target_pses)
+  for (const auto &subPath : request->target_pose)
   {
     geometry_msgs::msg::PoseStamped pose_in_base_link;
     tf2::doTransform(subPath, pose_in_base_link, transformCabinetFrame);
+    // Force TCP Heads down
+    pose_in_base_link.pose.orientation.x = 0;
+    pose_in_base_link.pose.orientation.y = 1;
+    pose_in_base_link.pose.orientation.z = 0;
+    pose_in_base_link.pose.orientation.w = 0;
+    // Offset for 40 mm
+    pose_in_base_link.pose.position.z += 0.02; 
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
+
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
+  visualizePath(processed_target_pses, "Routing Path");
+    // transform it into base_link so MoveIt can plan to it
 
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(pose_in_base_link_v);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
@@ -786,45 +817,68 @@ void WiringServer::wireRoutingService(
 
 
 std::vector<geometry_msgs::msg::PoseStamped> WiringServer::processWiringRoute(
-    const std::vector<geometry_msgs::msg::PoseStamped> &ps)
+    const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link)
 {
-  std::vector<geometry_msgs::msg::PoseStamped> result = ps;
 
-  const Eigen::Vector3d z(0.0, 0.0, -1.0);          // TCP z = down in cabinet_frame
-  Eigen::Vector3d prev_y(0.0, 1.0, 0.0);            // fallback for the first vertical segment
-  bool have_prev = false;
+  std::vector<geometry_msgs::msg::PoseStamped> result = ps_base_link;
 
-  for (size_t i = 0; i < ps.size() - 1; ++i)
+    planning_scene::PlanningScenePtr scene;
   {
-    // direction to the next pose; the last pose uses the previous segment
-    const auto &p0 = ps[i].pose.position;
-    const auto &p1 = ps[i + 1].pose.position;
-    Eigen::Vector3d v(p1.x - p0.x, p1.y - p0.y, p1.z - p0.z);
+    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);  
+    scene = planning_scene::PlanningScene::clone(locked);          
+  }  
 
-    Eigen::Vector3d y = v - v.dot(z) * z;           // project onto plane ⟂ z
-    if (y.norm() < 1e-6)
+  for (size_t i = 0; i < ps_base_link.size() - 1; ++i)
+  { 
+    std::vector<geometry_msgs::msg::PoseStamped> valid_poses = global_planner_->solveCollisionFreeOrientation(ps_base_link[i] , scene);
+    if (valid_poses.empty())
     {
-      if (!have_prev)
-        RCLCPP_WARN(this->get_logger(), "pose %zu: vertical/zero segment, using default heading", i);
-      y = prev_y;
+      RCLCPP_WARN(get_logger(), "waypoint %zu: no valid tool-down orientation", i);
+      continue;   // or abort the whole route
     }
-    else
-    {
-      y.normalize();
-    }
-    prev_y = y;
-    have_prev = true;
-
-    const Eigen::Vector3d x = y.cross(z);           // right-handed
-
-    Eigen::Matrix3d R;
-    R.col(0) = x;
-    R.col(1) = y;
-    R.col(2) = z;
-  
-    result[i].header.frame_id = "cabinet_frame";
-    result[i].pose.orientation = tf2::toMsg(Eigen::Quaterniond(R));
+    geometry_msgs::msg::PoseStamped first_solution = valid_poses.front();
+    result[i].pose.orientation = first_solution.pose.orientation;
   }
+  // const Eigen::Vector3d z(0.0, 0.0, -1.0);          // TCP z = down in cabinet_frame
+  // Eigen::Vector3d prev_y(0.0, 1.0, 0.0);            // fallback for the first vertical segment
+  // bool have_prev = false;
+
+  // for (size_t i = 0; i < ps.size() - 1; ++i)
+  // {
+  //   // direction to the next pose; the last pose uses the previous segment
+  //   const auto &p0 = ps[i].pose.position;
+  //   const auto &p1 = ps[i + 1].pose.position;
+  //   Eigen::Vector3d v(p1.x - p0.x, p1.y - p0.y, p1.z - p0.z);
+
+  //   Eigen::Vector3d y = v - v.dot(z) * z;           // project onto plane ⟂ z
+  //   if (y.norm() < 1e-6)
+  //   {
+  //     if (!have_prev)
+  //       RCLCPP_WARN(this->get_logger(), "pose %zu: vertical/zero segment, using default heading", i);
+  //     y = prev_y;
+  //   }
+  //   else
+  //   {
+  //     y.normalize();
+  //   }
+  //   prev_y = y;
+  //   have_prev = true;
+
+  //   const Eigen::Vector3d x = y.cross(z);           // right-handed
+
+  //   Eigen::Matrix3d R;
+  //   R.col(0) = x;
+  //   R.col(1) = y;
+  //   R.col(2) = z;
+  
+  //   result[i].header.frame_id = "cabinet_frame";
+  //   result[i].pose.orientation = tf2::toMsg(Eigen::Quaterniond(R));
+  // }
+  if (result.empty())
+    {
+      RCLCPP_WARN(get_logger(), "No Valid Wiring Route");
+  }
+
   return result;
 }
 
