@@ -1,23 +1,3 @@
-// #include <Eigen/Geometry>
-// #include <geometry_msgs/msg/pose_stamped.hpp>
-// #include <moveit_msgs/msg/collision_object.hpp>
-// #include <moveit_msgs/msg/planning_scene.hpp>
-// #include <moveit_msgs/msg/robot_trajectory.hpp>
-// #include <moveit_task_constructor_msgs/msg/solution.hpp>
-// #include <trajectory_msgs/msg/joint_trajectory.hpp>
-// #include <shape_msgs/msg/mesh.hpp>
-// #include <geometric_shapes/shapes.h>
-// #include <geometric_shapes/mesh_operations.h>
-// #include <geometric_shapes/shape_operations.h>
-// #include <tf2_ros/static_transform_broadcaster.h>
-// #include <geometry_msgs/msg/transform_stamped.hpp>
-// #include <tf2_ros/buffer.h>
-// #include <tf2_ros/transform_listener.h>
-// #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-// #include <moveit_visual_tools/moveit_visual_tools.h>
-// #include <chrono>
-// #include <thread>
-// #include <tf2_eigen/tf2_eigen.hpp>   
 #include "wiring_node/global_planner.hpp"
 #include <opw_kinematics/opw_kinematics.h>
 #include <rclcpp/logging.hpp>
@@ -65,6 +45,7 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
   for (double yaw_deg = 0.0; yaw_deg < 360.0; yaw_deg += 10.0)
   {
     const double yaw = yaw_deg * M_PI / 180.0;
+    // Rotatiom Matrix 
     const Eigen::Isometry3d T_base_tcp_yaw = T_base_tcp_nominal * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
     const Eigen::Isometry3d T_base_tool0 = T_base_tcp_yaw * T_tool0_tcp_.inverse();
 
@@ -84,15 +65,16 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
         if (jmg->satisfiesPositionBounds(q.data())) { in_limits = true;}
       }
 
-      if (in_limits && isCollisionFree(s, scene)) { valid = true; }
-    //   if (isCollisionFree(s, scene)) { valid = true; }
-      if (valid)
-      {
-          geometry_msgs::msg::PoseStamped p;
-          p.header = pose.header;                 // same frame (base_link) and stamp as the input
-          p.pose = tf2::toMsg(T_base_tcp_yaw);    // Eigen::Isometry3d -> geometry_msgs::msg::Pose
-          result.push_back(p);
-      }
+      if (in_limits && isCollisionFree(s, scene)) { valid = true; break; }
+
+    }
+    
+    if (valid)
+    {
+      geometry_msgs::msg::PoseStamped p;
+      p.header = pose.header;                 // same frame (base_link) and stamp as the input
+      p.pose = tf2::toMsg(T_base_tcp_yaw);    // Eigen::Isometry3d -> geometry_msgs::msg::Pose
+      result.push_back(p);
     }
   }
 

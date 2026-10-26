@@ -49,11 +49,11 @@ bool OpcuaServer::callMeshToPathService(const std::string &mesh_name, std::vecto
   return response->success;
 }
 
-bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose)
+bool OpcuaServer::callWireInsertionService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
 {
 
   auto request = std::make_shared<wiring_node::srv::WireInsert::Request>();
-  request->target_pose = target_pose;
+  request->target_pose = target_poses;
 
   while (!wireInsert_client->wait_for_service(1s))
   {
@@ -166,7 +166,7 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
 
   std::vector<geometry_msgs::msg::PoseStamped> path;
   bool ok = self->callMeshToPathService(stl_file, path) &&
-            self->callWireInsertionService(path[0]);
+            self->callWireInsertionService(path);
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")

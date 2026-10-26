@@ -43,6 +43,7 @@ from scipy.spatial import cKDTree
 def load_wire_meshes(path, min_faces=50):
     """Return list of (wire_id, mesh) in world coordinates."""
     loaded = trimesh.load(path)
+    print(loaded)
     parts = []
     if isinstance(loaded, trimesh.Scene):
         for node in loaded.graph.nodes_geometry:
@@ -55,13 +56,22 @@ def load_wire_meshes(path, min_faces=50):
 
     wires = []
     for name, m in parts:
+        print(name)
         m.merge_vertices()          # flat-shaded exports duplicate vertices
         comps = m.split(only_watertight=False)
+        # print(m.vertices)              # (N, 3) array of x, y, z points
+        # print(m.faces)                 # (M, 3) array of vertex indices per triangle
+        # print(m.bounds)                # [[xmin, ymin, zmin], [xmax, ymax, zmax]]
+        # print(m.extents)               # size along x, y, z
+        # print(m.centroid)              # center point
+        # print(m.area, m.is_watertight)
+
         for i, c in enumerate(comps):
             if len(c.faces) < min_faces:
                 continue
             wid = name if len(comps) == 1 else f"{name}_{i}"
             wires.append((wid, c))
+
     return wires
 
 
@@ -126,35 +136,6 @@ def order_points(p, grid):
     dist, paths = nx.single_source_dijkstra(T, b)
     c = max(dist, key=dist.get)                      # other end
     return q[paths[c]]
-
-
-# ---------------------------------------------------------------- chaining
-def chain_pieces(paths):
-    """Join ordered pieces of ONE wire into a single path.
-    Starts with the longest piece and keeps attaching the remaining piece whose
-    end is closest to either end of the chain, flipping it if needed."""
-    def plen(p):
-        return np.linalg.norm(np.diff(p, axis=0), axis=1).sum()
-    rest = sorted(paths, key=plen, reverse=True)
-    chain = rest.pop(0)
-    gaps = []
-    while rest:
-        best = None
-        for i, p in enumerate(rest):
-            for at_end in (True, False):
-                anchor = chain[-1] if at_end else chain[0]
-                for flip in (False, True):
-                    q = p[::-1] if flip else p
-                    near = q[0] if at_end else q[-1]
-                    d = np.linalg.norm(anchor - near)
-                    if best is None or d < best[0]:
-                        best = (d, i, at_end, q)
-        d, i, at_end, q = best
-        chain = np.vstack([chain, q]) if at_end else np.vstack([q, chain])
-        gaps.append(d)
-        rest.pop(i)
-    return chain, gaps
-
 
 # ---------------------------------------------------------------- waypoints
 def rdp(points, eps):
@@ -310,18 +291,6 @@ def resample(path, step, sigma):
 
 def computePathFromSTL(stl_path, step = 10):
 
-    # ap = argparse.ArgumentParser()
-    # ap.add_argument("mesh")
-    # ap.add_argument("--step", type=float, default=5.0, help="output spacing (file units)")
-    # ap.add_argument("--out", default="centerlines.csv")
-    # ap.add_argument("--name-filter", default=None, help="only objects whose name contains this")
-    # ap.add_argument("--waypoints", default="waypoints.csv",
-    #                 help="corner waypoints per wire (direction changes only)")
-    # ap.add_argument("--multi", action="store_true",
-    #                 help="treat separate pieces as separate wires "
-    #                      "(default: the file is ONE wire, pieces are chained)")
-    # args = ap.parse_args()
-
     # 1) every piece -> ordered axis path
     pieces = []
     for wid, m in load_wire_meshes(stl_path):
@@ -339,29 +308,20 @@ def computePathFromSTL(stl_path, step = 10):
     if not pieces:
         raise RuntimeError(f"no usable wire found in {stl_file}")
 
-    # 2) one wire: chain all pieces end to end
-    if len(pieces) > 1:
-        path, gaps = chain_pieces([p for _, p, _ in pieces])
-        lens = [np.linalg.norm(np.diff(p, axis=0), axis=1).sum() for _, p, _ in pieces]
-        dia = float(np.average([d for *_, d in pieces], weights=lens))
-        print(f"{len(pieces)} pieces chained into one wire, "
-              f"gaps between pieces: {', '.join(f'{g:.1f}' for g in gaps)}")
-        pieces = [("wire", path, dia)]
+    print(pieces)
+    print(len(pieces))
 
     # 3) centerline + waypoints 
     rows, wrows = [], []
     for wid, path, dia in pieces:
         # P, Tg, L = resample(path, step, sigma=0.1 * dia)
         W, K, BR = corner_waypoints(path, dia, return_kind=True)
-        # print(f"{wid}: diameter {dia:.2f}, length {L:.1f}, "
-        #       f"start {np.round(P[0], 1)}, end {np.round(P[-1], 1)}")
         print(f"   {len(W)} waypoints")
         # for i, (p, t) in enumerate(zip(P, Tg)):
         #     rows.append([wid, i, *np.round(p, 3), *np.round(t, 4)])
         for i, (p, kd, br) in enumerate(zip(W, K, BR)):
-            # wrows.append([wid, i, *np.round(p, 3), kd,
-            #               "" if not np.isfinite(br) else round(float(br), 1)])
-            wrows.append([i, *np.round(p, 3)])                         
+            wrows.append([i, *np.round(p, 3)])      
+
     # # CenterLines
     # with open(args.out, "w", newline="") as f:
     #     w = csv.writer(f)
@@ -378,7 +338,12 @@ def computePathFromSTL(stl_path, step = 10):
     return wrows # [idx , x , y , z]
 # ---------------------------------------------------------------- main
 def main():
-    pass
+            path = '/root/ros2_ws/ControlCabinetAutomation/src/stl_path_planner/meshes_route/Route3.stl'
+            rows = computePathFromSTL(path)          # [idx, x, y, z]
+            points = np.array([row[1:4] for row in rows], dtype=float)
+            if len(points) < 2:
+                raise ValueError(f'only {len(points)} waypoint(s) found')
+
 
 if __name__ == "__main__":
     main()
