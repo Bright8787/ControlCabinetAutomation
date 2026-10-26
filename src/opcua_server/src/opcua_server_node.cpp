@@ -810,14 +810,23 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   output->arrayDimensions = dims;
   output->arrayDimensionsSize = 2;
   /*Connect to external PLC OPCUA Server*/
-  // UA_Client *client = self->init_opcua_client();
-  // UA_StatusCode status = UA_Client_connect(client, "opc.tcp://localhost:4840");
-  // if (status != UA_STATUSCODE_GOOD)
-  // {
-  //   UA_Client_delete(client);
-  //   return status;
-  //   /*Write to the PosTable*/
-  // }
+  UA_Client *client = self->init_opcua_client();
+  UA_StatusCode status = UA_Client_connect(client, "opc.tcp://192.168.179/10:4840");
+  if (status != UA_STATUSCODE_GOOD)
+  {
+    UA_Client_delete(client);
+    return status;
+    /*Write to the PosTable*/
+  }
+
+  UA_UInt16 ns = 3;   // fallback
+  UA_String uri = UA_STRING("http://www.siemens.com/simatic-s7-opcua"); 
+  UA_Client_NamespaceGetIndex(client, &uri, &ns); // Return ns from the Search for the URI where the server is in the node tree
+  // change later ... 
+  UA_NodeId idPts   = UA_NODEID_STRING(ns, "\"DB_Traj\".\"points\"");
+  UA_NodeId idCount = UA_NODEID_STRING(ns, "\"DB_Traj\".\"count\"");
+  UA_NodeId idReady = UA_NODEID_STRING(ns, "\"DB_Traj\".\"ready\"");
+
   return UA_STATUSCODE_GOOD;
 }
 
