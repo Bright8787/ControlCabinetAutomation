@@ -16,6 +16,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(moveit_msgs REQUIRED)
 find_package(moveit_task_constructor_msgs REQUIRED)
 find_package(wiring_node REQUIRED)
+find_package(tf2 REQUIRED)
 find_package(open62541 REQUIRED)
 
 add_executable(opcua_server src/opcua_server_node.cpp)
@@ -26,6 +27,7 @@ ament_target_dependencies(opcua_server
   moveit_msgs
   moveit_task_constructor_msgs
   wiring_node
+  tf2
 )
 
 target_link_libraries(opcua_server open62541::open62541)

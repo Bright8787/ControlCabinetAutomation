@@ -1,6 +1,9 @@
 #include "opcua_server/opcua_server_node.hpp"
 #include <chrono>
 #include <thread>
+#include <tf2/LinearMath/Quaternion.h>
+#include <tf2/LinearMath/Matrix3x3.h>
+#include <cmath>
 
 using namespace std::chrono_literals;
 
@@ -438,16 +441,33 @@ void OpcuaServer::addWireRoutingStageIDsArray(UA_Server *server)
     RCLCPP_ERROR(this->get_logger(), "Failed to add WireRoutingStageIDs node: %s", UA_StatusCode_name(status));
   }
 }
-static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat){
+// static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat){
 
-    flat.push_back(pose.position.x);
-    flat.push_back(pose.position.y);
-    flat.push_back(pose.position.z);
-    flat.push_back(pose.orientation.x);
-    flat.push_back(pose.orientation.y);
-    flat.push_back(pose.orientation.z);
-    flat.push_back(pose.orientation.w);
+//     flat.push_back(pose.position.x);
+//     flat.push_back(pose.position.y);
+//     flat.push_back(pose.position.z);
+//     flat.push_back(pose.orientation.x);
+//     flat.push_back(pose.orientation.y);
+//     flat.push_back(pose.orientation.z);
+//     flat.push_back(pose.orientation.w);
 
+// }
+static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat) {
+
+    constexpr double M_TO_MM   = 1000.0;
+    constexpr double RAD_TO_DEG = 180.0 / M_PI;
+
+    tf2::Quaternion q(pose.orientation.x, pose.orientation.y,
+                      pose.orientation.z, pose.orientation.w);
+    double roll, pitch, yaw;                       // fixed-axis X, Y, Z
+    tf2::Matrix3x3(q).getRPY(roll, pitch, yaw);
+
+    flat.push_back(pose.position.x * M_TO_MM);
+    flat.push_back(pose.position.y * M_TO_MM);
+    flat.push_back(pose.position.z * M_TO_MM);
+    flat.push_back(roll  * RAD_TO_DEG);            // Rx
+    flat.push_back(pitch * RAD_TO_DEG);            // Ry
+    flat.push_back(yaw   * RAD_TO_DEG);            // Rz
 }
 /*******************************PoseTrajectory live variable*******************************/
 UA_StatusCode OpcuaServer::readCurrentWireRoutingPoseArray(
@@ -761,71 +781,114 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     UA_Server *, const UA_NodeId *, void *,
     const UA_NodeId *, void *methodContext,
     const UA_NodeId *, void *,
-    size_t, const UA_Variant *input,
+    size_t inputSize, const UA_Variant *input,
     size_t, UA_Variant *output)
 {
   auto *self = static_cast<OpcuaServer *>(methodContext);
-  UA_UInt32 requested_tranfer = *static_cast<UA_UInt32 *>(input[0].data);
 
-  std::lock_guard<std::mutex> lock_wireInsertion(self->cache_mutex_wireInsertion_pose_solution);
-  std::lock_guard<std::mutex> lock_wireRouting(self->cache_mutex_wireRouting_pose_solution);
-  
+  // --- input check
+  if (inputSize < 1 || !UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_UINT32]))
+    return UA_STATUSCODE_BADINVALIDARGUMENT;
+  const UA_UInt32 requested_transfer = *static_cast<UA_UInt32 *>(input[0].data);
+
+  constexpr size_t VALS = 6;            // 7 = xyz + quaternion; must match flattenPose
+  constexpr size_t CAPACITY = 1200;     // = PLC array length, multiple of VALS (170 poses)
+
+  // --- copy data under the lock, then release it before any network I/O
   std::vector<UA_Double> flat;
-  size_t total_point = 0;
-  std::vector<wiring_node::msg::StagePoses> *pose_solutions = nullptr;
-
-  switch (requested_tranfer)
+  flat.reserve(CAPACITY);
+  size_t total_points = 0;
   {
-    case WIREINSERTION:
-      pose_solutions = &self->wireInsertion_pose_solution;
-      break;
+    std::scoped_lock lock(self->cache_mutex_wireInsertion_pose_solution,
+                          self->cache_mutex_wireRouting_pose_solution);
 
-    case WIREROUTING:
-      pose_solutions = &self->wireRouting_pose_solution;
-      break;
-
-    default:
-      return UA_STATUSCODE_BADINVALIDARGUMENT;
-  }
-
-  for (const auto &sub_pose_solution : *pose_solutions)
-  {
-      total_point += sub_pose_solution.poses.size();
-      for (const auto &pose : sub_pose_solution.poses)
-      {
+    const std::vector<wiring_node::msg::StagePoses> *pose_solutions = nullptr;
+    switch (requested_transfer) {
+      case WIREINSERTION: pose_solutions = &self->wireInsertion_pose_solution; break;
+      case WIREROUTING:   pose_solutions = &self->wireRouting_pose_solution;   break;
+      default:            return UA_STATUSCODE_BADINVALIDARGUMENT;
+    }
+    for (const auto &stage : *pose_solutions) {
+      total_points += stage.poses.size();
+      for (const auto &pose : stage.poses)
         flattenPose(pose, flat);
-      }
-  }
+    }
+  } // locks released here
 
-  UA_StatusCode retval = UA_Variant_setArrayCopy(
-      output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
-  if (retval != UA_STATUSCODE_GOOD)
-  {
-    return retval;
+  if (flat.size() > CAPACITY) {
+    printf("trajectory too long: %zu points, PLC holds %zu\n", total_points, CAPACITY / VALS);
+    return UA_STATUSCODE_BADOUTOFRANGE;
   }
-      // Stage containes trajectories
+  
+  
+  flat.resize(CAPACITY, 0.0);
+  // flat[0] = 1002;
+  // flat[100] = 1012;
+
+  // --- method output: return the same array, dims consistent with its length
+  UA_StatusCode rc = UA_Variant_setArrayCopy(output, flat.data(), flat.size(),
+                                             &UA_TYPES[UA_TYPES_DOUBLE]);
+  if (rc != UA_STATUSCODE_GOOD) return rc;
   UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
-  dims[0] = static_cast<UA_UInt32>(total_point);
-  dims[1] = static_cast<UA_UInt32>(7);
+  dims[0] = static_cast<UA_UInt32>(CAPACITY / VALS);
+  dims[1] = static_cast<UA_UInt32>(VALS);
   output->arrayDimensions = dims;
   output->arrayDimensionsSize = 2;
-  /*Connect to external PLC OPCUA Server*/
+
+  // --- connect to PLC (always cleaned up, on every path)
   UA_Client *client = self->init_opcua_client();
-  UA_StatusCode status = UA_Client_connect(client, "opc.tcp://192.168.179/10:4840");
-  if (status != UA_STATUSCODE_GOOD)
-  {
-    UA_Client_delete(client);
-    return status;
-    /*Write to the PosTable*/
+    // auto cleanup = [&]() { UA_Client_disconnect(client); UA_Client_delete(client); };
+
+  rc = UA_Client_connect(client, "opc.tcp://192.168.179.10:4840");
+
+  if (rc != UA_STATUSCODE_GOOD) {
+      UA_Client_disconnect(client); 
+      UA_Client_delete(client);
+    return rc; 
   }
 
-  UA_UInt16 ns = 3;   // fallback
-  UA_String uri = UA_STRING("http://www.siemens.com/simatic-s7-opcua"); 
-  UA_Client_NamespaceGetIndex(client, &uri, &ns); // Return ns from the Search for the URI where the server is in the node tree
-  // change later ... 
-  UA_NodeId idPts   = UA_NODEID_STRING(ns, "\"DB_Traj\".\"points\"");
-  UA_NodeId idCount = UA_NODEID_STRING(ns, "\"DB_Traj\".\"count\"");
-  UA_NodeId idReady = UA_NODEID_STRING(ns, "\"DB_Traj\".\"ready\"");
+  UA_UInt16 nsIf = 4;
+  UA_String uri = UA_STRING_STATIC("http://PosTable_Transfer");
+  if (UA_Client_NamespaceGetIndex(client, &uri, &nsIf) != UA_STATUSCODE_GOOD)
+    printf("namespace lookup failed, using fallback ns=%u\n", nsIf);
+
+  UA_NodeId target;
+  switch (requested_transfer) {
+    case WIREINSERTION: target = UA_NODEID_NUMERIC(nsIf, 12);   break;   // verify in UAExpert
+    case WIREROUTING:   target = UA_NODEID_NUMERIC(nsIf, 1223); break;
+    default:          
+       UA_Client_disconnect(client); 
+       UA_Client_delete(client); 
+    return UA_STATUSCODE_BADINVALIDARGUMENT;
+  }
+  // TODO: add NodeIds for count/ready (per table) from UAExpert
+  // UA_NodeId idCount = UA_NODEID_NUMERIC(nsIf, ...);
+  // UA_NodeId idReady = UA_NODEID_NUMERIC(nsIf, ...);
+  printf("Connection Successful called");
+
+  // --- 1) data
+  {
+    UA_Variant w;
+    UA_Variant_setArray(&w, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+    rc = UA_Client_writeValueAttribute(client, target, &w);
+    if (rc != UA_STATUSCODE_GOOD) {
+      printf("write data failed: %s\n", UA_StatusCode_name(rc));
+       UA_Client_disconnect(client); 
+       UA_Client_delete(client);
+      return rc;
+    }
+  }
+  // --- 2) count, 3) ready  (enable once NodeIds are known)
+  // {
+  //   UA_Int32 count = (UA_Int32)total_points;
+  //   UA_Variant vc; UA_Variant_setScalar(&vc, &count, &UA_TYPES[UA_TYPES_INT32]);
+  //   rc = UA_Client_writeValueAttribute(client, idCount, &vc);
+  //   if (rc != UA_STATUSCODE_GOOD) { cleanup(); return rc; }
+  //   UA_Boolean ready = true;
+  //   UA_Variant vr; UA_Variant_setScalar(&vr, &ready, &UA_TYPES[UA_TYPES_BOOLEAN]);
+  //   rc = UA_Client_writeValueAttribute(client, idReady, &vr);
+  //   if (rc != UA_STATUSCODE_GOOD) { cleanup(); return rc; }
+  // }
 
   return UA_STATUSCODE_GOOD;
 }

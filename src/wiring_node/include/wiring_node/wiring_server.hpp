@@ -72,7 +72,8 @@ private:
       moveit::task_constructor::Stage *monitored);
 
   geometry_msgs::msg::TransformStamped transformFrameToBaseLink(const std::string &object_frame);
-  
+  geometry_msgs::msg::TransformStamped transformFrameXToFrameY(const std::string &object_frame_ref, const std::string &object_frame);
+  void findTCPPoseFromFlange();
   rclcpp::Service<wiring_node::srv::WireInsert>::SharedPtr wire_insertion_service_;
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;
   rclcpp::Publisher<moveit_msgs::msg::DisplayTrajectory>::SharedPtr display_traj_pub_;

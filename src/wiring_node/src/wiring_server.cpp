@@ -51,6 +51,34 @@ WiringServer::WiringServer(const rclcpp::NodeOptions &options)
   RCLCPP_INFO(this->get_logger(), "WiringServer ready.");
 }
 
+geometry_msgs::msg::TransformStamped WiringServer::transformFrameXToFrameY(const std::string &object_frame_ref, const std::string &object_frame)
+{
+
+  geometry_msgs::msg::TransformStamped transformWorkSpaceFrame_;
+  try
+  {
+     transformWorkSpaceFrame_ = tf_buffer_->lookupTransform(object_frame_ref, object_frame, tf2::TimePointZero);
+  }
+  catch (const tf2::TransformException &ex)
+  {
+    RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
+  }
+  return transformWorkSpaceFrame_;
+}
+
+void WiringServer::findTCPPoseFromFlange(){
+
+    geometry_msgs::msg::TransformStamped transformStamped_ = transformFrameXToFrameY("tool0","tcp");
+    tf2::Quaternion q(transformStamped_.transform.rotation.x, transformStamped_.transform.rotation.y,
+                      transformStamped_.transform.rotation.z, transformStamped_.transform.rotation.w);
+
+    double Rx, Ry, Rz;                       
+    tf2::Matrix3x3(q).getRPY(Rx, Ry, Rz);
+    RCLCPP_INFO(this->get_logger(), "Position: x: %f y: %f z: %f\nOrientation: Rx: %f Ry: %f Rz: %f\n", 
+                                              transformStamped_.transform.translation.x, transformStamped_.transform.translation.y, transformStamped_.transform.translation.z, Rx, Ry, Rz );
+}
+
+
 geometry_msgs::msg::TransformStamped WiringServer::transformFrameToBaseLink(const std::string &object_frame)
 {
 
@@ -203,6 +231,7 @@ void WiringServer::init()
   addCeilingToScene(ceiling_pose_msg,"ceiling");
 
   transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
+  findTCPPoseFromFlange();
   // Solve touching problem of adapter and base_link
   moveit_msgs::msg::PlanningScene ps;
   ps.is_diff = true;
