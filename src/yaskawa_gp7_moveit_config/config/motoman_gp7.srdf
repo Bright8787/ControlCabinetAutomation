@@ -55,13 +55,14 @@
     <disable_collisions link1="tool_changer" link2="gripper_body" reason="Adjacent"/>
     <disable_collisions link1="gripper_body" link2="gripper_slider_right" reason="Adjacent"/>
     <disable_collisions link1="gripper_body" link2="gripper_slider_left" reason="Adjacent"/>
-    <disable_collisions link1="gripper_slider_right" link2="gripper_finger_left" reason="Adjacent"/>
-    <disable_collisions link1="gripper_slider_left" link2="gripper_finger_right" reason="Adjacent"/>
-    <disable_collisions link1="gripper_finger_left" link2="gripper_tcp_right" reason="Adjacent"/>
-    <disable_collisions link1="gripper_finger_right" link2="gripper_tcp_left" reason="Adjacent"/>
+    <disable_collisions link1="gripper_slider_right" link2="gripper_finger_right" reason="Adjacent"/>
+    <disable_collisions link1="gripper_slider_left" link2="gripper_finger_left" reason="Adjacent"/>
+    <disable_collisions link1="gripper_finger_left" link2="gripper_tcp_left" reason="Adjacent"/>
+    <disable_collisions link1="gripper_finger_right" link2="gripper_tcp_right" reason="Adjacent"/>
+    <disable_collisions link1="gripper_body" link2="gripper_tcp_left" reason="Default"/>
+    <disable_collisions link1="gripper_tcp_left" link2="gripper_tcp_right" reason="Always"/>
+    <disable_collisions link1="gripper_finger_right" link2="gripper_finger_left" reason="Always"/>
 
-    <disable_collisions link1="gripper_finger_left" link2="gripper_finger_right" reason="Never"/>
-    <disable_collisions link1="gripper_tcp_left" link2="gripper_tcp_right" reason="Never"/>
 
 
 </robot>
