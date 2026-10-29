@@ -115,8 +115,6 @@ void WiringServer::init()
   pipeline_planner->setMaxVelocityScalingFactor(0.3);
   pipeline_planner->setMaxAccelerationScalingFactor(0.3);
   pipeline_planner->setTimeout(5.0);   
-  // pipeline_planner->setProperty("goal_position_tolerance", 0.001);    // metres
-  // pipeline_planner->setProperty("goal_orientation_tolerance", 5 * M_PI / 180);  // radians
 
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
@@ -124,7 +122,6 @@ void WiringServer::init()
   cartesian_planner->setStepSize(0.005);
   cartesian_planner->setMinFraction(0.98);
   cartesian_planner->setTimeout(5.0);   
-
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
   move_group_interface->setPlanningTime(5.0);
@@ -180,32 +177,17 @@ void WiringServer::init()
   vorrichtung_pose_msg.pose.position.x = -0.835;
   vorrichtung_pose_msg.pose.position.y = -0.600;
   vorrichtung_pose_msg.pose.position.z = 0.610;
-  // vorrichtung_pose_msg.pose.orientation.x = 0.0;
-  // vorrichtung_pose_msg.pose.orientation.y = 0.0;
-  // vorrichtung_pose_msg.pose.orientation.z = -0.707108;
-  // vorrichtung_pose_msg.pose.orientation.w = 0.707105;
 
-    // Mit Schaltschrank
-    // auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
-    // cabinet_pose_msg.header.frame_id = "world";
-    // cabinet_pose_msg.pose.position.x = -0.840;
-    // cabinet_pose_msg.pose.position.y = -0.174;
-    // cabinet_pose_msg.pose.position.z = 0.620;
-    // cabinet_pose_msg.pose.orientation.x = 0.0;
-    // cabinet_pose_msg.pose.orientation.y = 0.0;
-    // cabinet_pose_msg.pose.orientation.z = -0.707108;
-    // cabinet_pose_msg.pose.orientation.w = 0.707105;
-
-    // Ohne Schaltschrank
-    auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
-    cabinet_pose_msg.header.frame_id = "world";
-    cabinet_pose_msg.pose.position.x = -0.340;
-    cabinet_pose_msg.pose.position.y = -0.605;
-    cabinet_pose_msg.pose.position.z = 0.6212; // 0.6152
-    cabinet_pose_msg.pose.orientation.x = 0.0;
-    cabinet_pose_msg.pose.orientation.y = 0.0;
-    cabinet_pose_msg.pose.orientation.z = 0.707108;
-    cabinet_pose_msg.pose.orientation.w = 0.707105;
+  // Ohne Schaltschrank
+  auto cabinet_pose_msg = geometry_msgs::msg::PoseStamped();
+  cabinet_pose_msg.header.frame_id = "world";
+  cabinet_pose_msg.pose.position.x = -0.340;
+  cabinet_pose_msg.pose.position.y = -0.605;
+  cabinet_pose_msg.pose.position.z = 0.6212; // 0.6152
+  cabinet_pose_msg.pose.orientation.x = 0.0;
+  cabinet_pose_msg.pose.orientation.y = 0.0;
+  cabinet_pose_msg.pose.orientation.z = 0.707108;
+  cabinet_pose_msg.pose.orientation.w = 0.707105;
 
   const std::string gp7_adapter_mesh_path =
       "file:///root/ros2_ws/ControlCabinetAutomation/install/assembly_schaltschrank_description"
@@ -230,8 +212,23 @@ void WiringServer::init()
   addObjectToScene(cabinet_pose_msg, "cabinet", rueckwand_mesh_path);
   addCeilingToScene(ceiling_pose_msg,"ceiling");
 
-  transformCabinetFrame = transformFrameToBaseLink("cabinet_frame");
+  transformCabinetFrame = transformFrameXToFrameY("base_link","cabinet_frame");
   findTCPPoseFromFlange();
+
+  // create reference frame
+  if (!tf_broadcaster_)
+  {
+    tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
+  }
+  geometry_msgs::msg::TransformStamped tf_msg;
+  tf_msg.header.stamp = this->now();
+  tf_msg.header.frame_id = "vorrichtung_frame";
+  tf_msg.child_frame_id = "reference_frame";
+  tf_msg.transform.translation.x = 0.030;
+  tf_msg.transform.translation.y = 0.030;
+  tf_msg.transform.translation.z = 0.010;
+  tf_broadcaster_->sendTransform(tf_msg);
+
   // Solve touching problem of adapter and base_link
   moveit_msgs::msg::PlanningScene ps;
   ps.is_diff = true;
@@ -652,6 +649,26 @@ void WiringServer::wireInsertionService(
               processed_target_pses[0].pose.orientation.z,
               processed_target_pses[0].pose.orientation.w
               );
+  // Convert back to base Frame
+  geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+  for (const auto &subPath : processed_target_pses)
+  {
+    geometry_msgs::msg::PoseStamped pose_in_referece_frame;
+    tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
+    pose_in_ref_frame_v.push_back(pose_in_referece_frame);
+      
+    RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
+                                  "Orientation: x=%f, y=%f, z=%f, w=%f\n",
+              pose_in_referece_frame.pose.position.x,
+              pose_in_referece_frame.pose.position.y,
+              pose_in_referece_frame.pose.position.z,
+              pose_in_referece_frame.pose.orientation.x,
+              pose_in_referece_frame.pose.orientation.y,
+              pose_in_referece_frame.pose.orientation.z,
+              pose_in_referece_frame.pose.orientation.w
+              );
+  }
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
@@ -739,6 +756,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         approach_pose.pose.position.z += 0.01; //     
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(approach_pose);
+        stage->setTimeout(60.0);
         task.add(std::move(stage));
     }
 
@@ -754,6 +772,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
         dir.vector.z = -0.01;
+        stage->setTimeout(60.0);
         stage->setDirection(dir);
         insert->insert(std::move(stage));
       }
@@ -766,6 +785,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         dir.header.frame_id = "base_link";
         dir.vector.z = 0.01;
         stage->setDirection(dir);
+        stage->setTimeout(60.0);
         insert->insert(std::move(stage));
       }
       task.add(std::move(insert));
