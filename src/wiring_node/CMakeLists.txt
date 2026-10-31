@@ -31,6 +31,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 add_executable(wiring_server
   src/wiring_server.cpp
   src/global_planner.cpp
+  src/job_exporter.cpp
+
 )
 target_include_directories(wiring_server PUBLIC include)
 ament_target_dependencies(wiring_server

@@ -1,0 +1,71 @@
+#include "wiring_node/job_exporter.hpp"
+#include <Eigen/Geometry>
+#include <vector>
+#include <geometry_msgs/msg/pose_stamped.hpp>
+#include <tf2_eigen/tf2_eigen.hpp>
+#include <tf2_ros/static_transform_broadcaster.h>
+
+namespace {
+const rclcpp::Logger LOGGER = rclcpp::get_logger("job_exporter");
+}
+
+// pulses: per point [S, L, U, R, B, T] in encoder pulses (robot specific!)
+bool writeJbi(const std::string &path, const std::string &job_name,  std::vector<geometry_msgs::msg::PoseStamped> poses, double speed_vl)
+{
+  std::ofstream f(path, std::ios::binary);
+  if (!f) {
+    RCLCPP_ERROR(LOGGER, "Cannot open '%s': %s", path.c_str(), std::strerror(errno));
+    return false;
+  }
+  const char *nl = "\r\n";
+
+  f << "/JOB" << nl
+    << "//NAME " << job_name << nl
+    << "//POS" << nl
+    << "///NPOS " << poses.size() << ",0,0,0,0,0" << nl
+    << "///USER 7" << nl
+    << "///TOOL 6" << nl
+    << "///POSTYPE USER" << nl
+    << "///RECTAN" << nl
+    << "///RCONF 0,0,0,0,0,0,0,0" << nl; 
+
+  for (size_t i = 0; i < poses.size(); ++i)
+  {
+    auto &p = poses[i].pose;
+    p.position.x -= 0.005; // Global offset
+    char line[128];
+    Eigen::Quaterniond q(p.orientation.w, p.orientation.x, p.orientation.y, p.orientation.z);
+    Eigen::Vector3d zyx = q.toRotationMatrix().eulerAngles(2, 1, 0);   // Rz, Ry, Rx
+    std::snprintf(line, sizeof(line), "C%05zu=%.3f,%.3f,%.3f,%.4f,%.4f,%.4f", i,
+                p.position.x * 1000.0, p.position.y * 1000.0, p.position.z * 1000.0,
+                zyx[2] * 180.0 / M_PI, zyx[1] * 180.0 / M_PI, zyx[0] * 180.0 / M_PI);
+    f << line << nl;
+
+    RCLCPP_INFO(LOGGER, "Pose Nr. %zu Position: x=%f, y=%f, z=%f\n"
+                                  "Orientation: Rx=%f, Ry=%f, Rz=%f\n",
+              i,
+              p.position.x * 1000,
+              p.position.y * 1000,
+              p.position.z * 1000,
+              zyx[2] * 180 / M_PI, zyx[1] * 180 / M_PI, zyx[0] * 180 / M_PI
+              );
+  }
+
+  const std::time_t now = std::time(nullptr);
+  f << "//INST" << nl
+    << "///DATE " << std::put_time(std::localtime(&now), "%Y/%m/%d %H:%M") << nl
+    << "///ATTR SC,RW" << nl
+    << "///GROUP1 RB1" << nl
+    << "NOP" << nl;
+
+  for (size_t i = 0; i < poses.size(); ++i)
+  {
+    char line[64];
+    std::snprintf(line, sizeof(line), "MOVL C%05zu V=%.1f", i, speed_vl);
+    f << line << nl;
+  }
+  f << "END" << nl;
+
+  return static_cast<bool>(f);    // false if a write failed (disk full, permissions, ...)
+}
+

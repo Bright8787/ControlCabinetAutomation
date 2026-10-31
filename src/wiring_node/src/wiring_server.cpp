@@ -1,4 +1,5 @@
 #include "wiring_node/wiring_server.hpp"
+#include "wiring_node/job_exporter.hpp"
 #include <Eigen/Geometry>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit_msgs/msg/collision_object.hpp>
@@ -227,6 +228,7 @@ void WiringServer::init()
   tf_msg.transform.translation.x = 0.030;
   tf_msg.transform.translation.y = 0.030;
   tf_msg.transform.translation.z = 0.010;
+  tf_msg.transform.rotation.w = 1.0; 
   tf_broadcaster_->sendTransform(tf_msg);
 
   // Solve touching problem of adapter and base_link
@@ -634,7 +636,7 @@ void WiringServer::wireInsertionService(
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
     // Insertion done point
-    pose_in_base_link_v[0].pose.position.z -= 0.01; 
+    // pose_in_base_link_v[0].pose.position.z = 0.02; 
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
   visualizePath(processed_target_pses, "Wire Insertion Path");
@@ -653,30 +655,18 @@ void WiringServer::wireInsertionService(
   geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
 
-
-   
-  size_t i = 0;
   for (const auto &subPath : processed_target_pses)
   {
     geometry_msgs::msg::PoseStamped pose_in_referece_frame;
     tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
     pose_in_ref_frame_v.push_back(pose_in_referece_frame);
-
-    tf2::Quaternion q(pose_in_referece_frame.pose.orientation.x, pose_in_referece_frame.pose.orientation.y,
-                      pose_in_referece_frame.pose.orientation.z, pose_in_referece_frame.pose.orientation.w);
-
-    double Rx, Ry, Rz;                       
-    tf2::Matrix3x3(q).getRPY(Rx, Ry, Rz);
-
-    RCLCPP_INFO(this->get_logger(), "Pose Nr. %zu Position: x=%f, y=%f, z=%f\n"
-                                  "Orientation: Rx=%f, Ry=%f, Rz=%f\n",
-              i,
-              pose_in_referece_frame.pose.position.x * 1000,
-              pose_in_referece_frame.pose.position.y * 1000,
-              pose_in_referece_frame.pose.position.z * 1000,
-              Rx * 180 / M_PI, Ry * 180 / M_PI, Rz * 180 / M_PI
-              );
-    i++;
+  }
+  
+  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
+  if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
+      RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
+  }else{
+      RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
   }
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
@@ -838,7 +828,7 @@ void WiringServer::wireRoutingService(
     std::shared_ptr<wiring_node::srv::PlanPath::Response> response)
 {
 
-  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
+  RCLCPP_INFO(this->get_logger(), "wireRoutingService: planning to target poses");
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
   for (const auto &subPath : request->target_pose)
   {
@@ -850,7 +840,7 @@ void WiringServer::wireRoutingService(
     pose_in_base_link.pose.orientation.z = 0;
     pose_in_base_link.pose.orientation.w = 0;
     // Offset for 40 mm
-    pose_in_base_link.pose.position.z += 0.02; 
+    pose_in_base_link.pose.position.z += 0.025; 
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
 
@@ -905,10 +895,12 @@ std::vector<geometry_msgs::msg::PoseStamped> WiringServer::processWiringRoute(
     result[i].pose.position = first_solution.pose.position;
     // if(i == 1) visualizePath(valid_poses,"Wiring Nr x");
   }
+ 
   if (result.empty())  
     {
       RCLCPP_WARN(get_logger(), "No Valid Wiring Route");
   }
+  
 
   return result;
 }
@@ -949,7 +941,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
     stage->setTimeout(60.0);
-    target_poses[i].pose.position.z += 0.03;
+    // target_poses[i].pose.position.z += 0.03;
     stage->setGoal(target_poses[i]);
     task.add(std::move(stage));
   }
@@ -966,7 +958,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   }
 
   // 3. Plan
-  if (!task.plan(8))
+  if (!task.plan(2))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();

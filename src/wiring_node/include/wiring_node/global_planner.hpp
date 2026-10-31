@@ -6,9 +6,9 @@
 #include <array>
 #include <string>
 #include <vector>
+#include <geometry_msgs/msg/pose_stamped.hpp>
 #include <Eigen/Geometry>
 #include <moveit/robot_model/robot_model.h>
-#include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit/planning_scene_interface/planning_scene_interface.h>
 #include <moveit/planning_scene/planning_scene.h>
 #include <rclcpp/logger.hpp>
@@ -54,6 +54,5 @@ namespace GlobalPlannerSpace{
       // void viterbiSolver();
     };
 }
-
 
 #endif  // GLOBAL_PLANNER_HPP_
