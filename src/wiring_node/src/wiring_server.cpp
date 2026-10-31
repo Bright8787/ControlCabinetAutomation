@@ -652,22 +652,31 @@ void WiringServer::wireInsertionService(
   // Convert back to base Frame
   geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+
+
+   
+  size_t i = 0;
   for (const auto &subPath : processed_target_pses)
   {
     geometry_msgs::msg::PoseStamped pose_in_referece_frame;
     tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
     pose_in_ref_frame_v.push_back(pose_in_referece_frame);
-      
-    RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
-                                  "Orientation: x=%f, y=%f, z=%f, w=%f\n",
-              pose_in_referece_frame.pose.position.x,
-              pose_in_referece_frame.pose.position.y,
-              pose_in_referece_frame.pose.position.z,
-              pose_in_referece_frame.pose.orientation.x,
-              pose_in_referece_frame.pose.orientation.y,
-              pose_in_referece_frame.pose.orientation.z,
-              pose_in_referece_frame.pose.orientation.w
+
+    tf2::Quaternion q(pose_in_referece_frame.pose.orientation.x, pose_in_referece_frame.pose.orientation.y,
+                      pose_in_referece_frame.pose.orientation.z, pose_in_referece_frame.pose.orientation.w);
+
+    double Rx, Ry, Rz;                       
+    tf2::Matrix3x3(q).getRPY(Rx, Ry, Rz);
+
+    RCLCPP_INFO(this->get_logger(), "Pose Nr. %zu Position: x=%f, y=%f, z=%f\n"
+                                  "Orientation: Rx=%f, Ry=%f, Rz=%f\n",
+              i,
+              pose_in_referece_frame.pose.position.x * 1000,
+              pose_in_referece_frame.pose.position.y * 1000,
+              pose_in_referece_frame.pose.position.z * 1000,
+              Rx * 180 / M_PI, Ry * 180 / M_PI, Rz * 180 / M_PI
               );
+    i++;
   }
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
