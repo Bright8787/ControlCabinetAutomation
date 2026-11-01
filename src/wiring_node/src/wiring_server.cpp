@@ -121,7 +121,7 @@ void WiringServer::init()
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
   cartesian_planner->setStepSize(0.005);
-  cartesian_planner->setMinFraction(0.98);
+  cartesian_planner->setMinFraction(1);
   cartesian_planner->setTimeout(5.0);   
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
