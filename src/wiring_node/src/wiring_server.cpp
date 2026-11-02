@@ -75,8 +75,16 @@ void WiringServer::findTCPPoseFromFlange(){
 
     double Rx, Ry, Rz;                       
     tf2::Matrix3x3(q).getRPY(Rx, Ry, Rz);
-    RCLCPP_INFO(this->get_logger(), "Position: x: %f y: %f z: %f\nOrientation: Rx: %f Ry: %f Rz: %f\n", 
+    RCLCPP_INFO(this->get_logger(), "TCP to Flange Position: x: %f y: %f z: %f\nOrientation: Rx: %f Ry: %f Rz: %f\n", 
                                               transformStamped_.transform.translation.x, transformStamped_.transform.translation.y, transformStamped_.transform.translation.z, Rx, Ry, Rz );
+
+    transformStamped_ = transformFrameXToFrameY("link_1_s","reference_frame");
+    tf2::Quaternion q_world(transformStamped_.transform.rotation.x, transformStamped_.transform.rotation.y,
+                      transformStamped_.transform.rotation.z, transformStamped_.transform.rotation.w);
+
+    tf2::Matrix3x3(q_world).getRPY(Rx, Ry, Rz);
+    RCLCPP_INFO(this->get_logger(), "reference_frame to PLC World Position: x: %f y: %f z: %f\nOrientation: Rx: %f Ry: %f Rz: %f\n", 
+                                              transformStamped_.transform.translation.x, transformStamped_.transform.translation.y, transformStamped_.transform.translation.z, Rx, Ry, Rz );                                
 }
 
 
@@ -214,8 +222,7 @@ void WiringServer::init()
   addCeilingToScene(ceiling_pose_msg,"ceiling");
 
   transformCabinetFrame = transformFrameXToFrameY("base_link","cabinet_frame");
-  findTCPPoseFromFlange();
-
+  
   // create reference frame
   if (!tf_broadcaster_)
   {
@@ -230,7 +237,8 @@ void WiringServer::init()
   tf_msg.transform.translation.z = 0.010;
   tf_msg.transform.rotation.w = 1.0; 
   tf_broadcaster_->sendTransform(tf_msg);
-
+  
+  findTCPPoseFromFlange();
   // Solve touching problem of adapter and base_link
   moveit_msgs::msg::PlanningScene ps;
   ps.is_diff = true;
@@ -747,7 +755,8 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
     current_state_ptr = stage_state_current.get();
     task.add(std::move(stage_state_current));
-
+    
+    // Stage 2: Approach the terminal block
     {
         auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
         stage->setGroup(arm_group_name);

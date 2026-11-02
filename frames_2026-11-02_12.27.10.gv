@@ -1,0 +1,30 @@
+digraph G {
+"gripper_body" -> "gripper_slider_right"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"tool_changer" -> "gripper_body"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_body" -> "gripper_slider_left"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"base_link" -> "link_1_s"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"world" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"link_1_s" -> "link_2_l"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"link_2_l" -> "link_3_u"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"link_3_u" -> "link_4_r"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"link_4_r" -> "link_5_b"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"link_5_b" -> "link_6_t"[label=" Broadcaster: default_authority\nAverage rate: 18.254\nBuffer length: 5.04\nMost recent transform: 1793622430.853481\nOldest transform: 1793622425.81349\n"];
+"tool0" -> "tool_changer"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_slider_left" -> "gripper_finger_left"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_slider_right" -> "gripper_finger_right"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_finger_left" -> "gripper_tcp_left"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_finger_right" -> "gripper_tcp_right"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "base"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"link_6_t" -> "tool0"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"tool_changer" -> "tcp"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "workspace_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "adapter_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "vorrichtung_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "cabinet_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "ceiling_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"vorrichtung_frame" -> "reference_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1793622430.8803608"[ shape=plaintext ] ;
+}->"world";
+}

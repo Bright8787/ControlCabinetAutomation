@@ -80,6 +80,7 @@ bool OpcuaServer::callWireInsertionService(const std::vector<geometry_msgs::msg:
     wireInsertion_solution = response->solution;
     wireInsertion_pose_solution = response->stage_pose_solution;
   }
+
   updateWireInsertionStageIDsArray();
 
   if (!response->success)
@@ -441,17 +442,22 @@ void OpcuaServer::addWireRoutingStageIDsArray(UA_Server *server)
     RCLCPP_ERROR(this->get_logger(), "Failed to add WireRoutingStageIDs node: %s", UA_StatusCode_name(status));
   }
 }
-// static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat){
 
-//     flat.push_back(pose.position.x);
-//     flat.push_back(pose.position.y);
-//     flat.push_back(pose.position.z);
-//     flat.push_back(pose.orientation.x);
-//     flat.push_back(pose.orientation.y);
-//     flat.push_back(pose.orientation.z);
-//     flat.push_back(pose.orientation.w);
+static void flattenTrajectory(const trajectory_msgs::msg::JointTrajectoryPoint  &pose_trajectory, std::vector<UA_Double> &flat) {
 
-// }
+      constexpr double RAD_TO_DEG = 180.0 / M_PI;
+      if (pose_trajectory.positions.size() < 6) {
+        return;
+      }else{
+        flat.push_back(pose_trajectory.positions[0] * RAD_TO_DEG);        // S
+        flat.push_back(pose_trajectory.positions[1] * RAD_TO_DEG);        // L
+        flat.push_back(pose_trajectory.positions[2] * RAD_TO_DEG);        // U
+        flat.push_back(pose_trajectory.positions[3] * RAD_TO_DEG);        // R
+        flat.push_back(pose_trajectory.positions[4] * RAD_TO_DEG);        // B
+        flat.push_back(pose_trajectory.positions[5] * RAD_TO_DEG);        // T
+      }
+}
+
 static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat) {
 
     constexpr double M_TO_MM   = 1000.0;
@@ -796,22 +802,79 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
   // --- copy data under the lock, then release it before any network I/O
   std::vector<UA_Double> flat;
+  std::vector<int> wire_insert_stages_array;
+  int wire_insert_total_stage = 0;
+
   flat.reserve(CAPACITY);
+  wire_insert_stages_array.reserve(20);
+
+
   size_t total_points = 0;
   {
     std::scoped_lock lock(self->cache_mutex_wireInsertion_pose_solution,
-                          self->cache_mutex_wireRouting_pose_solution);
+                          self->cache_mutex_wireRouting_pose_solution, 
+                          self->cache_mutex_wireInsertion_solution, 
+                          self->cache_mutex_wireRouting_solution);
 
-    const std::vector<wiring_node::msg::StagePoses> *pose_solutions = nullptr;
+
     switch (requested_transfer) {
-      case WIREINSERTION: pose_solutions = &self->wireInsertion_pose_solution; break;
-      case WIREROUTING:   pose_solutions = &self->wireRouting_pose_solution;   break;
-      default:            return UA_STATUSCODE_BADINVALIDARGUMENT;
-    }
-    for (const auto &stage : *pose_solutions) {
-      total_points += stage.poses.size();
-      for (const auto &pose : stage.poses)
-        flattenPose(pose, flat);
+
+      case WIREINSERTION: 
+
+        for (const auto &sub : self->wireInsertion_solution.sub_trajectory){
+            const trajectory_msgs::msg::JointTrajectory &joint_trajectory = sub.trajectory.joint_trajectory;
+            if (joint_trajectory.joint_names.empty()){
+              continue;
+            }
+            if(sub.info.stage_id == 3){
+              const size_t n = joint_trajectory.points.size();
+              if (n != 0) {
+                total_points += n;
+                wire_insert_total_stage += 1;
+                wire_insert_stages_array.push_back(n);
+                printf("Joint Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", n, wire_insert_total_stage);
+              }
+              for (const trajectory_msgs::msg::JointTrajectoryPoint &waypoint : joint_trajectory.points)
+                flattenTrajectory(waypoint, flat);
+            }
+        }
+
+        for (const auto &stage : self->wireInsertion_pose_solution) {
+
+          if(stage.stage_id == 3) continue;
+          total_points += stage.poses.size();
+          if(stage.poses.size() != 0){
+            wire_insert_total_stage += 1;
+            wire_insert_stages_array.push_back(stage.poses.size());
+            printf("Pose Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
+          }
+
+          for (const auto &pose : stage.poses){
+                flattenPose(pose, flat);        
+          }
+
+        }
+
+        break;
+
+      case WIREROUTING:   
+
+        for (const auto &stage : self->wireRouting_pose_solution) {
+
+          total_points += stage.poses.size();
+          if(stage.poses.size() != 0){
+            wire_insert_total_stage += 1;
+            wire_insert_stages_array.push_back(stage.poses.size());
+            printf("Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
+          }
+          for (const auto &pose : stage.poses){
+                flattenPose(pose, flat);        
+          }
+        }
+        break;
+
+      default:            
+        return UA_STATUSCODE_BADINVALIDARGUMENT;
     }
   } // locks released here
 
@@ -820,10 +883,8 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     return UA_STATUSCODE_BADOUTOFRANGE;
   }
   
-  
+  wire_insert_stages_array.resize(20, 0.0);
   flat.resize(CAPACITY, 0.0);
-  // flat[0] = 1002;
-  // flat[100] = 1012;
 
   // --- method output: return the same array, dims consistent with its length
   UA_StatusCode rc = UA_Variant_setArrayCopy(output, flat.data(), flat.size(),
@@ -837,7 +898,9 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
   // --- connect to PLC (always cleaned up, on every path)
   UA_Client *client = self->init_opcua_client();
-    // auto cleanup = [&]() { UA_Client_disconnect(client); UA_Client_delete(client); };
+  if (!client) {
+    return UA_STATUSCODE_BADOUTOFMEMORY;
+  }
 
   rc = UA_Client_connect(client, "opc.tcp://192.168.179.10:4840");
 
@@ -861,10 +924,12 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
        UA_Client_delete(client); 
     return UA_STATUSCODE_BADINVALIDARGUMENT;
   }
-  // TODO: add NodeIds for count/ready (per table) from UAExpert
-  // UA_NodeId idCount = UA_NODEID_NUMERIC(nsIf, ...);
-  // UA_NodeId idReady = UA_NODEID_NUMERIC(nsIf, ...);
+
   printf("Connection Successful called");
+
+  UA_NodeId wire_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 12);   
+  UA_NodeId wire_insert_total_stage_ = UA_NODEID_NUMERIC(nsIf, 2); 
+  UA_NodeId wire_insert_stages_ = UA_NODEID_NUMERIC(nsIf, 3); 
 
   // --- 1) data
   {
@@ -878,18 +943,47 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
       return rc;
     }
   }
-  // --- 2) count, 3) ready  (enable once NodeIds are known)
-  // {
-  //   UA_Int32 count = (UA_Int32)total_points;
-  //   UA_Variant vc; UA_Variant_setScalar(&vc, &count, &UA_TYPES[UA_TYPES_INT32]);
-  //   rc = UA_Client_writeValueAttribute(client, idCount, &vc);
-  //   if (rc != UA_STATUSCODE_GOOD) { cleanup(); return rc; }
-  //   UA_Boolean ready = true;
-  //   UA_Variant vr; UA_Variant_setScalar(&vr, &ready, &UA_TYPES[UA_TYPES_BOOLEAN]);
-  //   rc = UA_Client_writeValueAttribute(client, idReady, &vr);
-  //   if (rc != UA_STATUSCODE_GOOD) { cleanup(); return rc; }
-  // }
 
+  // ---  2) data meta data
+  {
+
+  // ---   wire_insert_pos_opcua_size
+
+    UA_Int32 total_points_ = (UA_Int32)total_points;
+    UA_Variant vc; 
+    UA_Variant_setScalar(&vc, &total_points_, &UA_TYPES[UA_TYPES_INT32]);
+    rc = UA_Client_writeValueAttribute(client, wire_insert_pos_opcua_size_ , &vc);
+    if (rc != UA_STATUSCODE_GOOD) { 
+      UA_Client_disconnect(client); 
+      UA_Client_delete(client);
+      return rc;
+    }
+
+  // ---   wire_insert_total_stage
+
+    UA_Int32 total_stage_  = (UA_Int32)wire_insert_total_stage;
+    UA_Variant_setScalar(&vc, &total_stage_ , &UA_TYPES[UA_TYPES_INT32]);
+    rc = UA_Client_writeValueAttribute(client, wire_insert_total_stage_ , &vc);
+    if (rc != UA_STATUSCODE_GOOD) { 
+      UA_Client_disconnect(client); 
+      UA_Client_delete(client);
+      return rc;
+    }
+
+  // ---   wire_insert_stages_array
+
+    UA_Variant w;
+    UA_Variant_setArray(&w, wire_insert_stages_array.data(), wire_insert_stages_array.size(), &UA_TYPES[UA_TYPES_INT32]);
+    rc = UA_Client_writeValueAttribute(client, wire_insert_stages_, &w);
+    if (rc != UA_STATUSCODE_GOOD) {
+      UA_Client_disconnect(client); 
+      UA_Client_delete(client);
+      return rc;
+    }
+  }
+
+  UA_Client_disconnect(client);
+  UA_Client_delete(client);
   return UA_STATUSCODE_GOOD;
 }
 
