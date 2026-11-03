@@ -1,4 +1,5 @@
 #include "opcua_server/opcua_server_node.hpp"
+#include "wiring_node/job_exporter.hpp"
 #include <chrono>
 #include <thread>
 #include <tf2/LinearMath/Quaternion.h>
@@ -443,9 +444,9 @@ void OpcuaServer::addWireRoutingStageIDsArray(UA_Server *server)
   }
 }
 
-static void flattenTrajectory(const trajectory_msgs::msg::JointTrajectoryPoint  &pose_trajectory, std::vector<UA_Double> &flat) {
+static void flattenTrajectory(const trajectory_msgs::msg::JointTrajectoryPoint  &pose_trajectory, std::vector<UA_Float> &flat) {
 
-      constexpr double RAD_TO_DEG = 180.0 / M_PI;
+      constexpr float RAD_TO_DEG = 180.0 / M_PI;
       if (pose_trajectory.positions.size() < 6) {
         return;
       }else{
@@ -458,22 +459,23 @@ static void flattenTrajectory(const trajectory_msgs::msg::JointTrajectoryPoint  
       }
 }
 
-static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Double> &flat) {
+static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Float> &flat) {
 
-    constexpr double M_TO_MM   = 1000.0;
-    constexpr double RAD_TO_DEG = 180.0 / M_PI;
+    constexpr float M_TO_MM   = 1000.0;
+    constexpr float RAD_TO_DEG = 180.0 / M_PI;
 
     tf2::Quaternion q(pose.orientation.x, pose.orientation.y,
                       pose.orientation.z, pose.orientation.w);
     double roll, pitch, yaw;                       // fixed-axis X, Y, Z
     tf2::Matrix3x3(q).getRPY(roll, pitch, yaw);
 
-    flat.push_back(pose.position.x * M_TO_MM);
-    flat.push_back(pose.position.y * M_TO_MM);
-    flat.push_back(pose.position.z * M_TO_MM);
-    flat.push_back(roll  * RAD_TO_DEG);            // Rx
-    flat.push_back(pitch * RAD_TO_DEG);            // Ry
-    flat.push_back(yaw   * RAD_TO_DEG);            // Rz
+    flat.push_back(static_cast<float>(pose.position.x * M_TO_MM));
+    flat.push_back(static_cast<float>(pose.position.y * M_TO_MM));
+    flat.push_back(static_cast<float>(pose.position.z * M_TO_MM));
+    flat.push_back(static_cast<float>(roll  * RAD_TO_DEG));
+    flat.push_back(static_cast<float>(pitch * RAD_TO_DEG));
+    flat.push_back(static_cast<float>(yaw   * RAD_TO_DEG));
+
 }
 /*******************************PoseTrajectory live variable*******************************/
 UA_StatusCode OpcuaServer::readCurrentWireRoutingPoseArray(
@@ -485,7 +487,7 @@ UA_StatusCode OpcuaServer::readCurrentWireRoutingPoseArray(
 
     std::lock_guard<std::mutex> lock_wireInsertion(self->cache_mutex_wireRouting_pose_solution);
     
-    std::vector<UA_Double> flat;
+    std::vector<UA_Float> flat;
     size_t total_point = 0;
     std::vector<wiring_node::msg::StagePoses> *pose_solutions = &self->wireRouting_pose_solution;
 
@@ -502,7 +504,7 @@ UA_StatusCode OpcuaServer::readCurrentWireRoutingPoseArray(
       &value->value,
       flat.data(),
       flat.size(),
-      &UA_TYPES[UA_TYPES_DOUBLE]);
+      &UA_TYPES[UA_TYPES_FLOAT]);
       
     if (retval != UA_STATUSCODE_GOOD)
     {
@@ -521,7 +523,7 @@ void OpcuaServer::addGetTrajectoryWireRoutingPoseArrayMethod(UA_Server *server){
   UA_VariableAttributes attr = UA_VariableAttributes_default;
   attr.description = UA_LOCALIZEDTEXT("en-US", "current WireRoutingPoseTrajectory");
   attr.displayName = UA_LOCALIZEDTEXT("en-US", "WireRoutingPoseTrajectory");
-  attr.dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
+  attr.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
   attr.valueRank = UA_VALUERANK_ONE_DIMENSION;
 
   // For ValueRank >= 1, open62541 requires arrayDimensionsSize == valueRank (BadTypeMismatch
@@ -557,7 +559,7 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionPoseArray(
 
     std::lock_guard<std::mutex> lock_wireInsertion(self->cache_mutex_wireInsertion_pose_solution);
     
-    std::vector<UA_Double> flat;
+    std::vector<UA_Float> flat;
     size_t total_point = 0;
     std::vector<wiring_node::msg::StagePoses> *pose_solutions = &self->wireInsertion_pose_solution;
 
@@ -574,7 +576,7 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionPoseArray(
       &value->value,
       flat.data(),
       flat.size(),
-      &UA_TYPES[UA_TYPES_DOUBLE]);
+      &UA_TYPES[UA_TYPES_FLOAT]);
       
     if (retval != UA_STATUSCODE_GOOD)
     {
@@ -594,7 +596,7 @@ void OpcuaServer::addGetTrajectoryWireInsertionPoseArrayMethod(UA_Server *server
   UA_VariableAttributes attr = UA_VariableAttributes_default;
   attr.description = UA_LOCALIZEDTEXT("en-US", "current WireInsertionPoseTrajectory");
   attr.displayName = UA_LOCALIZEDTEXT("en-US", "WireInsertionPoseTrajectory");
-  attr.dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
+  attr.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
   attr.valueRank = UA_VALUERANK_ONE_DIMENSION;
   
   // For ValueRank >= 1, open62541 requires arrayDimensionsSize == valueRank (BadTypeMismatch
@@ -641,7 +643,7 @@ UA_StatusCode OpcuaServer::getTrajectoryPoseWireInsertionStageIDMethodCallback(
       continue;
     }
 
-    std::vector<UA_Double> flat;
+    std::vector<UA_Float> flat;
     flat.reserve(sub_pose_solution.poses.size() * 7); // Pose: 3 Orientation: 4
 
     for (const auto &pose : sub_pose_solution.poses)
@@ -650,7 +652,7 @@ UA_StatusCode OpcuaServer::getTrajectoryPoseWireInsertionStageIDMethodCallback(
     }
 
     UA_StatusCode retval = UA_Variant_setArrayCopy(
-        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_FLOAT]);
     if (retval != UA_STATUSCODE_GOOD)
     {
       return retval;
@@ -682,7 +684,7 @@ void OpcuaServer::addGetTrajectoryPoseWireInsertionStageIDMethod(UA_Server *serv
   UA_Argument_init(&outputArgument);
   outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Pose Trajectory");
   outputArgument.name = UA_STRING("PoseTrajectory");
-  outputArgument.dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
+  outputArgument.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
   outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;
@@ -721,7 +723,7 @@ UA_StatusCode OpcuaServer::getTrajectoryPoseWireRoutingStageIDMethodCallback(
       continue;
     }
 
-    std::vector<UA_Double> flat;
+    std::vector<UA_Float> flat;
     flat.reserve(sub_pose_solution.poses.size() * 7); // Pose: 3 Orientation: 4
 
     for (const auto &pose : sub_pose_solution.poses)
@@ -730,7 +732,7 @@ UA_StatusCode OpcuaServer::getTrajectoryPoseWireRoutingStageIDMethodCallback(
     }
 
     UA_StatusCode retval = UA_Variant_setArrayCopy(
-        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+        output, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_FLOAT]);
     if (retval != UA_STATUSCODE_GOOD)
     {
       return retval;
@@ -762,7 +764,7 @@ void OpcuaServer::addGetTrajectoryPoseWireRoutingStageIDMethod(UA_Server *server
   UA_Argument_init(&outputArgument);
   outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Pose Trajectory");
   outputArgument.name = UA_STRING("PoseTrajectory");
-  outputArgument.dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
+  outputArgument.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
   outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;
@@ -791,17 +793,21 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     size_t, UA_Variant *output)
 {
   auto *self = static_cast<OpcuaServer *>(methodContext);
+  printf("input type: %s, isScalar: %d\n",
+        input[0].type ? input[0].type->typeName : "null",
+        UA_Variant_isScalar(&input[0]));
 
   // --- input check
-  if (inputSize < 1 || !UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_UINT32]))
+  if (inputSize < 1 || !UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_INT32]))
     return UA_STATUSCODE_BADINVALIDARGUMENT;
-  const UA_UInt32 requested_transfer = *static_cast<UA_UInt32 *>(input[0].data);
+  const UA_Int32 requested_transfer = *static_cast<UA_UInt32 *>(input[0].data);
 
   constexpr size_t VALS = 6;            // 7 = xyz + quaternion; must match flattenPose
   constexpr size_t CAPACITY = 1200;     // = PLC array length, multiple of VALS (170 poses)
+  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
 
   // --- copy data under the lock, then release it before any network I/O
-  std::vector<UA_Double> flat;
+  std::vector<UA_Float> flat;
   std::vector<int> wire_insert_stages_array;
   int wire_insert_total_stage = 0;
 
@@ -843,7 +849,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
           if(stage.stage_id == 3) continue;
           total_points += stage.poses.size();
-          if(stage.poses.size() != 0){
+            if(stage.poses.size() != 0){
             wire_insert_total_stage += 1;
             wire_insert_stages_array.push_back(stage.poses.size());
             printf("Pose Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
@@ -852,12 +858,19 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
           for (const auto &pose : stage.poses){
                 flattenPose(pose, flat);        
           }
+          // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
+          // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
+          //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
+          // }else{
+          //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
+          // }
 
         }
 
+
         break;
 
-      case WIREROUTING:   
+      case WIREROUTING: 
 
         for (const auto &stage : self->wireRouting_pose_solution) {
 
@@ -867,10 +880,20 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
             wire_insert_stages_array.push_back(stage.poses.size());
             printf("Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
           }
+
           for (const auto &pose : stage.poses){
-                flattenPose(pose, flat);        
+                flattenPose(pose, flat);
           }
+
         }
+
+        if(writeJbiFlatten(path,"WIRE_INSERTION_ROS",flat,10)){
+            printf("JBI Exported\n");
+        }else{
+            RCLCPP_WARN(self->get_logger(), "JBI Export Failed\n");
+            printf("JBI Failed\n");
+        }
+
         break;
 
       default:            
@@ -888,7 +911,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
   // --- method output: return the same array, dims consistent with its length
   UA_StatusCode rc = UA_Variant_setArrayCopy(output, flat.data(), flat.size(),
-                                             &UA_TYPES[UA_TYPES_DOUBLE]);
+                                             &UA_TYPES[UA_TYPES_FLOAT]);
   if (rc != UA_STATUSCODE_GOOD) return rc;
   UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
   dims[0] = static_cast<UA_UInt32>(CAPACITY / VALS);
@@ -918,34 +941,35 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   UA_NodeId target;
   switch (requested_transfer) {
     case WIREINSERTION: target = UA_NODEID_NUMERIC(nsIf, 12);   break;   // verify in UAExpert
-    case WIREROUTING:   target = UA_NODEID_NUMERIC(nsIf, 1223); break;
+    case WIREROUTING:   target = UA_NODEID_NUMERIC(nsIf, 1236); break;
     default:          
        UA_Client_disconnect(client); 
        UA_Client_delete(client); 
-    return UA_STATUSCODE_BADINVALIDARGUMENT;
+       return UA_STATUSCODE_BADINVALIDARGUMENT;
   }
 
-  printf("Connection Successful called");
+  printf("Connection Successful \n");
 
-  UA_NodeId wire_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 12);   
-  UA_NodeId wire_insert_total_stage_ = UA_NODEID_NUMERIC(nsIf, 2); 
-  UA_NodeId wire_insert_stages_ = UA_NODEID_NUMERIC(nsIf, 3); 
+  UA_NodeId wire_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 1213);   
+  UA_NodeId wire_insert_stages_ = UA_NODEID_NUMERIC(nsIf, 1215); 
+  UA_NodeId wire_insert_total_stage_ = UA_NODEID_NUMERIC(nsIf, 1214); 
 
   // --- 1) data
   {
     UA_Variant w;
-    UA_Variant_setArray(&w, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_DOUBLE]);
+    UA_Variant_setArray(&w, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_FLOAT]);
     rc = UA_Client_writeValueAttribute(client, target, &w);
     if (rc != UA_STATUSCODE_GOOD) {
       printf("write data failed: %s\n", UA_StatusCode_name(rc));
+      
        UA_Client_disconnect(client); 
        UA_Client_delete(client);
       return rc;
     }
-  }
+    printf("Trajectory succesfully written\n");
+
 
   // ---  2) data meta data
-  {
 
   // ---   wire_insert_pos_opcua_size
 
@@ -954,10 +978,13 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     UA_Variant_setScalar(&vc, &total_points_, &UA_TYPES[UA_TYPES_INT32]);
     rc = UA_Client_writeValueAttribute(client, wire_insert_pos_opcua_size_ , &vc);
     if (rc != UA_STATUSCODE_GOOD) { 
+      printf("wire_insert_pos_opcua_size write failed: %s\n", UA_StatusCode_name(rc));
       UA_Client_disconnect(client); 
       UA_Client_delete(client);
       return rc;
     }
+    printf("wire_insert_pos_opcua_size succesfully written");
+
 
   // ---   wire_insert_total_stage
 
@@ -965,17 +992,19 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     UA_Variant_setScalar(&vc, &total_stage_ , &UA_TYPES[UA_TYPES_INT32]);
     rc = UA_Client_writeValueAttribute(client, wire_insert_total_stage_ , &vc);
     if (rc != UA_STATUSCODE_GOOD) { 
+      printf("wire_insert_total_stage write failed: %s\n", UA_StatusCode_name(rc));
       UA_Client_disconnect(client); 
       UA_Client_delete(client);
       return rc;
     }
+    printf("wire_insert_total_stage succesfully written");
 
   // ---   wire_insert_stages_array
 
-    UA_Variant w;
     UA_Variant_setArray(&w, wire_insert_stages_array.data(), wire_insert_stages_array.size(), &UA_TYPES[UA_TYPES_INT32]);
     rc = UA_Client_writeValueAttribute(client, wire_insert_stages_, &w);
     if (rc != UA_STATUSCODE_GOOD) {
+      printf("wire_insert_stages_array write failed: %s\n", UA_StatusCode_name(rc));
       UA_Client_disconnect(client); 
       UA_Client_delete(client);
       return rc;
@@ -993,14 +1022,14 @@ void OpcuaServer::addTransferTrajectoryMethod(UA_Server *server)
   UA_Argument_init(&inputArgument);
   inputArgument.description = UA_LOCALIZEDTEXT("en-US", "Call to transfer current trajectories: \n0:WireInsertion\n1:WireRouting");
   inputArgument.name = UA_STRING("Transfer Request:");
-  inputArgument.dataType = UA_TYPES[UA_TYPES_UINT32].typeId;
+  inputArgument.dataType = UA_TYPES[UA_TYPES_INT32].typeId;
   inputArgument.valueRank = UA_VALUERANK_SCALAR;
 
   UA_Argument outputArgument;
   UA_Argument_init(&outputArgument);
   outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Result");
   outputArgument.name = UA_STRING("Transfer Result");
-  outputArgument.dataType = UA_TYPES[UA_TYPES_DOUBLE].typeId;
+  outputArgument.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
   outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;

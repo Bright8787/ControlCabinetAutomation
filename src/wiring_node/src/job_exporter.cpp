@@ -54,7 +54,8 @@ bool writeJbi(const std::string &path, const std::string &job_name,  std::vector
   const std::time_t now = std::time(nullptr);
   f << "//INST" << nl
     << "///DATE " << std::put_time(std::localtime(&now), "%Y/%m/%d %H:%M") << nl
-    << "///ATTR SC,RW" << nl
+    << "///ATTR SC,RW,RJ" << nl
+    << "////FRAME USER 7" << nl
     << "///GROUP1 RB1" << nl
     << "NOP" << nl;
 
@@ -69,3 +70,66 @@ bool writeJbi(const std::string &path, const std::string &job_name,  std::vector
   return static_cast<bool>(f);    // false if a write failed (disk full, permissions, ...)
 }
 
+bool writeJbiFlatten(const std::string &path, const std::string &job_name,  std::vector<float> poses, double speed_vl)
+{
+  if (poses.size() % 6 != 0) {
+    RCLCPP_ERROR(LOGGER, "writeJbiFlatten: poses.size()=%zu is not a multiple of 6", poses.size());
+    return false;
+  }
+  const size_t num_poses = poses.size() / 6;
+
+  std::ofstream f(path, std::ios::binary);
+  if (!f) {
+    RCLCPP_ERROR(LOGGER, "Cannot open '%s': %s", path.c_str(), std::strerror(errno));
+    return false;
+  }
+  const char *nl = "\r\n";
+
+  f << "/JOB" << nl
+    << "//NAME " << job_name << nl
+    << "//POS" << nl
+    << "///NPOS " << num_poses << ",0,0,0,0,0" << nl
+    << "///USER 7" << nl
+    << "///TOOL 6" << nl
+    << "///POSTYPE USER" << nl
+    << "///RECTAN" << nl
+    << "///RCONF 0,0,0,0,0,0,0,0" << nl;
+
+  for (size_t i = 0; i < num_poses; ++i)
+  {
+    const float *p = &poses[i * 6];     // [x_mm, y_mm, z_mm, Rx_deg, Ry_deg, Rz_deg]
+    const float x_mm = (p[0] ) - 5.0f;     // Global offset (matches writeJbi's -0.005 m)
+    const float y_mm = (p[1] );
+    const float z_mm = (p[2] );
+    const float rx_deg = (p[3] );
+    const float ry_deg = (p[4] );
+    const float rz_deg = (p[5] );
+
+    char line[128];
+    std::snprintf(line, sizeof(line), "C%05zu=%.3f,%.3f,%.3f,%.4f,%.4f,%.4f", i,
+                x_mm, y_mm, z_mm, rx_deg, ry_deg, rz_deg);
+    f << line << nl;
+
+    RCLCPP_INFO(LOGGER, "Pose Nr. %zu Position: x=%f, y=%f, z=%f\n"
+                                  "Orientation: Rx=%f, Ry=%f, Rz=%f\n",
+              i, x_mm, y_mm, z_mm, rx_deg, ry_deg, rz_deg);
+  }
+
+  const std::time_t now = std::time(nullptr);
+  f << "//INST" << nl
+    << "///DATE " << std::put_time(std::localtime(&now), "%Y/%m/%d %H:%M") << nl
+    << "///ATTR SC,RW,RJ" << nl
+    << "////FRAME USER 7" << nl
+    << "///GROUP1 RB1" << nl
+    << "NOP" << nl;
+
+  for (size_t i = 0; i < num_poses; ++i)
+  {
+    char line[64];
+    std::snprintf(line, sizeof(line), "MOVL C%05zu V=%.1f", i, speed_vl);
+    f << line << nl;
+  }
+  f << "END" << nl;
+
+  return static_cast<bool>(f);    // false if a write failed (disk full, permissions, ...)
+}

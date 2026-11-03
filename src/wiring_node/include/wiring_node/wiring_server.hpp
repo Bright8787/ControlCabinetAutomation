@@ -54,8 +54,9 @@ private:
 
   // Run forward kinematics over every waypoint of an MTC solution and return the
   // corresponding sequence of TCP poses, expressed in the planning frame.
-  std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
-      const moveit_task_constructor_msgs::msg::Solution & solution);
+std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
+    const moveit_task_constructor_msgs::msg::Solution &solution,
+    const std::string &target_frame);
 
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
   void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);

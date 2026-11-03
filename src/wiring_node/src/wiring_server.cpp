@@ -14,6 +14,7 @@
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/buffer.h>
+#include <tf2_eigen/tf2_eigen.hpp> 
 #include <tf2_ros/transform_listener.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <moveit_visual_tools/moveit_visual_tools.h>
@@ -371,7 +372,7 @@ void WiringServer::addObjectToScene(const geometry_msgs::msg::PoseStamped & targ
 }
 
 std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTraj(
-    const moveit_task_constructor_msgs::msg::Solution &solution)
+    const moveit_task_constructor_msgs::msg::Solution &solution, const std::string &target_frame)
 {
   std::vector<wiring_node::msg::StagePoses> cartesian_poses;
 
@@ -383,6 +384,19 @@ std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTr
     return cartesian_poses;
   }
 
+  Eigen::Isometry3d to_target = Eigen::Isometry3d::Identity(); // Get Transformation Matrix to the according frame
+  if (target_frame != robot_model->getModelFrame()) {
+    try {
+      geometry_msgs::msg::TransformStamped tf_stamped =
+          tf_buffer_->lookupTransform(target_frame, robot_model->getModelFrame(), tf2::TimePointZero);
+      to_target = tf2::transformToEigen(tf_stamped);
+    } catch (const tf2::TransformException &ex) {
+      RCLCPP_ERROR(this->get_logger(), "Cannot transform to '%s': %s", target_frame.c_str(), ex.what());
+      return cartesian_poses;
+    }
+  }
+
+
   moveit::core::RobotState state(robot_model);
   state.setToDefaultValues();
 
@@ -393,7 +407,7 @@ std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTr
     if (joint_trajectory.joint_names.empty()){
       continue;
     }
-
+      
       wiring_node::msg::StagePoses stage_poses;
       stage_poses.stage_id = sub.info.stage_id;         
 
@@ -402,13 +416,13 @@ std::vector<wiring_node::msg::StagePoses> WiringServer::convertJointTrajToPoseTr
       state.setVariablePositions(joint_trajectory.joint_names, waypoint.positions);
       state.update();
 
-      const Eigen::Isometry3d &ee_transform = state.getGlobalLinkTransform(tcp);
-      const Eigen::Quaterniond q(ee_transform.rotation());
+      const Eigen::Isometry3d ee_in_target = to_target * state.getGlobalLinkTransform(tcp);
+      const Eigen::Quaterniond q(ee_in_target.rotation());
 
       geometry_msgs::msg::Pose pose;
-      pose.position.x = ee_transform.translation().x();
-      pose.position.y = ee_transform.translation().y();
-      pose.position.z = ee_transform.translation().z();
+      pose.position.x = ee_in_target.translation().x();
+      pose.position.y = ee_in_target.translation().y();
+      pose.position.z = ee_in_target.translation().z();
       pose.orientation.x = q.x();
       pose.orientation.y = q.y();
       pose.orientation.z = q.z();
@@ -659,28 +673,32 @@ void WiringServer::wireInsertionService(
               processed_target_pses[0].pose.orientation.z,
               processed_target_pses[0].pose.orientation.w
               );
-  // Convert back to base Frame
-  geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
 
-  for (const auto &subPath : processed_target_pses)
-  {
-    geometry_msgs::msg::PoseStamped pose_in_referece_frame;
-    tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
-    pose_in_ref_frame_v.push_back(pose_in_referece_frame);
-  }
   
-  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
-  if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
-      RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
-  }else{
-      RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
-  }
+  // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
+  // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
+  //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
+  // }else{
+  //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
+  // }
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
-  const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
+
+  //   // Convert back to base Frame
+  // geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
+  // std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+
+  // for (const auto &subPath : processed_target_pses)
+  // {
+  //   geometry_msgs::msg::PoseStamped pose_in_referece_frame;
+  //   tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
+  //   pose_in_ref_frame_v.push_back(pose_in_referece_frame);
+  // }
+
+  const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
+
 
   if (solution.sub_trajectory.empty())
   {
@@ -755,7 +773,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
     current_state_ptr = stage_state_current.get();
     task.add(std::move(stage_state_current));
-    
+
     // Stage 2: Approach the terminal block
     {
         auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
@@ -849,7 +867,7 @@ void WiringServer::wireRoutingService(
     pose_in_base_link.pose.orientation.z = 0;
     pose_in_base_link.pose.orientation.w = 0;
     // Offset for 40 mm
-    pose_in_base_link.pose.position.z += 0.025; 
+    pose_in_base_link.pose.position.z += 0.02; 
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
 
@@ -858,7 +876,7 @@ void WiringServer::wireRoutingService(
     // transform it into base_link so MoveIt can plan to it
 
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(processed_target_pses);
-  const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution);
+  const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
 
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
@@ -944,7 +962,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
   // Stage 3: Move along sub paths
-  for (size_t i = 2; i < target_poses.size()-2; i++) // Skip Both insertion Points
+  for (size_t i = 2; i < target_poses.size(); i++) // Skip Both insertion Points
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
     stage->setGroup(arm_group_name);

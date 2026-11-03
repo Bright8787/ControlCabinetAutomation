@@ -18,6 +18,7 @@
 #include <open62541/client.h>
 #include <open62541/client_highlevel.h>
 #include <open62541/client_config_default.h>
+#include "wiring_node/job_exporter.hpp"
 
 
 #define WIREINSERTION 0
