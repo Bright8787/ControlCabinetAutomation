@@ -844,12 +844,20 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
                 flattenTrajectory(waypoint, flat);
             }
         }
+          // Testing only joint trajectory
+        if(writeJbiJointFlatten(path,"WIRE_INSERTION_JOINT_ROS",flat,10)){
+            printf("JBI Exported\n");
+        }else{
+            RCLCPP_WARN(self->get_logger(), "JBI Export Failed\n");
+            printf("JBI Failed\n");
+        }
 
         for (const auto &stage : self->wireInsertion_pose_solution) {
 
           if(stage.stage_id == 3) continue;
-          total_points += stage.poses.size();
-            if(stage.poses.size() != 0){
+            total_points += stage.poses.size();
+
+          if(stage.poses.size() != 0){
             wire_insert_total_stage += 1;
             wire_insert_stages_array.push_back(stage.poses.size());
             printf("Pose Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
@@ -858,12 +866,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
           for (const auto &pose : stage.poses){
                 flattenPose(pose, flat);        
           }
-          // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
-          // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
-          //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
-          // }else{
-          //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
-          // }
+
 
         }
 
@@ -968,9 +971,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     }
     printf("Trajectory succesfully written\n");
 
-
-  // ---  2) data meta data
-
+  // ---  2)  meta data
   // ---   wire_insert_pos_opcua_size
 
     UA_Int32 total_points_ = (UA_Int32)total_points;

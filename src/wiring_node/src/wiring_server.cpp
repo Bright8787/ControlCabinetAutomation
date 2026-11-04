@@ -968,7 +968,6 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
     stage->setGroup(arm_group_name);
     stage->setIKFrame(tcp);
     stage->setTimeout(60.0);
-    // target_poses[i].pose.position.z += 0.03;
     stage->setGoal(target_poses[i]);
     task.add(std::move(stage));
   }
@@ -1018,8 +1017,6 @@ int main(int argc, char **argv)
   std::thread spin_thread([&executor]()
                           { executor.spin(); });
 
-  // init() constructs the MoveGroupInterface, the MTC planners and the
-  // MoveItVisualTools instance (WiringServer::visual_tools_) used for RViz preview.
   node->init();
 
   spin_thread.join();

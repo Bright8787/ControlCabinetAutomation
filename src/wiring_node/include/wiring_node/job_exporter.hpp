@@ -17,8 +17,8 @@
 #include <rclcpp/logger.hpp>
 
 bool writeJbi(const std::string &path, const std::string &job_name,  std::vector<geometry_msgs::msg::PoseStamped> poses, double speed_vl = 10.0);
-// poses: flat buffer, 6 floats per pose in order [x_mm, y_mm, z_mm, Rx_deg, Ry_deg, Rz_deg]
-// (the same layout flattenPose() in opcua_server_node.cpp produces) -- size() must be a multiple of 6.
 bool writeJbiFlatten(const std::string &path, const std::string &job_name,  std::vector<float> poses, double speed_vl = 10.0);
+bool writeJbiJointFlatten(const std::string &path, const std::string &job_name,
+                          const std::vector<float> &joints_rad, double speed_vj = 0.2);
 
 #endif 
