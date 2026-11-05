@@ -61,7 +61,7 @@ private:
 
   
   void addWiringServerClients();
-  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose);
+  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose, const bool isStart);
   bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
   bool callMeshToPathService(const std::string &mesh_name, std::vector<geometry_msgs::msg::PoseStamped> &return_path);
 

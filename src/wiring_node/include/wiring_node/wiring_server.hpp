@@ -47,7 +47,7 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
-  moveit_task_constructor_msgs::msg::Solution wireInsertionMTC( geometry_msgs::msg::PoseStamped & target_pose);
+  moveit_task_constructor_msgs::msg::Solution wireInsertionMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_pose, bool isStart);
   moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   // Run forward kinematics over every waypoint of an MTC solution and return the

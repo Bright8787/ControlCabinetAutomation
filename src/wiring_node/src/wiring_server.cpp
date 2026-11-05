@@ -224,6 +224,7 @@ void WiringServer::init()
   {
     tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
   }
+  // Reference Frame
   geometry_msgs::msg::TransformStamped tf_msg;
   tf_msg.header.stamp = this->now();
   tf_msg.header.frame_id = "vorrichtung_frame";
@@ -233,7 +234,17 @@ void WiringServer::init()
   tf_msg.transform.translation.z = 0.010;
   tf_msg.transform.rotation.w = 1.0; 
   tf_broadcaster_->sendTransform(tf_msg);
-  
+
+  // Start Frame
+  tf_msg.header.stamp = this->now();
+  tf_msg.header.frame_id = "reference_frame";
+  tf_msg.child_frame_id = "start_frame";
+  tf_msg.transform.translation.x = 0;
+  tf_msg.transform.translation.y = 0;
+  tf_msg.transform.translation.z = 0.2;
+  tf_msg.transform.rotation.w = 1.0; 
+  tf_broadcaster_->sendTransform(tf_msg);
+
   findTCPPoseFromFlange();
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
@@ -639,12 +650,21 @@ void WiringServer::wireInsertionService(
   pose_in_base_link_input.pose.orientation.z = 0;
   pose_in_base_link_input.pose.orientation.w = 0;
   pose_in_base_link_input.pose.position.z += 0.025; 
-
   tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
   pose_in_base_link_v.push_back(pose_in_base_link);
-  // Insertion done point
 
+  // Insertion done point
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
+
+  auto tf = transformFrameXToFrameY("base_link", "start_frame");
+  double z_start = tf.transform.translation.z;   // metres
+
+  // Add start point  same orientation as the collision free pose
+  geometry_msgs::msg::PoseStamped start_pose = processed_target_pses.front();
+  start_pose.pose.position.z = z_start; 
+
+  processed_target_pses.push_back(start_pose);
+
   visualizePath(processed_target_pses, "WireInsertionPath");
   
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
@@ -660,7 +680,7 @@ void WiringServer::wireInsertionService(
 
   
 
-  moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
+  moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses, request->is_start);
 
     // Convert back to base Frame
   geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
@@ -737,7 +757,7 @@ std::unique_ptr<moveit::task_constructor::Stage> WiringServer::makeYawCandidates
 }
 
 moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
-     geometry_msgs::msg::PoseStamped &target_pose)
+     std::vector<geometry_msgs::msg::PoseStamped> &target_pose, bool is_start)
 {
   namespace mtc = moveit::task_constructor;
   mtc::Task task;
@@ -761,23 +781,35 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     current_state_ptr = stage_state_current.get();
     task.add(std::move(stage_state_current));
 
-    // Stage 2: Approach the terminal block
-    {
-        auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
+    if(is_start){
+      // Stage 2: Approach the start pose
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("start position", pipeline_planner);
         stage->setGroup(arm_group_name);
-        geometry_msgs::msg::PoseStamped approach_pose = target_pose;
-        approach_pose.pose.position.z += 0.02; //     
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[1]; // start pose
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(approach_pose);
         stage->setTimeout(60.0);
         task.add(std::move(stage));
+      }
+      
+      // Stage 3: Approach the terminal block
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("approach", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[0];
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(approach_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
     }
 
-    // 2) Insertion block
+    // 4) Insertion block
     {
       auto insert = std::make_unique<mtc::SerialContainer>("insert wire");
 
-      // 2a) Blindly insert the wire with offset of vector.z
+      // 4a) Blindly insert the wire with offset of vector.z
       {
         auto stage = std::make_unique<mtc::stages::MoveRelative>("insert", cartesian_planner);
         stage->setGroup(arm_group_name);
@@ -789,7 +821,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setDirection(dir);
         insert->insert(std::move(stage));
       }
-      // 2b) Blindly insert the wire with offset of vector.z
+      // 4b) Blindly insert the wire with offset of vector.z
       {
         auto stage = std::make_unique<mtc::stages::MoveRelative>("retrieve", cartesian_planner);
         stage->setGroup(arm_group_name);

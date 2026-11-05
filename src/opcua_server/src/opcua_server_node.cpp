@@ -53,11 +53,12 @@ bool OpcuaServer::callMeshToPathService(const std::string &mesh_name, std::vecto
   return response->success;
 }
 
-bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose)
+bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose, const bool is_start)
 {
 
   auto request = std::make_shared<wiring_node::srv::WireInsert::Request>();
   request->target_pose = target_pose;
+  request->is_start = is_start;
 
   while (!wireInsert_client->wait_for_service(1s))
   {
@@ -171,9 +172,9 @@ UA_StatusCode OpcuaServer::wiringMethodCallback(
   std::thread([self, server, output, stl_file]() {
     std::vector<geometry_msgs::msg::PoseStamped> path;
     bool ok = self->callMeshToPathService(stl_file, path) &&
-              self->callWireInsertionService(path.front()) &&
+              self->callWireInsertionService(path.front(), true) &&
               self->callWireRoutingService(path) &&
-              self->callWireInsertionService(path.back());
+              self->callWireInsertionService(path.back(), false);
     {
       std::lock_guard<std::mutex> lock(async_mutex_);
       if (cancelled_ops_.erase(output))        // client gave up -> output memory is gone
@@ -241,7 +242,7 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
 
   std::vector<geometry_msgs::msg::PoseStamped> path;
   bool ok = self->callMeshToPathService(stl_file, path) &&
-            self->callWireInsertionService(path.front());
+            self->callWireInsertionService(path.front(), true);
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")
@@ -897,23 +898,6 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
       case WIREINSERTION: 
 
-        for (const auto &sub : self->wireInsertion_solution.sub_trajectory){
-            const trajectory_msgs::msg::JointTrajectory &joint_trajectory = sub.trajectory.joint_trajectory;
-            if (joint_trajectory.joint_names.empty()){
-              continue;
-            }
-            if(sub.info.stage_id == 3){
-              const size_t n = joint_trajectory.points.size();
-              if (n != 0) {
-                total_points += n;
-                wire_insert_total_stage += 1;
-                wire_insert_stages_array.push_back(n);
-                printf("Joint Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", n, wire_insert_total_stage);
-              }
-              for (const trajectory_msgs::msg::JointTrajectoryPoint &waypoint : joint_trajectory.points)
-                flattenTrajectory(waypoint, flat);
-            }
-        }
           // Testing only joint trajectory
         if(writeJbiJointFlatten(path,"WIRE_INSERTION_JOINT_ROS",flat,10)){
             printf("JBI Exported\n");
@@ -932,12 +916,9 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
             wire_insert_stages_array.push_back(stage.poses.size());
             printf("Pose Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
           }
-
           for (const auto &pose : stage.poses){
                 flattenPose(pose, flat);        
           }
-
-
         }
 
 
