@@ -4,6 +4,7 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit_msgs/msg/collision_object.hpp>
 #include <moveit_msgs/msg/planning_scene.hpp>
+#include <moveit/planning_scene_monitor/planning_scene_monitor.h>
 #include <moveit_msgs/msg/robot_trajectory.hpp>
 #include <moveit_task_constructor_msgs/msg/solution.hpp>
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
@@ -24,7 +25,6 @@
 #include <moveit/task_constructor/container.h>
 #include <moveit/task_constructor/stages/generate_pose.h>
 #include <moveit/task_constructor/stages/compute_ik.h>
-#include <moveit/planning_scene_monitor/planning_scene_monitor.h>
 #include <utility>
                            // current joint states
 
@@ -109,15 +109,10 @@ void WiringServer::init()
   move_group_interface = std::make_shared<moveit::planning_interface::MoveGroupInterface>(
     shared_from_this(), "gp7_arm");
 
-  global_planner_ = std::make_unique<GlobalPlannerSpace::GlobalPlanner>(move_group_interface->getRobotModel(), tcp, arm_group_name);
+  global_planner_ = std::make_unique<GlobalPlannerSpace::GlobalPlanner>(shared_from_this(), move_group_interface->getRobotModel(), tcp, arm_group_name);
 
   tf_buffer_ = std::make_shared<tf2_ros::Buffer>(this->get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
-
-  psm_ = std::make_shared<planning_scene_monitor::PlanningSceneMonitor>(shared_from_this(), "robot_description");
-  psm_->startSceneMonitor("/monitored_planning_scene");      // updates published by move_group
-  psm_->requestPlanningSceneState("/get_planning_scene");    // initial full copy
-  psm_->startStateMonitor();   
 
   namespace mtc = moveit::task_constructor;
   pipeline_planner = std::make_shared<mtc::solvers::PipelinePlanner>(shared_from_this(), "ompl");
@@ -139,7 +134,7 @@ void WiringServer::init()
   frame_id = "world";
 
   visual_tools_solution_ = std::make_shared<moveit_visual_tools::MoveItVisualTools>(
-      shared_from_this(), base_link_frame_id, "/wiring_solution",
+      shared_from_this(), "reference_frame", "/wiring_solution",
       move_group_interface->getRobotModel());
   visual_tools_solution_->loadRemoteControl();
   visual_tools_solution_->deleteAllMarkers();
@@ -240,17 +235,6 @@ void WiringServer::init()
   tf_broadcaster_->sendTransform(tf_msg);
   
   findTCPPoseFromFlange();
-  // Solve touching problem of adapter and base_link
-  moveit_msgs::msg::PlanningScene ps;
-  ps.is_diff = true;
-  {
-    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);
-    collision_detection::AllowedCollisionMatrix acm = locked->getAllowedCollisionMatrix();
-    acm.setEntry("adapter", "base_link", true);
-    acm.getMessage(ps.allowed_collision_matrix);
-  }
-  moveit::planning_interface::PlanningSceneInterface psi;
-  psi.applyPlanningScene(ps);
 
   RCLCPP_INFO(this->get_logger(), "MoveGroupInterface and planners initialised");
 }
@@ -481,8 +465,7 @@ void WiringServer::visualizePath(const std::vector<geometry_msgs::msg::PoseStamp
 
 
 
-void WiringServer::visualizeSolution(
-    const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label)
+void WiringServer::visualizeSolution( const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label)
 {
   if (!visual_tools_solution_)
     return;
@@ -493,13 +476,13 @@ void WiringServer::visualizeSolution(
       move_group_interface->getRobotModel()->getLinkModel(tcp);
 
 
-  // Green poly-line tracing the TCP through every stage of the MTC solution.
-  for (const auto &sub : solution.sub_trajectory)
-  {
-    if (sub.trajectory.joint_trajectory.points.empty())
-      continue;
-    visual_tools_solution_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
-  }
+  // // Green poly-line tracing the TCP through every stage of the MTC solution.
+  // for (const auto &sub : solution.sub_trajectory)
+  // {
+  //   if (sub.trajectory.joint_trajectory.points.empty())
+  //     continue;
+  //   visual_tools_solution_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
+  // }
 
   // Waypoints of each stage 
   for (const wiring_node::msg::StagePoses &stage : stage_poses){
@@ -520,6 +503,7 @@ void WiringServer::visualizeSolution(
 
  
   visual_tools_solution_->trigger();
+
   RCLCPP_INFO(this->get_logger(), "Published '%s' path to RViz (%zu waypoints)", label.c_str(),
               total_waypoint);
 }
@@ -643,24 +627,24 @@ void WiringServer::wireInsertionService(
     std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  for (const auto &subPath : request->target_pose)
-  {
-    geometry_msgs::msg::PoseStamped pose_in_base_link;
-    tf2::doTransform(subPath, pose_in_base_link, transformCabinetFrame);
-    // Force TCP Heads down
-    pose_in_base_link.pose.orientation.x = 0;
-    pose_in_base_link.pose.orientation.y = 1;
-    pose_in_base_link.pose.orientation.z = 0;
-    pose_in_base_link.pose.orientation.w = 0;
-    // Offset for 20 mm
-    pose_in_base_link.pose.position.z += 0.02; 
-    pose_in_base_link_v.push_back(pose_in_base_link);
-  }
-    // Insertion done point
-    // pose_in_base_link_v[0].pose.position.z = 0.02; 
 
-  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
+  
+  geometry_msgs::msg::PoseStamped pose_in_base_link;
+  geometry_msgs::msg::PoseStamped pose_in_base_link_input = request->target_pose;
+
+  // Force TCP Heads down
+  pose_in_base_link_input.pose.orientation.x = 0;
+  pose_in_base_link_input.pose.orientation.y = 1;
+  pose_in_base_link_input.pose.orientation.z = 0;
+  pose_in_base_link_input.pose.orientation.w = 0;
+  pose_in_base_link_input.pose.position.z += 0.025; 
+
+  tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
+  pose_in_base_link_v.push_back(pose_in_base_link);
+  // Insertion done point
+
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
   visualizePath(processed_target_pses, "WireInsertionPath");
   
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
@@ -697,6 +681,8 @@ void WiringServer::wireInsertionService(
   }
 
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
+
+
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
 
@@ -710,7 +696,7 @@ void WiringServer::wireInsertionService(
   {
     response->success = true;
     response->message = "Wire insertion MTC task completed";
-    visualizeSolution(solution, stagesPose, "Wire Insertion");
+    visualizeSolution(stagesPose, "WireInsertion");
     
   }
   return;
@@ -780,7 +766,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         auto stage = std::make_unique<mtc::stages::MoveTo>("approach", pipeline_planner);
         stage->setGroup(arm_group_name);
         geometry_msgs::msg::PoseStamped approach_pose = target_pose;
-        approach_pose.pose.position.z += 0.01; //     
+        approach_pose.pose.position.z += 0.02; //     
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(approach_pose);
         stage->setTimeout(60.0);
@@ -798,7 +784,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setIKFrame(tcp);                              // converts the string correctly
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
-        dir.vector.z = -0.01;
+        dir.vector.z = -0.02;
         stage->setTimeout(60.0);
         stage->setDirection(dir);
         insert->insert(std::move(stage));
@@ -810,7 +796,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setIKFrame(tcp);                              // converts the string correctly
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
-        dir.vector.z = 0.01;
+        dir.vector.z = 0.02;
         stage->setDirection(dir);
         stage->setTimeout(60.0);
         insert->insert(std::move(stage));
@@ -868,11 +854,11 @@ void WiringServer::wireRoutingService(
     pose_in_base_link.pose.orientation.z = 0;
     pose_in_base_link.pose.orientation.w = 0;
     // Offset for 40 mm
-    pose_in_base_link.pose.position.z += 0.02; 
+    pose_in_base_link.pose.position.z += 0.025; 
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
 
-  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
   visualizePath(processed_target_pses, "RoutingPath");
     // transform it into base_link so MoveIt can plan to it
 
@@ -890,47 +876,9 @@ void WiringServer::wireRoutingService(
   else
   {
     response->success = true;
-    visualizeSolution(solution, stagesPose, "Wire Routing");
+    visualizeSolution(stagesPose, "WireRouting");
     response->message = "Wire Routing MTC task completed";
   }
-}
-
-
-std::vector<geometry_msgs::msg::PoseStamped> WiringServer::processWiringRoute(
-    const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link)
-{
-
-  std::vector<geometry_msgs::msg::PoseStamped> result = ps_base_link;
-
-    planning_scene::PlanningScenePtr scene;
-  {
-    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);  
-    scene = planning_scene::PlanningScene::clone(locked);          
-  }  
-
-  for (size_t i = 0; i < ps_base_link.size(); ++i)
-  { 
-    std::vector<geometry_msgs::msg::PoseStamped> valid_poses = global_planner_->solveCollisionFreeOrientation(ps_base_link[i] , scene);
-
-    if (valid_poses.empty())
-    {
-      RCLCPP_WARN(get_logger(), "waypoint %zu: no valid tool-down orientation", i);
-      continue;   // or abort the whole route
-    }
-    
-    geometry_msgs::msg::PoseStamped first_solution = valid_poses.front();
-    result[i].pose.orientation = first_solution.pose.orientation;
-    result[i].pose.position = first_solution.pose.position;
-    // if(i == 1) visualizePath(valid_poses,"Wiring Nr x");
-  }
- 
-  if (result.empty())  
-    {
-      RCLCPP_WARN(get_logger(), "No Valid Wiring Route");
-  }
-  
-
-  return result;
 }
 
 

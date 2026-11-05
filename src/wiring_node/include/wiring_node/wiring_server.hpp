@@ -47,19 +47,17 @@ private:
 
   void executePath(moveit::planning_interface::MoveGroupInterface::Plan & plan);
 
-  std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link);
-
   moveit_task_constructor_msgs::msg::Solution wireInsertionMTC( geometry_msgs::msg::PoseStamped & target_pose);
   moveit_task_constructor_msgs::msg::Solution wireRoutingServiceMTC( std::vector<geometry_msgs::msg::PoseStamped> & target_poses);
 
   // Run forward kinematics over every waypoint of an MTC solution and return the
   // corresponding sequence of TCP poses, expressed in the planning frame.
-std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
+  std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
     const moveit_task_constructor_msgs::msg::Solution &solution,
     const std::string &target_frame);
 
   // Draw the end-effector path of an MTC solution in RViz via MoveItVisualTools.
-  void visualizeSolution(const moveit_task_constructor_msgs::msg::Solution &solution, const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
+  void visualizeSolution(const std::vector<wiring_node::msg::StagePoses> &stage_poses ,const std::string &label);
   void visualizePath( const std::vector<geometry_msgs::msg::PoseStamped> &poses ,const std::string &label);
   void visualizeConstraints(const moveit_msgs::msg::Constraints &c, const std::string &label, size_t id);
 
@@ -90,7 +88,6 @@ std::vector<wiring_node::msg::StagePoses> convertJointTrajToPoseTraj(
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
   geometry_msgs::msg::TransformStamped transformCabinetFrame;
-  planning_scene_monitor::PlanningSceneMonitorPtr psm_;
   
   std::unique_ptr<GlobalPlannerSpace::GlobalPlanner> global_planner_;
 

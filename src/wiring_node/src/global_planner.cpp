@@ -8,13 +8,33 @@
 
 using namespace GlobalPlannerSpace;
 
-GlobalPlanner::GlobalPlanner(moveit::core::RobotModelConstPtr robot_model, const std::string &tcp_link, const std::string &arm_group)
+GlobalPlanner::GlobalPlanner(const rclcpp::Node::SharedPtr &node, moveit::core::RobotModelConstPtr robot_model, const std::string &tcp_link, const std::string &arm_group)
   : robot_model_(std::move(robot_model)), tcp_link_(tcp_link), yaskawa_gp7(GlobalPlannerSpace::makeGP7()), arm_group_name(arm_group)
 {
  moveit::core::RobotState state(robot_model_);
   state.setToDefaultValues();
   state.update();
   T_tool0_tcp_ = state.getGlobalLinkTransform("tool0").inverse() * state.getGlobalLinkTransform(tcp_link_);
+
+
+  psm_ = std::make_shared<planning_scene_monitor::PlanningSceneMonitor>(node, "robot_description");
+  psm_->startSceneMonitor("/monitored_planning_scene");      // updates published by move_group
+  psm_->requestPlanningSceneState("/get_planning_scene");    // initial full copy
+  psm_->startStateMonitor();   
+
+  // Solve touching problem of adapter and base_link
+  moveit_msgs::msg::PlanningScene ps;
+  ps.is_diff = true;
+  {
+    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);
+    collision_detection::AllowedCollisionMatrix acm = locked->getAllowedCollisionMatrix();
+    acm.setEntry("adapter", "base_link", true);
+    acm.getMessage(ps.allowed_collision_matrix);
+  }
+  moveit::planning_interface::PlanningSceneInterface psi;
+  psi.applyPlanningScene(ps);
+
+
 }
 
 bool GlobalPlanner::isCollisionFree(const std::array<double, 6> &q,
@@ -82,6 +102,40 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
   return result;
 }
 
+std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
+    const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link)
+{
 
+  std::vector<geometry_msgs::msg::PoseStamped> result = ps_base_link;
+
+    planning_scene::PlanningScenePtr scene;
+  {
+    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);  
+    scene = planning_scene::PlanningScene::clone(locked);          
+  }  
+
+  for (size_t i = 0; i < ps_base_link.size(); ++i)
+  { 
+    std::vector<geometry_msgs::msg::PoseStamped> valid_poses = solveCollisionFreeOrientation(ps_base_link[i] , scene);
+
+    if (valid_poses.empty())
+    {
+      RCLCPP_WARN(logger_, "waypoint %zu: no valid tool-down orientation", i);
+      continue;   // or abort the whole route
+    }
+    
+    geometry_msgs::msg::PoseStamped first_solution = valid_poses.front();
+    result[i].pose.orientation = first_solution.pose.orientation;
+    result[i].pose.position = first_solution.pose.position;
+    // if(i == 1) visualizePath(valid_poses,"Wiring Nr x");
+  }
+ 
+  if (result.empty())  
+    {
+      RCLCPP_WARN(logger_, "No Valid Wiring Route");
+  }
+  
+  return result;
+}
 // void GlobalPlanner::createDecisionGraph();
 // void GlobalPlanner::viterbiSolver();

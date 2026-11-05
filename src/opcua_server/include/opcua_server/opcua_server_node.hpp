@@ -61,12 +61,23 @@ private:
 
   
   void addWiringServerClients();
-  bool callWireInsertionService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
+  bool callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose);
   bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
   bool callMeshToPathService(const std::string &mesh_name, std::vector<geometry_msgs::msg::PoseStamped> &return_path);
 
   void updateWireInsertionStageIDsArray();
   void updateWireRoutingStageIDsArray();
+
+
+  
+  /* --- Wiring trigger method: plans+executes, caches the Solution --- */
+  static UA_StatusCode wiringMethodCallback(UA_Server *server,
+                                                   const UA_NodeId *sessionId, void *sessionContext,
+                                                   const UA_NodeId *methodId, void *methodContext,
+                                                   const UA_NodeId *objectId, void *objectContext,
+                                                   size_t inputSize, const UA_Variant *input,
+                                                   size_t outputSize, UA_Variant *output);
+  void addWiringMethod(UA_Server *server);
 
   /* --- WireInsertion trigger method: plans+executes, caches the Solution --- */
   static UA_StatusCode wireInsertionMethodCallback(UA_Server *server,

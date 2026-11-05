@@ -53,11 +53,11 @@ bool OpcuaServer::callMeshToPathService(const std::string &mesh_name, std::vecto
   return response->success;
 }
 
-bool OpcuaServer::callWireInsertionService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses)
+bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose)
 {
 
   auto request = std::make_shared<wiring_node::srv::WireInsert::Request>();
-  request->target_pose = target_poses;
+  request->target_pose = target_pose;
 
   while (!wireInsert_client->wait_for_service(1s))
   {
@@ -152,6 +152,76 @@ void OpcuaServer::updateWireRoutingStageIDsArray()
     wireRoutingStageIDsArray.push_back(sub_traj.info.stage_id);
   }
 }
+/*******************************Wiring trigger method*******************************/
+UA_StatusCode OpcuaServer::wiringMethodCallback(
+    UA_Server *server, const UA_NodeId *, void *,
+    const UA_NodeId *, void *methodContext,
+    const UA_NodeId *, void *,
+    size_t, const UA_Variant *input,
+    size_t, UA_Variant *output)
+{
+  auto *self = static_cast<OpcuaServer *>(methodContext);
+
+  if (!UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_STRING]))
+    return UA_STATUSCODE_BADTYPEMISMATCH;
+  const auto *ua_str = static_cast<const UA_String *>(input[0].data);
+  std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);
+
+  // Long work in a worker thread; the server loop keeps running
+  std::thread([self, server, output, stl_file]() {
+    std::vector<geometry_msgs::msg::PoseStamped> path;
+    bool ok = self->callMeshToPathService(stl_file, path) &&
+              self->callWireInsertionService(path.front()) &&
+              self->callWireRoutingService(path) &&
+              self->callWireInsertionService(path.back());
+    {
+      std::lock_guard<std::mutex> lock(async_mutex_);
+      if (cancelled_ops_.erase(output))        // client gave up -> output memory is gone
+        return;
+      UA_String ret = ok ? UA_STRING_ALLOC("Update wiring StageID and Trajectory Success")
+                         : UA_STRING_ALLOC("Update wiring StageID and Trajectory Failed");
+      UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
+      UA_String_clear(&ret);
+    }
+
+    UA_Server_setAsyncCallMethodResult(server, output, UA_STATUSCODE_GOOD);   // send the response
+  }).detach();
+
+  return UA_STATUSCODE_GOODCOMPLETESASYNCHRONOUSLY;
+}
+
+void OpcuaServer::addWiringMethod(UA_Server *server)
+{
+  UA_Argument inputArgument;
+  UA_Argument_init(&inputArgument);
+  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "STL file name in the meshes folder, e.g. Route1.stl");
+  inputArgument.name = UA_STRING("StlFile");
+  inputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  inputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_Argument outputArgument;
+  UA_Argument_init(&outputArgument);
+  outputArgument.description = UA_LOCALIZEDTEXT("en-US", "A String");
+  outputArgument.name = UA_STRING("Status");
+  outputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  outputArgument.valueRank = UA_VALUERANK_SCALAR;
+
+  UA_MethodAttributes WiringAttr = UA_MethodAttributes_default;
+  WiringAttr.description = UA_LOCALIZEDTEXT("en-US", "Plan+Execute wiring process, cache StageIds and Trajectory");
+  WiringAttr.displayName = UA_LOCALIZEDTEXT("en-US", "Wiring");
+  WiringAttr.executable = true;
+  WiringAttr.userExecutable = true;
+  UA_Server_addMethodNode(server, UA_NODEID_STRING(1, "Wiring"),
+                            UA_NS0ID(OBJECTSFOLDER),
+                            UA_NS0ID(HASCOMPONENT),
+                            UA_QUALIFIEDNAME(1, "Wiring"),
+                            WiringAttr, &wiringMethodCallback,
+                            1, &inputArgument, 1, &outputArgument,     // <- 1 input now
+                            /*nodeContext=*/this, NULL);
+
+  RCLCPP_INFO(this->get_logger(), "addWiringMethod called");
+}
+
 /*******************************WireInsertion trigger method*******************************/
 UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
     UA_Server *, const UA_NodeId *, void *,
@@ -171,7 +241,7 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
 
   std::vector<geometry_msgs::msg::PoseStamped> path;
   bool ok = self->callMeshToPathService(stl_file, path) &&
-            self->callWireInsertionService(path);
+            self->callWireInsertionService(path.front());
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")
@@ -1056,6 +1126,7 @@ UA_Server *OpcuaServer::init_opcua_server()
   UA_Server *server = UA_Server_new();  
   addWireInsertionMethod(server);
   addWireInsertionStageIDsArray(server);
+  addWiringMethod(server);
   addWireRoutingMethod(server);
   addWireRoutingStageIDsArray(server);
   addGetTrajectoryPoseWireInsertionStageIDMethod(server);

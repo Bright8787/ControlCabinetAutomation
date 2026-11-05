@@ -11,8 +11,11 @@
 #include <moveit/robot_model/robot_model.h>
 #include <moveit/planning_scene_interface/planning_scene_interface.h>
 #include <moveit/planning_scene/planning_scene.h>
+#include <moveit/planning_scene_monitor/planning_scene_monitor.h>
+#include <moveit_msgs/msg/planning_scene.hpp>
 #include <rclcpp/logger.hpp>
 #include <rclcpp/logging.hpp>
+#include <rclcpp/node.hpp>
 
 namespace GlobalPlannerSpace{
     inline opw_kinematics::Parameters<double> makeGP7()
@@ -32,13 +35,15 @@ namespace GlobalPlannerSpace{
     class GlobalPlanner
     {
     public:
-      GlobalPlanner(moveit::core::RobotModelConstPtr robot_model,
+      GlobalPlanner(const rclcpp::Node::SharedPtr &node,
+                    moveit::core::RobotModelConstPtr robot_model,
                     const std::string &tcp_link, const std::string &arm_group);
                     
       std::vector<geometry_msgs::msg::PoseStamped> solveCollisionFreeOrientation(
                         const geometry_msgs::msg::PoseStamped &pose,
                         const planning_scene::PlanningSceneConstPtr &scene);
-    
+      std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link);
+                        
     private:
     
       std::string arm_group_name;
@@ -47,7 +52,8 @@ namespace GlobalPlannerSpace{
       std::string tcp_link_;
       Eigen::Isometry3d T_tool0_tcp_;                    
       opw_kinematics::Parameters<double> yaskawa_gp7;     
-    
+      planning_scene_monitor::PlanningSceneMonitorPtr psm_;
+
       bool isCollisionFree(const std::array<double, 6> &q,  const planning_scene::PlanningSceneConstPtr &scene);
     
       // void createDecisionGraph();
