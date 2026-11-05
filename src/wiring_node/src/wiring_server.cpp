@@ -233,7 +233,7 @@ void WiringServer::init()
   tf_msg.header.stamp = this->now();
   tf_msg.header.frame_id = "vorrichtung_frame";
   tf_msg.child_frame_id = "reference_frame";
-  tf_msg.transform.translation.x = 0.030;
+  tf_msg.transform.translation.x = 0.035; // Acutally Wrong Value
   tf_msg.transform.translation.y = 0.030;
   tf_msg.transform.translation.z = 0.010;
   tf_msg.transform.rotation.w = 1.0; 
@@ -661,7 +661,7 @@ void WiringServer::wireInsertionService(
     // pose_in_base_link_v[0].pose.position.z = 0.02; 
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
-  visualizePath(processed_target_pses, "Wire Insertion Path");
+  visualizePath(processed_target_pses, "WireInsertionPath");
   
   RCLCPP_INFO(this->get_logger(), "Position: x=%f, y=%f, z=%f\n"
                                   "Orientation: x=%f, y=%f, z=%f, w=%f",
@@ -675,25 +675,26 @@ void WiringServer::wireInsertionService(
               );
 
   
-  // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
-  // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
-  //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
-  // }else{
-  //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
-  // }
 
   moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses[0]);
 
-  //   // Convert back to base Frame
-  // geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
-  // std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+    // Convert back to base Frame
+  geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
 
-  // for (const auto &subPath : processed_target_pses)
-  // {
-  //   geometry_msgs::msg::PoseStamped pose_in_referece_frame;
-  //   tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
-  //   pose_in_ref_frame_v.push_back(pose_in_referece_frame);
-  // }
+  for (const auto &subPath : processed_target_pses)
+  {
+    geometry_msgs::msg::PoseStamped pose_in_referece_frame;
+    tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
+    pose_in_ref_frame_v.push_back(pose_in_referece_frame);
+  }
+
+  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
+  if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
+      RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
+  }else{
+      RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
+  }
 
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
   response->solution = solution;
@@ -872,7 +873,7 @@ void WiringServer::wireRoutingService(
   }
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = processWiringRoute(pose_in_base_link_v);
-  visualizePath(processed_target_pses, "Routing Path");
+  visualizePath(processed_target_pses, "RoutingPath");
     // transform it into base_link so MoveIt can plan to it
 
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(processed_target_pses);

@@ -33,7 +33,7 @@ bool writeJbi(const std::string &path, const std::string &job_name,  std::vector
   for (size_t i = 0; i < poses.size(); ++i)
   {
     auto &p = poses[i].pose;
-    p.position.x -= 0.005; // Global offset
+    // p.position.x -= 0.005; // Global offset
     char line[128];
     Eigen::Quaterniond q(p.orientation.w, p.orientation.x, p.orientation.y, p.orientation.z);
     Eigen::Vector3d zyx = q.toRotationMatrix().eulerAngles(2, 1, 0);   // Rz, Ry, Rx
@@ -99,7 +99,7 @@ bool writeJbiFlatten(const std::string &path, const std::string &job_name,  std:
   for (size_t i = 0; i < num_poses; ++i)
   {
     const float *p = &poses[i * 6];     // [x_mm, y_mm, z_mm, Rx_deg, Ry_deg, Rz_deg]
-    const float x_mm = (p[0] ) - 5.0f;     // Global offset (matches writeJbi's -0.005 m)
+    const float x_mm = (p[0] );     // Global offset (matches writeJbi's -0.005 m)
     const float y_mm = (p[1] );
     const float z_mm = (p[2] );
     const float rx_deg = (p[3] );
