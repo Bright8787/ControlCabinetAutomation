@@ -77,13 +77,21 @@ bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped
   auto response = future.get();
 
   {
-    std::lock_guard<std::mutex> lock_wireInsertion_solution(cache_mutex_wireInsertion_solution);
-    std::lock_guard<std::mutex> lock_wireInsertion_pose_solution(cache_mutex_wireInsertion_pose_solution);
-    wireInsertion_solution = response->solution;
-    wireInsertion_pose_solution = response->stage_pose_solution;
+    std::scoped_lock lock(cache_mutex_wirePreInsertion_pose_solution,
+                          cache_mutex_wirePostInsertion_pose_solution,
+                          cache_mutex_wirePreInsertion_solution,
+                          cache_mutex_wirePostInsertion_solution
+                          );
+    if(is_start){
+      wirePreInsertion_solution = response->solution;
+      wirePreInsertion_pose_solution = response->stage_pose_solution;
+    }else{
+      wirePostInsertion_solution = response->solution;
+      wirePostInsertion_pose_solution = response->stage_pose_solution;
+    }
   }
 
-  updateWireInsertionStageIDsArray();
+  updateWireInsertionStageIDsArray(is_start);
 
   if (!response->success)
   {
@@ -114,8 +122,9 @@ bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::P
   auto response = future.get();
 
   {
-    std::lock_guard<std::mutex> lock_wireRouting_solution(cache_mutex_wireRouting_solution);
-    std::lock_guard<std::mutex> lock_wireRouting_pose_solution(cache_mutex_wireRouting_pose_solution);
+
+    std::scoped_lock lock(cache_mutex_wireRouting_pose_solution,
+                          cache_mutex_wireRouting_solution);
 
     wireRouting_solution = response->solution;
     wireRouting_pose_solution = response->stage_pose_solution;
@@ -131,15 +140,26 @@ bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::P
   return response->success;
 }
 
-void OpcuaServer::updateWireInsertionStageIDsArray()
+void OpcuaServer::updateWireInsertionStageIDsArray(const bool is_start)
 {
-  std::lock_guard<std::mutex> lock(cache_mutex_wireInsertion_solution);
+  std::lock_guard<std::mutex> lock_pre(cache_mutex_wirePreInsertion_solution);
+  std::lock_guard<std::mutex> lock_post(cache_mutex_wirePostInsertion_solution);
+
   wireInsertionStageIDsArray.clear();
-  for (const auto &sub_traj : wireInsertion_solution.sub_trajectory)
-  {
-    RCLCPP_INFO(this->get_logger(), "stage %u: %zu points",
-                sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
-    wireInsertionStageIDsArray.push_back(sub_traj.info.stage_id);
+  if(is_start){
+    for (const auto &sub_traj : wirePreInsertion_solution.sub_trajectory)
+    {
+      RCLCPP_INFO(this->get_logger(), "Pre Insertion: stage %u: %zu points",
+      sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
+      wireInsertionStageIDsArray.push_back(sub_traj.info.stage_id);
+    }
+  }else{
+    for (const auto &sub_traj : wirePostInsertion_solution.sub_trajectory)
+    {
+      RCLCPP_INFO(this->get_logger(), "Post Insertion: stage %u: %zu points",
+      sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
+      wireInsertionStageIDsArray.push_back(sub_traj.info.stage_id);
+    }
   }
 }
 void OpcuaServer::updateWireRoutingStageIDsArray()
@@ -400,7 +420,7 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionStageIDsArray(
 {
   auto *self = static_cast<OpcuaServer *>(nodeContext);
 
-  std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_solution);
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wirePreInsertion_solution);
   UA_StatusCode retval = UA_Variant_setArrayCopy(
       &value->value,
       self->wireInsertionStageIDsArray.data(),
@@ -628,11 +648,11 @@ UA_StatusCode OpcuaServer::readCurrentWireInsertionPoseArray(
 
     auto *self = static_cast<OpcuaServer *>(nodeContext);
 
-    std::lock_guard<std::mutex> lock_wireInsertion(self->cache_mutex_wireInsertion_pose_solution);
+    std::lock_guard<std::mutex> lock(self->cache_mutex_wirePreInsertion_pose_solution);
     
     std::vector<UA_Float> flat;
     size_t total_point = 0;
-    std::vector<wiring_node::msg::StagePoses> *pose_solutions = &self->wireInsertion_pose_solution;
+    std::vector<wiring_node::msg::StagePoses> *pose_solutions = &self->wirePreInsertion_pose_solution;
 
     for (const auto &sub_pose_solution : *pose_solutions)
     {
@@ -704,9 +724,9 @@ UA_StatusCode OpcuaServer::getTrajectoryPoseWireInsertionStageIDMethodCallback(
   auto *self = static_cast<OpcuaServer *>(methodContext);
   UA_UInt32 requested_stage_id = *static_cast<UA_UInt32 *>(input[0].data);
 
-  std::lock_guard<std::mutex> lock(self->cache_mutex_wireInsertion_pose_solution);
+  std::lock_guard<std::mutex> lock(self->cache_mutex_wirePreInsertion_pose_solution);
 
-  for (const auto &sub_pose_solution : self->wireInsertion_pose_solution)
+  for (const auto &sub_pose_solution : self->wirePreInsertion_pose_solution)
   {
 
     if (sub_pose_solution.stage_id != requested_stage_id)
@@ -854,124 +874,133 @@ void OpcuaServer::addGetTrajectoryPoseWireRoutingStageIDMethod(UA_Server *server
 
   RCLCPP_INFO(this->get_logger(), "addGetTrajectoryPoseWireRoutingMethod called");
 }
-/*******************************GetTransferTrajectoryPositions(0: Wire Insertion 1: WireRouting)*******************************/
+/*******************************TransferTrajectoryPositions (pre-insertion + routing + post-insertion, no input needed)*******************************/
 /*Transfer ROS Trajectory to the PLC Controller*/
 UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     UA_Server *, const UA_NodeId *, void *,
     const UA_NodeId *, void *methodContext,
     const UA_NodeId *, void *,
-    size_t inputSize, const UA_Variant *input,
+    size_t, const UA_Variant *,
     size_t, UA_Variant *output)
 {
   auto *self = static_cast<OpcuaServer *>(methodContext);
-  printf("input type: %s, isScalar: %d\n",
-        input[0].type ? input[0].type->typeName : "null",
-        UA_Variant_isScalar(&input[0]));
 
-  // --- input check
-  if (inputSize < 1 || !UA_Variant_hasScalarType(&input[0], &UA_TYPES[UA_TYPES_INT32]))
-    return UA_STATUSCODE_BADINVALIDARGUMENT;
-  const UA_Int32 requested_transfer = *static_cast<UA_UInt32 *>(input[0].data);
-
-  constexpr size_t VALS = 6;            // 7 = xyz + quaternion; must match flattenPose
+  constexpr size_t VALS = 6;            // 6 = xyz + euler; must match flattenPose
   constexpr size_t CAPACITY = 1200;     // = PLC array length, multiple of VALS (170 poses)
-  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
 
-  // --- copy data under the lock, then release it before any network I/O
-  std::vector<UA_Float> flat;
-  std::vector<int> wire_insert_stages_array;
-  int wire_insert_total_stage = 0;
+  std::vector<int> wire_pre_insert_stages_array;
+  wire_pre_insert_stages_array.reserve(20);
+  int wire_pre_insert_total_stage = 0;
 
-  flat.reserve(CAPACITY);
-  wire_insert_stages_array.reserve(20);
+  std::vector<int> wire_routing_stages_array;
+  wire_routing_stages_array.reserve(20);
+  int wire_routing_total_stage = 0;
 
+  std::vector<int> wire_post_insert_stages_array;
+  wire_post_insert_stages_array.reserve(20);
+  int wire_post_insert_total_stage = 0;
 
-  size_t total_points = 0;
+  size_t pre_insertion_total_points = 0;
+  size_t routing_total_points = 0;
+  size_t post_insertion_total_points = 0;
+
+  std::vector<UA_Float> flat_pre_insertion;
+  std::vector<UA_Float> flat_routing;
+  std::vector<UA_Float> flat_post_insertion;
+
+  const std::string path_pre = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_PRE_INSERT.JBI";
+  const std::string path_routing = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_ROUTING.JBI";
+  const std::string path_post = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_POST_INSERT.JBI";
+
+  // Prepare data block
   {
-    std::scoped_lock lock(self->cache_mutex_wireInsertion_pose_solution,
-                          self->cache_mutex_wireRouting_pose_solution, 
-                          self->cache_mutex_wireInsertion_solution, 
-                          self->cache_mutex_wireRouting_solution);
+    std::scoped_lock lock(self->cache_mutex_wirePreInsertion_pose_solution,
+                      self->cache_mutex_wirePostInsertion_pose_solution,
+                      self->cache_mutex_wireRouting_pose_solution,
+                      self->cache_mutex_wirePreInsertion_solution,
+                      self->cache_mutex_wirePostInsertion_solution,
+                      self->cache_mutex_wireRouting_solution);
+
+    flat_pre_insertion.reserve(CAPACITY);
+    flat_routing.reserve(CAPACITY);
+    flat_post_insertion.reserve(CAPACITY);
+
+    for (const auto &stage : self->wirePreInsertion_pose_solution) {
+      if(stage.stage_id == 3) continue;
+        pre_insertion_total_points += stage.poses.size();
+      if(stage.poses.size() != 0){
+          wire_pre_insert_total_stage += 1;
+        wire_pre_insert_stages_array.push_back(stage.poses.size());
+        printf("Pre-insertion: added %zu points, total_stage %d\n", stage.poses.size(), wire_pre_insert_total_stage );
+      }
+      for (const auto &pose : stage.poses){
+            flattenPose(pose, flat_pre_insertion);
+      }
+
+      if(writeJbiFlatten(path_pre,"wirePreInsertion",flat_pre_insertion,4)){
+        printf("JBI Exported\n");
+      }else{
+        printf("JBI Failed\n");
+      }
 
 
-    switch (requested_transfer) {
-
-      case WIREINSERTION: 
-
-          // Testing only joint trajectory
-        if(writeJbiJointFlatten(path,"WIRE_INSERTION_JOINT_ROS",flat,10)){
-            printf("JBI Exported\n");
-        }else{
-            RCLCPP_WARN(self->get_logger(), "JBI Export Failed\n");
-            printf("JBI Failed\n");
-        }
-
-        for (const auto &stage : self->wireInsertion_pose_solution) {
-
-          if(stage.stage_id == 3) continue;
-            total_points += stage.poses.size();
-
-          if(stage.poses.size() != 0){
-            wire_insert_total_stage += 1;
-            wire_insert_stages_array.push_back(stage.poses.size());
-            printf("Pose Trajectory Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
-          }
-          for (const auto &pose : stage.poses){
-                flattenPose(pose, flat);        
-          }
-        }
-
-
-        break;
-
-      case WIREROUTING: 
-
-        for (const auto &stage : self->wireRouting_pose_solution) {
-
-          total_points += stage.poses.size();
-          if(stage.poses.size() != 0){
-            wire_insert_total_stage += 1;
-            wire_insert_stages_array.push_back(stage.poses.size());
-            printf("Added %zu Points and current wire_insert_total_stage %zu\n", stage.poses.size(), wire_insert_total_stage );
-          }
-
-          for (const auto &pose : stage.poses){
-                flattenPose(pose, flat);
-          }
-
-        }
-
-        if(writeJbiFlatten(path,"WIRE_INSERTION_ROS",flat,10)){
-            printf("JBI Exported\n");
-        }else{
-            RCLCPP_WARN(self->get_logger(), "JBI Export Failed\n");
-            printf("JBI Failed\n");
-        }
-
-        break;
-
-      default:            
-        return UA_STATUSCODE_BADINVALIDARGUMENT;
     }
-  } // locks released here
 
-  if (flat.size() > CAPACITY) {
-    printf("trajectory too long: %zu points, PLC holds %zu\n", total_points, CAPACITY / VALS);
-    return UA_STATUSCODE_BADOUTOFRANGE;
+    for (const auto &stage : self->wireRouting_pose_solution) {
+      routing_total_points += stage.poses.size();
+      if(stage.poses.size() != 0){
+        wire_routing_total_stage += 1;
+        wire_routing_stages_array.push_back(stage.poses.size());
+        printf("Routing: added %zu points, total_stage %d\n", stage.poses.size(), wire_routing_total_stage );
+      }
+      for (const auto &pose : stage.poses){
+            flattenPose(pose, flat_routing);
+      }
+    }
+
+    if(writeJbiFlatten(path_routing,"wireRouting",flat_routing,4)){
+        printf("JBI Exported\n");
+      }else{
+        printf("JBI Failed\n");
+    }
+
+
+    for (const auto &stage : self->wirePostInsertion_pose_solution) {
+      post_insertion_total_points += stage.poses.size();
+      if(stage.poses.size() != 0){
+        wire_post_insert_total_stage += 1;
+        wire_post_insert_stages_array.push_back(stage.poses.size());
+        printf("Post-insertion: added %zu points, total_stage %d\n", stage.poses.size(), wire_post_insert_total_stage );
+      }
+      for (const auto &pose : stage.poses){
+            flattenPose(pose, flat_post_insertion);
+      }
+    }
+
+    if(writeJbiFlatten(path_post,"wirePostInsertion",flat_post_insertion,4)){
+        printf("JBI Exported\n");
+      }else{
+        printf("JBI Failed\n");
+    }
+
+    const bool capacity_exceeded = (flat_pre_insertion.size() > CAPACITY)
+                          || (flat_routing.size() > CAPACITY)
+                          || (flat_post_insertion.size() > CAPACITY);
+
+    if (capacity_exceeded) {
+      printf("Capacity of transferable poses exceeded: pre=%zu routing=%zu post=%zu (max %zu)\n",
+             flat_pre_insertion.size(), flat_routing.size(), flat_post_insertion.size(), CAPACITY);
+      return UA_STATUSCODE_BADOUTOFRANGE;
+    }
+
+    // Fill empty spaces with 0
+    wire_pre_insert_stages_array.resize(20, 0);
+    wire_routing_stages_array.resize(20, 0);
+    wire_post_insert_stages_array.resize(20, 0);
+    flat_pre_insertion.resize(CAPACITY, 0.0f);
+    flat_routing.resize(CAPACITY, 0.0f);
+    flat_post_insertion.resize(CAPACITY, 0.0f);
   }
-  
-  wire_insert_stages_array.resize(20, 0.0);
-  flat.resize(CAPACITY, 0.0);
-
-  // --- method output: return the same array, dims consistent with its length
-  UA_StatusCode rc = UA_Variant_setArrayCopy(output, flat.data(), flat.size(),
-                                             &UA_TYPES[UA_TYPES_FLOAT]);
-  if (rc != UA_STATUSCODE_GOOD) return rc;
-  UA_UInt32 *dims = static_cast<UA_UInt32 *>(UA_Array_new(2, &UA_TYPES[UA_TYPES_UINT32]));
-  dims[0] = static_cast<UA_UInt32>(CAPACITY / VALS);
-  dims[1] = static_cast<UA_UInt32>(VALS);
-  output->arrayDimensions = dims;
-  output->arrayDimensionsSize = 2;
 
   // --- connect to PLC (always cleaned up, on every path)
   UA_Client *client = self->init_opcua_client();
@@ -979,110 +1008,119 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     return UA_STATUSCODE_BADOUTOFMEMORY;
   }
 
-  rc = UA_Client_connect(client, "opc.tcp://192.168.179.10:4840");
-
+  UA_StatusCode rc = UA_Client_connect(client, "opc.tcp://192.168.179.10:4840");
   if (rc != UA_STATUSCODE_GOOD) {
-      UA_Client_disconnect(client); 
+      UA_Client_disconnect(client);
       UA_Client_delete(client);
-    return rc; 
+    return rc;
   }
+  printf("Connection Successful \n");
 
   UA_UInt16 nsIf = 4;
   UA_String uri = UA_STRING_STATIC("http://PosTable_Transfer");
   if (UA_Client_NamespaceGetIndex(client, &uri, &nsIf) != UA_STATUSCODE_GOOD)
     printf("namespace lookup failed, using fallback ns=%u\n", nsIf);
 
-  UA_NodeId target;
-  switch (requested_transfer) {
-    case WIREINSERTION: target = UA_NODEID_NUMERIC(nsIf, 12);   break;   // verify in UAExpert
-    case WIREROUTING:   target = UA_NODEID_NUMERIC(nsIf, 1236); break;
-    default:          
-       UA_Client_disconnect(client); 
-       UA_Client_delete(client); 
-       return UA_STATUSCODE_BADINVALIDARGUMENT;
-  }
+  // TODO(verify in UAExpert): routing and post-insertion currently reuse the SAME
+  // numeric node IDs as pre-insertion below. Until these are replaced with their
+  // own distinct PLC node IDs, the three writes will overwrite each other on the
+  // real PLC and only the last one (post-insertion) will stick.
+  UA_NodeId target_pre_insertion = UA_NODEID_NUMERIC(nsIf, 12);
+  UA_NodeId target_routing       = UA_NODEID_NUMERIC(nsIf, 2460);
+  UA_NodeId target_post_insertion = UA_NODEID_NUMERIC(nsIf, 1236);  
+  
+  UA_NodeId wire_pre_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 1213);
+  UA_NodeId wire_pre_insert_stages_        = UA_NODEID_NUMERIC(nsIf, 1215);
+  UA_NodeId wire_pre_insert_total_stage_   = UA_NODEID_NUMERIC(nsIf, 1214);
 
-  printf("Connection Successful \n");
+  UA_NodeId wire_routing_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 3661);  
+  UA_NodeId wire_routing_stages_        = UA_NODEID_NUMERIC(nsIf, 3672);   
+  UA_NodeId wire_routing_total_stage_   = UA_NODEID_NUMERIC(nsIf, 3703);   
 
-  UA_NodeId wire_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 1213);   
-  UA_NodeId wire_insert_stages_ = UA_NODEID_NUMERIC(nsIf, 1215); 
-  UA_NodeId wire_insert_total_stage_ = UA_NODEID_NUMERIC(nsIf, 1214); 
+  UA_NodeId wire_post_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 2437); 
+  UA_NodeId wire_post_insert_stages_        = UA_NODEID_NUMERIC(nsIf, 2439); 
+  UA_NodeId wire_post_insert_total_stage_   = UA_NODEID_NUMERIC(nsIf, 2438); 
 
-  // --- 1) data
+  // Writes one trajectory's position array + its 3 metadata values, under the same client connection.
+  auto writeTrajectoryBlock = [&](const char *label,
+                                   const UA_NodeId &target, std::vector<UA_Float> &flat,
+                                   const UA_NodeId &size_node, size_t total_points,
+                                   const UA_NodeId &total_stage_node, int total_stage,
+                                   const UA_NodeId &stages_node, std::vector<int> &stages_array) -> UA_StatusCode
   {
     UA_Variant w;
     UA_Variant_setArray(&w, flat.data(), flat.size(), &UA_TYPES[UA_TYPES_FLOAT]);
-    rc = UA_Client_writeValueAttribute(client, target, &w);
-    if (rc != UA_STATUSCODE_GOOD) {
-      printf("write data failed: %s\n", UA_StatusCode_name(rc));
-      
-       UA_Client_disconnect(client); 
-       UA_Client_delete(client);
-      return rc;
+    UA_StatusCode rc_local = UA_Client_writeValueAttribute(client, target, &w);
+    if (rc_local != UA_STATUSCODE_GOOD) {
+      printf("%s: write data failed: %s\n", label, UA_StatusCode_name(rc_local));
+      return rc_local;
     }
-    printf("Trajectory succesfully written\n");
+    printf("%s: trajectory data successfully written\n", label);
 
-  // ---  2)  meta data
-  // ---   wire_insert_pos_opcua_size
-
-    UA_Int32 total_points_ = (UA_Int32)total_points;
-    UA_Variant vc; 
+    UA_Int32 total_points_ = static_cast<UA_Int32>(total_points);
+    UA_Variant vc;
     UA_Variant_setScalar(&vc, &total_points_, &UA_TYPES[UA_TYPES_INT32]);
-    rc = UA_Client_writeValueAttribute(client, wire_insert_pos_opcua_size_ , &vc);
-    if (rc != UA_STATUSCODE_GOOD) { 
-      printf("wire_insert_pos_opcua_size write failed: %s\n", UA_StatusCode_name(rc));
-      UA_Client_disconnect(client); 
-      UA_Client_delete(client);
-      return rc;
+    rc_local = UA_Client_writeValueAttribute(client, size_node, &vc);
+    if (rc_local != UA_STATUSCODE_GOOD) {
+      printf("%s: pos_opcua_size write failed: %s\n", label, UA_StatusCode_name(rc_local));
+      return rc_local;
     }
-    printf("wire_insert_pos_opcua_size succesfully written");
 
-
-  // ---   wire_insert_total_stage
-
-    UA_Int32 total_stage_  = (UA_Int32)wire_insert_total_stage;
-    UA_Variant_setScalar(&vc, &total_stage_ , &UA_TYPES[UA_TYPES_INT32]);
-    rc = UA_Client_writeValueAttribute(client, wire_insert_total_stage_ , &vc);
-    if (rc != UA_STATUSCODE_GOOD) { 
-      printf("wire_insert_total_stage write failed: %s\n", UA_StatusCode_name(rc));
-      UA_Client_disconnect(client); 
-      UA_Client_delete(client);
-      return rc;
+    UA_Int32 total_stage_ = static_cast<UA_Int32>(total_stage);
+    UA_Variant_setScalar(&vc, &total_stage_, &UA_TYPES[UA_TYPES_INT32]);
+    rc_local = UA_Client_writeValueAttribute(client, total_stage_node, &vc);
+    if (rc_local != UA_STATUSCODE_GOOD) {
+      printf("%s: total_stage write failed: %s\n", label, UA_StatusCode_name(rc_local));
+      return rc_local;
     }
-    printf("wire_insert_total_stage succesfully written");
 
-  // ---   wire_insert_stages_array
-
-    UA_Variant_setArray(&w, wire_insert_stages_array.data(), wire_insert_stages_array.size(), &UA_TYPES[UA_TYPES_INT32]);
-    rc = UA_Client_writeValueAttribute(client, wire_insert_stages_, &w);
-    if (rc != UA_STATUSCODE_GOOD) {
-      printf("wire_insert_stages_array write failed: %s\n", UA_StatusCode_name(rc));
-      UA_Client_disconnect(client); 
-      UA_Client_delete(client);
-      return rc;
+    UA_Variant_setArray(&w, stages_array.data(), stages_array.size(), &UA_TYPES[UA_TYPES_INT32]);
+    rc_local = UA_Client_writeValueAttribute(client, stages_node, &w);
+    if (rc_local != UA_STATUSCODE_GOOD) {
+      printf("%s: stages_array write failed: %s\n", label, UA_StatusCode_name(rc_local));
+      return rc_local;
     }
-  }
+
+    printf("%s: metadata successfully written\n", label);
+    return UA_STATUSCODE_GOOD;
+  };
+
+  rc = writeTrajectoryBlock("pre_insertion", target_pre_insertion, flat_pre_insertion,
+                             wire_pre_insert_pos_opcua_size_, pre_insertion_total_points,
+                             wire_pre_insert_total_stage_, wire_pre_insert_total_stage,
+                             wire_pre_insert_stages_, wire_pre_insert_stages_array);
+  if (rc != UA_STATUSCODE_GOOD) { UA_Client_disconnect(client); UA_Client_delete(client); return rc; }
+
+  rc = writeTrajectoryBlock("routing", target_routing, flat_routing,
+                             wire_routing_pos_opcua_size_, routing_total_points,
+                             wire_routing_total_stage_, wire_routing_total_stage,
+                             wire_routing_stages_, wire_routing_stages_array);
+  if (rc != UA_STATUSCODE_GOOD) { UA_Client_disconnect(client); UA_Client_delete(client); return rc; }
+
+  rc = writeTrajectoryBlock("post_insertion", target_post_insertion, flat_post_insertion,
+                             wire_post_insert_pos_opcua_size_, post_insertion_total_points,
+                             wire_post_insert_total_stage_, wire_post_insert_total_stage,
+                             wire_post_insert_stages_, wire_post_insert_stages_array);
+  if (rc != UA_STATUSCODE_GOOD) { UA_Client_disconnect(client); UA_Client_delete(client); return rc; }
 
   UA_Client_disconnect(client);
   UA_Client_delete(client);
+
+  UA_String ret = UA_STRING_ALLOC("Transfer Wiring Success");
+  UA_Variant_setScalarCopy(output, &ret, &UA_TYPES[UA_TYPES_STRING]);
+  UA_String_clear(&ret);
+
   return UA_STATUSCODE_GOOD;
 }
 
 void OpcuaServer::addTransferTrajectoryMethod(UA_Server *server)
 {
-  UA_Argument inputArgument;
-  UA_Argument_init(&inputArgument);
-  inputArgument.description = UA_LOCALIZEDTEXT("en-US", "Call to transfer current trajectories: \n0:WireInsertion\n1:WireRouting");
-  inputArgument.name = UA_STRING("Transfer Request:");
-  inputArgument.dataType = UA_TYPES[UA_TYPES_INT32].typeId;
-  inputArgument.valueRank = UA_VALUERANK_SCALAR;
-
   UA_Argument outputArgument;
   UA_Argument_init(&outputArgument);
   outputArgument.description = UA_LOCALIZEDTEXT("en-US", "Result");
-  outputArgument.name = UA_STRING("Transfer Result");
-  outputArgument.dataType = UA_TYPES[UA_TYPES_FLOAT].typeId;
-  outputArgument.valueRank = UA_VALUERANK_TWO_DIMENSIONS;
+  outputArgument.name = UA_STRING("Status");
+  outputArgument.dataType = UA_TYPES[UA_TYPES_STRING].typeId;
+  outputArgument.valueRank = UA_VALUERANK_SCALAR;
 
   UA_MethodAttributes attr = UA_MethodAttributes_default;
   attr.description = UA_LOCALIZEDTEXT("en-US", "TransferCurrentTrajectory");
@@ -1095,7 +1133,7 @@ void OpcuaServer::addTransferTrajectoryMethod(UA_Server *server)
                           UA_NS0ID(HASCOMPONENT),
                           UA_QUALIFIEDNAME(1, "TransferCurrentTrajectory"),
                           attr, &transferTrajectoryMethodCallback,
-                          1, &inputArgument, 1, &outputArgument,
+                          0, NULL, 1, &outputArgument,
                           /*nodeContext=*/this, NULL);
 
   RCLCPP_INFO(this->get_logger(), "addTransferCurrentWiringTrajectory called");

@@ -36,19 +36,26 @@ public:
 
 private:
   /* Cached results of the last successful plans, read by the OPC UA query methods below */
-  std::mutex cache_mutex_wireInsertion_solution;
+  std::mutex cache_mutex_wirePreInsertion_solution;
+  std::mutex cache_mutex_wirePostInsertion_solution;
   std::mutex cache_mutex_wireRouting_solution;
-  std::mutex cache_mutex_wireInsertion_pose_solution;
+
+  std::mutex cache_mutex_wirePreInsertion_pose_solution;
+  std::mutex cache_mutex_wirePostInsertion_pose_solution;
   std::mutex cache_mutex_wireRouting_pose_solution;
-    // opcua_server_node.hpp
-    static inline std::mutex async_mutex_;
-    static void onAsyncCancelled(UA_Server *server, const void *out);
-    static inline std::set<const void *> cancelled_ops_;
+
+  // opcua_server_node.hpp
+  static inline std::mutex async_mutex_;
+  static void onAsyncCancelled(UA_Server *server, const void *out);
+  static inline std::set<const void *> cancelled_ops_;
 
 
-  std::vector<wiring_node::msg::StagePoses>  wireInsertion_pose_solution;
+  std::vector<wiring_node::msg::StagePoses>  wirePreInsertion_pose_solution;
+  std::vector<wiring_node::msg::StagePoses>  wirePostInsertion_pose_solution;
   std::vector<wiring_node::msg::StagePoses>  wireRouting_pose_solution;
-  moveit_task_constructor_msgs::msg::Solution wireInsertion_solution;
+
+  moveit_task_constructor_msgs::msg::Solution wirePreInsertion_solution;
+  moveit_task_constructor_msgs::msg::Solution wirePostInsertion_solution;
   moveit_task_constructor_msgs::msg::Solution wireRouting_solution;
 
   std::vector<UA_UInt32> wireInsertionStageIDsArray;
@@ -65,7 +72,7 @@ private:
   bool callWireRoutingService(const std::vector<geometry_msgs::msg::PoseStamped> &target_poses);
   bool callMeshToPathService(const std::string &mesh_name, std::vector<geometry_msgs::msg::PoseStamped> &return_path);
 
-  void updateWireInsertionStageIDsArray();
+  void updateWireInsertionStageIDsArray(const bool is_start);
   void updateWireRoutingStageIDsArray();
 
 

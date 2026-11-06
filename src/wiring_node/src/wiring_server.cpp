@@ -649,7 +649,7 @@ void WiringServer::wireInsertionService(
   pose_in_base_link_input.pose.orientation.y = 1;
   pose_in_base_link_input.pose.orientation.z = 0;
   pose_in_base_link_input.pose.orientation.w = 0;
-  pose_in_base_link_input.pose.position.z += 0.025; 
+  pose_in_base_link_input.pose.position.z += 0.005; 
   tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
   pose_in_base_link_v.push_back(pose_in_base_link);
 
@@ -693,12 +693,12 @@ void WiringServer::wireInsertionService(
     pose_in_ref_frame_v.push_back(pose_in_referece_frame);
   }
 
-  const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
-  if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
-      RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
-  }else{
-      RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
-  }
+  // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
+  // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
+  //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
+  // }else{
+  //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
+  // }
 
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
 
@@ -793,16 +793,17 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         task.add(std::move(stage));
       }
       
-      // Stage 3: Approach the terminal block
-      {
-        auto stage = std::make_unique<mtc::stages::MoveTo>("approach", cartesian_planner);
-        stage->setGroup(arm_group_name);
-        geometry_msgs::msg::PoseStamped approach_pose = target_pose[0];
-        stage->setIKFrame(tcp);                              // converts the string correctly
-        stage->setGoal(approach_pose);
-        stage->setTimeout(60.0);
-        task.add(std::move(stage));
-      }
+    }
+    // Stage 3: Approach the terminal block
+    {
+      auto stage = std::make_unique<mtc::stages::MoveTo>("approach", cartesian_planner);
+      stage->setGroup(arm_group_name);
+      target_pose[0].pose.position.z += 0.01;
+      geometry_msgs::msg::PoseStamped approach_pose = target_pose[0];
+      stage->setIKFrame(tcp);                              // converts the string correctly
+      stage->setGoal(approach_pose);
+      stage->setTimeout(60.0);
+      task.add(std::move(stage));
     }
 
     // 4) Insertion block
@@ -816,7 +817,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setIKFrame(tcp);                              // converts the string correctly
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
-        dir.vector.z = -0.02;
+        dir.vector.z = -0.01;
         stage->setTimeout(60.0);
         stage->setDirection(dir);
         insert->insert(std::move(stage));
@@ -828,7 +829,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setIKFrame(tcp);                              // converts the string correctly
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
-        dir.vector.z = 0.02;
+        dir.vector.z = 0.01;
         stage->setDirection(dir);
         stage->setTimeout(60.0);
         insert->insert(std::move(stage));
@@ -836,6 +837,18 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
       task.add(std::move(insert));
     }
 
+    if(!is_start){
+      // retrieve the to the start plane
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("retrieve", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped retrieve_pose = target_pose[1];
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(retrieve_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
+    }
     // Plan — solutions are sent to RViz automatically for preview
     try
     {
@@ -885,15 +898,18 @@ void WiringServer::wireRoutingService(
     pose_in_base_link.pose.orientation.y = 1;
     pose_in_base_link.pose.orientation.z = 0;
     pose_in_base_link.pose.orientation.w = 0;
-    // Offset for 40 mm
-    pose_in_base_link.pose.position.z += 0.025; 
+
+    if (&subPath == &request->target_pose.back()){
+      pose_in_base_link.pose.position.z += 0.005; 
+    }else{
+      pose_in_base_link.pose.position.z += 0.025; 
+    }
     pose_in_base_link_v.push_back(pose_in_base_link);
   }
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
   visualizePath(processed_target_pses, "RoutingPath");
     // transform it into base_link so MoveIt can plan to it
-
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(processed_target_pses);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
 
