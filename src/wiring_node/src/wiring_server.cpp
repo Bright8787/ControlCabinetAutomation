@@ -79,7 +79,7 @@ void WiringServer::findTCPPoseFromFlange(){
     RCLCPP_INFO(this->get_logger(), "TCP to Flange Position: x: %f y: %f z: %f\nOrientation: Rx: %f Ry: %f Rz: %f\n", 
                                               transformStamped_.transform.translation.x, transformStamped_.transform.translation.y, transformStamped_.transform.translation.z, Rx, Ry, Rz );
 
-    transformStamped_ = transformFrameXToFrameY("link_1_s","reference_frame");
+    transformStamped_ = transformFrameXToFrameY("base_link","reference_frame");
     tf2::Quaternion q_world(transformStamped_.transform.rotation.x, transformStamped_.transform.rotation.y,
                       transformStamped_.transform.rotation.z, transformStamped_.transform.rotation.w);
 
@@ -229,7 +229,7 @@ void WiringServer::init()
   tf_msg.header.stamp = this->now();
   tf_msg.header.frame_id = "vorrichtung_frame";
   tf_msg.child_frame_id = "reference_frame";
-  tf_msg.transform.translation.x = 0.035; // Acutally Wrong Value
+  tf_msg.transform.translation.x = 0.030; // Acutally Wrong Value
   tf_msg.transform.translation.y = 0.030;
   tf_msg.transform.translation.z = 0.010;
   tf_msg.transform.rotation.w = 1.0; 
@@ -822,14 +822,14 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setDirection(dir);
         insert->insert(std::move(stage));
       }
-      // 4b) Blindly insert the wire with offset of vector.z
+      // 4b) Rise Up
       {
         auto stage = std::make_unique<mtc::stages::MoveRelative>("retrieve", cartesian_planner);
         stage->setGroup(arm_group_name);
         stage->setIKFrame(tcp);                              // converts the string correctly
         geometry_msgs::msg::Vector3Stamped dir;
         dir.header.frame_id = "base_link";
-        dir.vector.z = 0.01;
+        dir.vector.z = 0.03;
         stage->setDirection(dir);
         stage->setTimeout(60.0);
         insert->insert(std::move(stage));
@@ -959,7 +959,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
   // Stage 3: Move along sub paths
-  for (size_t i = 2; i < target_poses.size(); i++) // Skip Both insertion Points
+  for (size_t i = 2; i < target_poses.size()-1; i++) // Skip Both insertion Points
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
     stage->setGroup(arm_group_name);
