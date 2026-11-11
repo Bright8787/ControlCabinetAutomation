@@ -53,7 +53,7 @@ bool OpcuaServer::callMeshToPathService(const std::string &mesh_name, std::vecto
   return response->success;
 }
 
-bool OpcuaServer::callWireInsertionService(const geometry_msgs::msg::PoseStamped &target_pose, const bool is_start)
+bool OpcuaServer::callWireInsertionService(const std::vector<geometry_msgs::msg::PoseStamped> &target_pose, const bool is_start)
 {
 
   auto request = std::make_shared<wiring_node::srv::WireInsert::Request>();
@@ -192,9 +192,9 @@ UA_StatusCode OpcuaServer::wiringMethodCallback(
   std::thread([self, server, output, stl_file]() {
     std::vector<geometry_msgs::msg::PoseStamped> path;
     bool ok = self->callMeshToPathService(stl_file, path) &&
-              self->callWireInsertionService(path.front(), true) &&
+              self->callWireInsertionService(path, true) &&
               self->callWireRoutingService(path) &&
-              self->callWireInsertionService(path.back(), false);
+              self->callWireInsertionService(path, false);
     {
       std::lock_guard<std::mutex> lock(async_mutex_);
       if (cancelled_ops_.erase(output))        // client gave up -> output memory is gone
@@ -262,7 +262,7 @@ UA_StatusCode OpcuaServer::wireInsertionMethodCallback(
 
   std::vector<geometry_msgs::msg::PoseStamped> path;
   bool ok = self->callMeshToPathService(stl_file, path) &&
-            self->callWireInsertionService(path.front(), true);
+            self->callWireInsertionService(path, true);
 
   UA_String ret = ok
                       ? UA_STRING_ALLOC("Update wireInsertion StageID and Trajectory Success")

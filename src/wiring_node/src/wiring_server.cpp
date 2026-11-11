@@ -640,30 +640,47 @@ void WiringServer::wireInsertionService(
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_cabinet_frame_request = request->target_pose;
+
+  for (int i = 0; i < 3 ; i++) // Insert Pose + 2 Transition Poses
+  {
+    geometry_msgs::msg::PoseStamped pose_in_base_link;
+    tf2::doTransform(pose_in_cabinet_frame_request[i], pose_in_base_link, transformCabinetFrame);
+    // Force TCP Heads down
+    pose_in_base_link.pose.orientation.x = 0;
+    pose_in_base_link.pose.orientation.y = 1;
+    pose_in_base_link.pose.orientation.z = 0;
+    pose_in_base_link.pose.orientation.w = 0;
+
+    if (i == 0){ // actual insertion pose vs. the 2 transition poses
+      pose_in_base_link.pose.position.z += 0.005;
+    }else{
+      pose_in_base_link.pose.position.z += 0.025;
+    }
+    pose_in_base_link_v.push_back(pose_in_base_link);
+  }
   
-  geometry_msgs::msg::PoseStamped pose_in_base_link;
-  geometry_msgs::msg::PoseStamped pose_in_base_link_input = request->target_pose;
+  // geometry_msgs::msg::PoseStamped pose_in_base_link;
+  // geometry_msgs::msg::PoseStamped pose_in_base_link_input = request->target_pose;
 
-  // Force TCP Heads down
-  pose_in_base_link_input.pose.orientation.x = 0;
-  pose_in_base_link_input.pose.orientation.y = 1;
-  pose_in_base_link_input.pose.orientation.z = 0;
-  pose_in_base_link_input.pose.orientation.w = 0;
-  pose_in_base_link_input.pose.position.z += 0.005; 
-  tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
-  pose_in_base_link_v.push_back(pose_in_base_link);
+  // // Force TCP Heads down
+  // pose_in_base_link_input.pose.orientation.x = 0;
+  // pose_in_base_link_input.pose.orientation.y = 1;
+  // pose_in_base_link_input.pose.orientation.z = 0;
+  // pose_in_base_link_input.pose.orientation.w = 0;
+  // pose_in_base_link_input.pose.position.z += 0.005; 
+  // tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
 
-  // Insertion done point
+  // pose_in_base_link_v.push_back(pose_in_base_link); 
+
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
-
   auto tf = transformFrameXToFrameY("base_link", "start_frame");
   double z_start = tf.transform.translation.z;   // metres
-
   // Add start point  same orientation as the collision free pose
   geometry_msgs::msg::PoseStamped start_pose = processed_target_pses.front();
   start_pose.pose.position.z = z_start; 
+  processed_target_pses.insert(processed_target_pses.begin(), start_pose); // .back() is the start pose
 
-  processed_target_pses.push_back(start_pose);
 
   visualizePath(processed_target_pses, "WireInsertionPath");
   
@@ -786,7 +803,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
       {
         auto stage = std::make_unique<mtc::stages::MoveTo>("start position", pipeline_planner);
         stage->setGroup(arm_group_name);
-        geometry_msgs::msg::PoseStamped approach_pose = target_pose[1]; // start pose
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[0]; // start pose
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(approach_pose);
         stage->setTimeout(60.0);
@@ -798,8 +815,8 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     {
       auto stage = std::make_unique<mtc::stages::MoveTo>("approach", cartesian_planner);
       stage->setGroup(arm_group_name);
-      target_pose[0].pose.position.z += 0.01;
-      geometry_msgs::msg::PoseStamped approach_pose = target_pose[0];
+      target_pose[1].pose.position.z += 0.01; // Insertion pose
+      geometry_msgs::msg::PoseStamped approach_pose = target_pose[1];
       stage->setIKFrame(tcp);                              // converts the string correctly
       stage->setGoal(approach_pose);
       stage->setTimeout(60.0);
@@ -837,14 +854,37 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
       task.add(std::move(insert));
     }
 
+
     if(!is_start){
       // retrieve the to the start plane
       {
         auto stage = std::make_unique<mtc::stages::MoveTo>("retrieve", cartesian_planner);
         stage->setGroup(arm_group_name);
-        geometry_msgs::msg::PoseStamped retrieve_pose = target_pose[1];
+        geometry_msgs::msg::PoseStamped retrieve_pose = target_pose[0];
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(retrieve_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
+    }
+    else{
+      //Transition to the canal
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("transition terminal", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[2]; // transition pose above terminal
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(approach_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
+
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("transition wire duct", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[3]; // transition pose above canal
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(approach_pose);
         stage->setTimeout(60.0);
         task.add(std::move(stage));
       }
@@ -863,7 +903,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
     }
 
   // 3. Plan
-  if (!task.plan(4))
+  if (!task.plan(2))
   {
     RCLCPP_ERROR(this->get_logger(), "MTC planning failed");
     return moveit_task_constructor_msgs::msg::Solution();
