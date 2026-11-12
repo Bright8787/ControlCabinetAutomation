@@ -639,48 +639,67 @@ void WiringServer::wireInsertionService(
 {
   RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_cabinet_frame_request = request->target_pose;
+  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
+  geometry_msgs::msg::PoseStamped pose_in_base_link;
 
-  for (int i = 0; i < 3 ; i++) // Insert Pose + 2 Transition Poses
-  {
-    geometry_msgs::msg::PoseStamped pose_in_base_link;
-    tf2::doTransform(pose_in_cabinet_frame_request[i], pose_in_base_link, transformCabinetFrame);
-    // Force TCP Heads down
+
+
+  if(request->is_start){
+
+    for (int i = 0; i < 3 ; i++) // Insert Pose * 2 + 1 Slit pose (first curve) 
+    {
+      tf2::doTransform(pose_in_cabinet_frame_request[i], pose_in_base_link, transformCabinetFrame);
+      // Force TCP Heads down
+      pose_in_base_link.pose.orientation.x = 0;
+      pose_in_base_link.pose.orientation.y = 1;
+      pose_in_base_link.pose.orientation.z = 0;
+      pose_in_base_link.pose.orientation.w = 0;
+      
+      if (i == 0){ // actual insertion pose vs. the 2 transition poses
+        pose_in_base_link.pose.position.z += 0.005;
+      }else{
+        pose_in_base_link.pose.position.z += 0.03;
+      }
+      pose_in_base_link_v.push_back(pose_in_base_link);
+    }
+
+      // Add extend Slit pose 
+    geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v.back();
+    double offset = 0.015;
+    Eigen::Vector3d p1(pose_in_base_link_v[1].pose.position.x, pose_in_base_link_v[1].pose.position.y, pose_in_base_link_v[1].pose.position.z);
+    Eigen::Vector3d p2(pose_in_base_link_v[2].pose.position.x, pose_in_base_link_v[2].pose.position.y, pose_in_base_link_v[2].pose.position.z);
+    Eigen::Vector3d direction = (p2 - p1).normalized();
+    Eigen::Vector3d target_pos = p2 + direction * offset; 
+    slit_pose.pose.position.x = target_pos.x();
+    slit_pose.pose.position.y = target_pos.y();
+    slit_pose.pose.position.z = target_pos.z();
+    pose_in_base_link_v.push_back(slit_pose); 
+
+    geometry_msgs::msg::PoseStamped slit_insert_pose = slit_pose;
+    slit_insert_pose.pose.position.z -= 0.01;
+    pose_in_base_link_v.push_back(slit_insert_pose); 
+  }
+
+  else{
+
+    tf2::doTransform(pose_in_cabinet_frame_request.back(), pose_in_base_link, transformCabinetFrame);
     pose_in_base_link.pose.orientation.x = 0;
     pose_in_base_link.pose.orientation.y = 1;
     pose_in_base_link.pose.orientation.z = 0;
     pose_in_base_link.pose.orientation.w = 0;
-
-    if (i == 0){ // actual insertion pose vs. the 2 transition poses
-      pose_in_base_link.pose.position.z += 0.005;
-    }else{
-      pose_in_base_link.pose.position.z += 0.025;
-    }
+    pose_in_base_link.pose.position.z += 0.005;
     pose_in_base_link_v.push_back(pose_in_base_link);
+
   }
-  
-  // geometry_msgs::msg::PoseStamped pose_in_base_link;
-  // geometry_msgs::msg::PoseStamped pose_in_base_link_input = request->target_pose;
-
-  // // Force TCP Heads down
-  // pose_in_base_link_input.pose.orientation.x = 0;
-  // pose_in_base_link_input.pose.orientation.y = 1;
-  // pose_in_base_link_input.pose.orientation.z = 0;
-  // pose_in_base_link_input.pose.orientation.w = 0;
-  // pose_in_base_link_input.pose.position.z += 0.005; 
-  // tf2::doTransform(pose_in_base_link_input, pose_in_base_link, transformCabinetFrame);
-
-  // pose_in_base_link_v.push_back(pose_in_base_link); 
-
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
+
   auto tf = transformFrameXToFrameY("base_link", "start_frame");
   double z_start = tf.transform.translation.z;   // metres
-  // Add start point  same orientation as the collision free pose
-  geometry_msgs::msg::PoseStamped start_pose = processed_target_pses.front();
+  // Add start point  for both pre and post insertion same orientation as the collision free pose
+  geometry_msgs::msg::PoseStamped start_pose = request->is_start ? processed_target_pses.front() : processed_target_pses.back();
   start_pose.pose.position.z = z_start; 
-  processed_target_pses.insert(processed_target_pses.begin(), start_pose); // .back() is the start pose
-
+  processed_target_pses.insert(processed_target_pses.begin(), start_pose); 
 
   visualizePath(processed_target_pses, "WireInsertionPath");
   
@@ -787,6 +806,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
   task.setProperty("group", arm_group_name);
   task.setProperty("ik_frame", tcp);
 
+
 // Disable warnings for this line, as it's a variable that's set but not used
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
@@ -854,7 +874,6 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
       task.add(std::move(insert));
     }
 
-
     if(!is_start){
       // retrieve the to the start plane
       {
@@ -868,6 +887,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
       }
     }
     else{
+
       //Transition to the canal
       {
         auto stage = std::make_unique<mtc::stages::MoveTo>("transition terminal", cartesian_planner);
@@ -883,6 +903,24 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         auto stage = std::make_unique<mtc::stages::MoveTo>("transition wire duct", cartesian_planner);
         stage->setGroup(arm_group_name);
         geometry_msgs::msg::PoseStamped approach_pose = target_pose[3]; // transition pose above canal
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(approach_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
+      // {
+      //   auto stage = std::make_unique<mtc::stages::MoveTo>("Put in slit", cartesian_planner);
+      //   stage->setGroup(arm_group_name);
+      //   geometry_msgs::msg::PoseStamped approach_pose = target_pose[4]; // transition pose above canal
+      //   stage->setIKFrame(tcp);                              // converts the string correctly
+      //   stage->setGoal(approach_pose);
+      //   stage->setTimeout(60.0);
+      //   task.add(std::move(stage));
+      // }
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("Insert in slit", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[5]; // transition pose above canal
         stage->setIKFrame(tcp);                              // converts the string correctly
         stage->setGoal(approach_pose);
         stage->setTimeout(60.0);
@@ -999,7 +1037,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
   // Stage 3: Move along sub paths
-  for (size_t i = 2; i < target_poses.size()-1; i++) // Skip Both insertion Points
+  for (size_t i = 4; i < target_poses.size()-1; i++) // Skip Both insertion Points
   {
     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
     stage->setGroup(arm_group_name);
