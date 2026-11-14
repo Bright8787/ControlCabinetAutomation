@@ -6,7 +6,6 @@
 <xacro:include filename="$(find gripper_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.trans" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.gazebo" />
-<link name="${prefix}base_link"/>
 
 <link name="${prefix}tool_changer">
   <inertial>

@@ -113,21 +113,35 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
     planning_scene_monitor::LockedPlanningSceneRO locked(psm_);  
     scene = planning_scene::PlanningScene::clone(locked);          
   }  
+  
+  Eigen::Quaterniond prev_orientation;
+  bool have_prev = false;
+
 
   for (size_t i = 0; i < ps_base_link.size(); ++i)
-  { 
-    std::vector<geometry_msgs::msg::PoseStamped> valid_poses = solveCollisionFreeOrientation(ps_base_link[i] , scene);
-
-    if (valid_poses.empty())
-    {
+  {
+    std::vector<geometry_msgs::msg::PoseStamped> valid_poses = solveCollisionFreeOrientation(ps_base_link[i], scene);
+    if (valid_poses.empty()) {
       RCLCPP_WARN(logger_, "waypoint %zu: no valid tool-down orientation", i);
-      continue;   // or abort the whole route
+      continue;
     }
-    
-    geometry_msgs::msg::PoseStamped first_solution = valid_poses.front();
-    result[i].pose.orientation = first_solution.pose.orientation;
-    result[i].pose.position = first_solution.pose.position;
-    // if(i == 1) visualizePath(valid_poses,"Wiring Nr x");
+
+    geometry_msgs::msg::PoseStamped chosen = valid_poses.front();
+    if (have_prev) {
+      double best_dist = std::numeric_limits<double>::infinity();
+      for (const auto &candidate : valid_poses) {
+        Eigen::Quaterniond q;
+        tf2::fromMsg(candidate.pose.orientation, q);
+        double dist = prev_orientation.angularDistance(q);
+        if (dist < best_dist) { best_dist = dist; chosen = candidate; }
+      }
+    }
+
+    tf2::fromMsg(chosen.pose.orientation, prev_orientation);
+    have_prev = true;
+
+    result[i].pose.orientation = chosen.pose.orientation;
+    result[i].pose.position = chosen.pose.position;
   }
  
   if (result.empty())  

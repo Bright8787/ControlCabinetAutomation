@@ -659,7 +659,7 @@ void WiringServer::wireInsertionService(
       if (i == 0){ // actual insertion pose vs. the 2 transition poses
         pose_in_base_link.pose.position.z += 0.005;
       }else{
-        pose_in_base_link.pose.position.z += 0.03;
+        pose_in_base_link.pose.position.z += 0.035;
       }
       pose_in_base_link_v.push_back(pose_in_base_link);
     }
@@ -677,7 +677,7 @@ void WiringServer::wireInsertionService(
     pose_in_base_link_v.push_back(slit_pose); 
 
     geometry_msgs::msg::PoseStamped slit_insert_pose = slit_pose;
-    slit_insert_pose.pose.position.z -= 0.01;
+    slit_insert_pose.pose.position.z -= 0.015;
     pose_in_base_link_v.push_back(slit_insert_pose); 
   }
 
@@ -926,6 +926,18 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireInsertionMTC(
         stage->setTimeout(60.0);
         task.add(std::move(stage));
       }
+
+            {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("Retract Insert in slit", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        geometry_msgs::msg::PoseStamped approach_pose = target_pose[5]; // transition pose above canal
+        approach_pose.pose.position.z += 0.01;
+        stage->setIKFrame(tcp);                              // converts the string correctly
+        stage->setGoal(approach_pose);
+        stage->setTimeout(60.0);
+        task.add(std::move(stage));
+      }
+
     }
     // Plan — solutions are sent to RViz automatically for preview
     try
