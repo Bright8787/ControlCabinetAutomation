@@ -35,14 +35,14 @@
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="Gripper_Left_v5">
+<gazebo reference="gripper_left">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="Gripper_Right_v5">
+<gazebo reference="gripper_right">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
