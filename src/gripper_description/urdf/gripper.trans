@@ -1,23 +1,23 @@
 <?xml version="1.0" ?>
 <robot name="gripper" xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
-<transmission name="${prefix}Slider_32_tran">
+<transmission name="${prefix}Slider 62_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Slider_32">
+  <joint name="Slider 62">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Slider_32_actr">
+  <actuator name="Slider 62_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="${prefix}Slider_33_tran">
+<transmission name="${prefix}Slider 63_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Slider_33">
+  <joint name="Slider 63">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Slider_33_actr">
+  <actuator name="Slider 63_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
