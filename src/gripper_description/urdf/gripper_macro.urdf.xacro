@@ -6,7 +6,6 @@
 <xacro:include filename="$(find gripper_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.trans" />
 <xacro:include filename="$(find gripper_description)/urdf/gripper.gazebo" />
-<link name="${prefix}base_link"/>
 
 <link name="${prefix}tool_changer">
   <inertial>
@@ -71,7 +70,7 @@
   </collision>
 </link>
 
-<link name="${prefix}gripper_left">
+<link name="${prefix}gripper_tcp_left">
   <inertial>
     <origin xyz="0.02500000000000151 -0.008920229439962644 0.009380022533380744" rpy="0 0 0"/>
     <mass value="0.10183201943938075"/>
@@ -80,19 +79,19 @@
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://gripper_description/meshes/gripper_left.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_left.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="gripper_silver"/>
   </visual>
   <collision>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://gripper_description/meshes/gripper_left.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_left.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
 
-<link name="${prefix}gripper_right">
+<link name="${prefix}gripper_tcp_right">
   <inertial>
     <origin xyz="-0.015369815850139648 -0.008920229439962173 0.009380022533380744" rpy="0 0 0"/>
     <mass value="0.050916009719690375"/>
@@ -101,14 +100,14 @@
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://gripper_description/meshes/gripper_right.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_right.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="gripper_silver"/>
   </visual>
   <collision>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://gripper_description/meshes/gripper_right.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://gripper_description/meshes/gripper_tcp_right.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -176,11 +175,6 @@
   </collision>
 </link>
 
-<joint name="${prefix}Rigid 26" type="fixed">
-  <origin xyz="0.0 0.0 -0.003" rpy="0 0 0"/>
-  <parent link="${prefix}base_link"/>
-  <child link="${prefix}tool_changer"/>
-</joint>
 
 <joint name="${prefix}Rigid 57" type="fixed">
   <origin xyz="-0.01 -0.006 -0.0011" rpy="0 0 0"/>
@@ -197,16 +191,16 @@
 <joint name="${prefix}Rigid 59" type="fixed">
   <origin xyz="-0.005 -0.0498 -0.004" rpy="0 0 0"/>
   <parent link="${prefix}gripper_finger_left"/>
-  <child link="${prefix}gripper_left"/>
+  <child link="${prefix}gripper_tcp_left"/>
 </joint>
 
 <joint name="${prefix}Rigid 60" type="fixed">
   <origin xyz="0.005 -0.0618 -0.004" rpy="0 0 0"/>
   <parent link="${prefix}gripper_finger_right"/>
-  <child link="${prefix}gripper_right"/>
+  <child link="${prefix}gripper_tcp_right"/>
 </joint>
 
-<joint name="${prefix}Slider 62" type="prismatic">
+<joint name="${prefix}Slider_32" type="prismatic">
   <origin xyz="0.01 -0.019 0.0803" rpy="0 0 0"/>
   <parent link="${prefix}gripper_body"/>
   <child link="${prefix}gripper_slider_right"/>
@@ -214,7 +208,7 @@
   <limit upper="0.005" lower="0.0" effort="100" velocity="100"/>
 </joint>
 
-<joint name="${prefix}Slider 63" type="prismatic">
+<joint name="${prefix}Slider_33" type="prismatic">
   <origin xyz="-0.01 -0.019 0.0803" rpy="0 0 0"/>
   <parent link="${prefix}gripper_body"/>
   <child link="${prefix}gripper_slider_left"/>
