@@ -1143,10 +1143,10 @@ void OpcuaServer::addTransferTrajectoryMethod(UA_Server *server)
 UA_Server *OpcuaServer::init_opcua_server()
 {
   UA_Server *server = UA_Server_new();  
-  addWireInsertionMethod(server);
+  // addWireInsertionMethod(server);
   addWireInsertionStageIDsArray(server);
   addWiringMethod(server);
-  addWireRoutingMethod(server);
+  // addWireRoutingMethod(server);
   addWireRoutingStageIDsArray(server);
   addGetTrajectoryPoseWireInsertionStageIDMethod(server);
   addGetTrajectoryPoseWireRoutingStageIDMethod(server);
