@@ -125,7 +125,7 @@ void WiringServer::init()
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
   cartesian_planner->setStepSize(0.001);
-  cartesian_planner->setMinFraction(1);
+  cartesian_planner->setMinFraction(0.98);
   cartesian_planner->setTimeout(5.0);   
 
   base_link_frame_id = move_group_interface->getPlanningFrame();
@@ -694,8 +694,6 @@ void WiringServer::wireInsertionService(
           }
           slit_pose.pose.position.z -= 0.001;
           pose_in_base_link_v.push_back(slit_pose);
-        }else if(i == 5){
-          continue; 
         }
         else{
           pose_in_base_link.pose.position.z += 0.025;
@@ -1133,9 +1131,6 @@ void WiringServer::wireRoutingService(
           }
           slit_pose.pose.position.z -= 0.001;
           pose_in_base_link_v.push_back(slit_pose);
-          
-        }else if(i == 5){
-          continue; 
         }else{
           pose_in_base_link.pose.position.z += 0.025;
           pose_in_base_link_v.push_back(pose_in_base_link);
@@ -1214,15 +1209,66 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current state");
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
+
+  // {
+  //   auto stage = std::make_unique<mtc::stages::MoveTo>("rotate in place", cartesian_planner);
+  //   stage->setGroup(arm_group_name);
+  //   stage->setIKFrame(tcp);
+
+  //   geometry_msgs::msg::PoseStamped rotate_pose = move_group_interface->getCurrentPose(tcp);  // same position as right now
+  //   rotate_pose.pose.orientation.x = target_poses[6].pose.orientation.x;
+  //   rotate_pose.pose.orientation.y = target_poses[6].pose.orientation.y;
+  //   rotate_pose.pose.orientation.z = target_poses[6].pose.orientation.z;
+  //   rotate_pose.pose.orientation.w = target_poses[6].pose.orientation.w;
+
+  //   stage->setGoal(rotate_pose);
+  //   stage->setTimeout(60.0);
+  //   task.add(std::move(stage));
+  // }
+
   // Stage 3: Move along sub paths
-  for (size_t i = 4; i < target_poses.size() - 3; i++) // Skip Both insertion Points Start and End 
+  constexpr double kMaxOrientationJumpRad = 20.0 * M_PI / 180.0;   // above this, split translate from rotate
+  for (size_t i = 6; i < target_poses.size() - 3; i++) // Skip Both insertion Points Start and End
   {
-    auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
-    stage->setGroup(arm_group_name);
-    stage->setIKFrame(tcp);
-    stage->setTimeout(60.0);
-    stage->setGoal(target_poses[i]);
-    task.add(std::move(stage));
+    Eigen::Quaterniond q_prev, q_next;
+    tf2::fromMsg(target_poses[i - 1].pose.orientation, q_prev);
+    tf2::fromMsg(target_poses[i].pose.orientation, q_next);
+    const double orientation_gap = q_prev.angularDistance(q_next);
+
+    if (orientation_gap > kMaxOrientationJumpRad)
+    {
+      // large reorientation (e.g. a corner): translate first while keeping the
+      // OLD orientation, then rotate in place at the new position - never combine
+      // a big rotation with translation in a single Cartesian hop
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_translate", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        stage->setIKFrame(tcp);
+        stage->setTimeout(60.0);
+
+        geometry_msgs::msg::PoseStamped translate_pose = target_poses[i];
+        translate_pose.pose.orientation = target_poses[i - 1].pose.orientation;   // keep old heading
+        stage->setGoal(translate_pose);
+        task.add(std::move(stage));
+      }
+      {
+        auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_rotate", cartesian_planner);
+        stage->setGroup(arm_group_name);
+        stage->setIKFrame(tcp);
+        stage->setTimeout(60.0);
+        stage->setGoal(target_poses[i]);   // same position, new orientation
+        task.add(std::move(stage));
+      }
+    }
+    else
+    {
+      auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
+      stage->setGroup(arm_group_name);
+      stage->setIKFrame(tcp);
+      stage->setTimeout(60.0);
+      stage->setGoal(target_poses[i]);
+      task.add(std::move(stage));
+    }
   }
   try
   {

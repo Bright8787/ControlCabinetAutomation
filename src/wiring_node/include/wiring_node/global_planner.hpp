@@ -44,7 +44,11 @@ namespace GlobalPlannerSpace{
                         const planning_scene::PlanningSceneConstPtr &scene);
       std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point);
       std::vector<geometry_msgs::msg::PoseStamped> processWiringRouteOutward( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point);
-      std::vector<geometry_msgs::msg::PoseStamped> solveOrientationOutwards(const geometry_msgs::msg::PoseStamped &pose, const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
+      std::vector<geometry_msgs::msg::PoseStamped> solveOrientationOutwards(const geometry_msgs::msg::PoseStamped &pose,
+                        const geometry_msgs::msg::PoseStamped &prev_point, const geometry_msgs::msg::PoseStamped &next_point,
+                        const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
+      geometry_msgs::msg::PoseStamped solveOrientationTowardsNext(const geometry_msgs::msg::PoseStamped &pose,
+                        const geometry_msgs::msg::PoseStamped &next_point, const planning_scene::PlanningSceneConstPtr &scene);
                         
     private:
     
