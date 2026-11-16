@@ -31,7 +31,7 @@ namespace GlobalPlannerSpace{
         p.offsets          = {0.0, 0.0, -M_PI / 2.0, 0.0, 0.0, M_PI};
         p.sign_corrections = {1, 1, -1, -1, -1, -1};   // URDF axes J3..J6 point the "negative" way
         return p;
-    }
+    } 
     class GlobalPlanner
     {
     public:
@@ -42,7 +42,9 @@ namespace GlobalPlannerSpace{
       std::vector<geometry_msgs::msg::PoseStamped> solveCollisionFreeOrientation(
                         const geometry_msgs::msg::PoseStamped &pose,
                         const planning_scene::PlanningSceneConstPtr &scene);
-      std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link);
+      std::vector<geometry_msgs::msg::PoseStamped> processWiringRoute( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point);
+      std::vector<geometry_msgs::msg::PoseStamped> processWiringRouteOutward( const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point);
+      std::vector<geometry_msgs::msg::PoseStamped> solveOrientationOutwards(const geometry_msgs::msg::PoseStamped &pose, const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
                         
     private:
     

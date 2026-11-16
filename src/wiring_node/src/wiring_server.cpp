@@ -124,7 +124,7 @@ void WiringServer::init()
   cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>();
   cartesian_planner->setMaxVelocityScalingFactor(0.05);
   cartesian_planner->setMaxAccelerationScalingFactor(0.05);
-  cartesian_planner->setStepSize(0.002);
+  cartesian_planner->setStepSize(0.001);
   cartesian_planner->setMinFraction(1);
   cartesian_planner->setTimeout(5.0);   
 
@@ -677,7 +677,7 @@ void WiringServer::wireInsertionService(
 
           pose_in_base_link.pose.position.z += 0.025; 
           pose_in_base_link_v.push_back(pose_in_base_link);
-          // Add extend Slit pose 
+          // // Add extend Slit pose 
           geometry_msgs::msg::PoseStamped last_pose_in_base_link;
           geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i+1];
           tf2::doTransform(pose_in_cabinet_frame_request.back(), last_pose_in_base_link, transformCabinetFrame);
@@ -694,9 +694,8 @@ void WiringServer::wireInsertionService(
           }
           slit_pose.pose.position.z -= 0.001;
           pose_in_base_link_v.push_back(slit_pose);
-          
-        }else if(i == pose_in_cabinet_frame_request.size() - 2){
-          continue;
+        }else if(i == 5){
+          continue; 
         }
         else{
           pose_in_base_link.pose.position.z += 0.025;
@@ -705,7 +704,16 @@ void WiringServer::wireInsertionService(
       }
       auto tf = transformFrameXToFrameY("base_link", "start_frame");
       double z_start = tf.transform.translation.z;   // metres
-      std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
+      // plate center is offset (200mm, 250mm) from cabinet_frame's origin, in cabinet_frame's own axes
+      geometry_msgs::msg::PoseStamped plate_center_in_cabinet_frame;
+      plate_center_in_cabinet_frame.header.frame_id = "cabinet_frame";
+      plate_center_in_cabinet_frame.pose.position.x = 0.2;
+      plate_center_in_cabinet_frame.pose.position.y = 0.25;
+      plate_center_in_cabinet_frame.pose.position.z = 0.0;
+      plate_center_in_cabinet_frame.pose.orientation.w = 1.0;
+      geometry_msgs::msg::PoseStamped plate_center;
+      tf2::doTransform(plate_center_in_cabinet_frame, plate_center, transformCabinetFrame);
+      std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v, plate_center);
       geometry_msgs::msg::PoseStamped start_pose;
       // Start Vorposition
       start_pose = processed_target_pses.front();
@@ -801,15 +809,7 @@ void WiringServer::wireInsertionService(
     pose_in_ref_frame_v.push_back(pose_in_referece_frame);
   }
 
-  // const std::string path = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_INSERT.JBI";
-  // if(writeJbi(path,"wire Insertion",pose_in_ref_frame_v,10)){
-  //     RCLCPP_INFO(this->get_logger(), "JBI Exported\n");
-  // }else{
-  //     RCLCPP_WARN(this->get_logger(), "JBI Export Failed\n");
-  // }
-
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
-
 
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
@@ -1116,7 +1116,7 @@ void WiringServer::wireRoutingService(
 
           pose_in_base_link.pose.position.z += 0.025; 
           pose_in_base_link_v.push_back(pose_in_base_link);
-          // Add extend Slit pose 
+          // // Add extend Slit pose 
           geometry_msgs::msg::PoseStamped last_pose_in_base_link;
           geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i+1];
           tf2::doTransform(pose_in_cabinet_frame_request.back(), last_pose_in_base_link, transformCabinetFrame);
@@ -1134,6 +1134,8 @@ void WiringServer::wireRoutingService(
           slit_pose.pose.position.z -= 0.001;
           pose_in_base_link_v.push_back(slit_pose);
           
+        }else if(i == 5){
+          continue; 
         }else{
           pose_in_base_link.pose.position.z += 0.025;
           pose_in_base_link_v.push_back(pose_in_base_link);
@@ -1142,7 +1144,16 @@ void WiringServer::wireRoutingService(
 
   auto tf = transformFrameXToFrameY("base_link", "start_frame");
   double z_start = tf.transform.translation.z;   // metres
-  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v);
+  // plate center is offset (200mm, 250mm) from cabinet_frame's origin, in cabinet_frame's own axes
+  geometry_msgs::msg::PoseStamped plate_center_in_cabinet_frame;
+  plate_center_in_cabinet_frame.header.frame_id = "cabinet_frame";
+  plate_center_in_cabinet_frame.pose.position.x = 0.2;
+  plate_center_in_cabinet_frame.pose.position.y = 0.25;
+  plate_center_in_cabinet_frame.pose.position.z = 0.0;
+  plate_center_in_cabinet_frame.pose.orientation.w = 1.0;
+  geometry_msgs::msg::PoseStamped plate_center;
+  tf2::doTransform(plate_center_in_cabinet_frame, plate_center, transformCabinetFrame);
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v, plate_center);
   geometry_msgs::msg::PoseStamped start_pose;
   // Start Vorposition
   start_pose = processed_target_pses.front();
