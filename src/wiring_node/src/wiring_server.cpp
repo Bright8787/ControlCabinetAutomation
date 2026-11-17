@@ -1241,7 +1241,7 @@ void WiringServer::wireRoutingService(
   processed_target_pses.push_back(start_pose); 
 
   visualizePath(processed_target_pses, "RoutingPath");
-    // transform it into base_link so MoveIt can plan to it
+  // transform it into base_link so MoveIt can plan to it
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(processed_target_pses);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
 

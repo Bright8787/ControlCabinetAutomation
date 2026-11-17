@@ -568,6 +568,18 @@ static void flattenPose(const geometry_msgs::msg::Pose &pose, std::vector<UA_Flo
     flat.push_back(static_cast<float>(yaw   * RAD_TO_DEG));
 
 }
+
+static UA_Float findDistanceBetweenPose(const geometry_msgs::msg::Pose &pose_start, const geometry_msgs::msg::Pose &pose_end) {
+
+    constexpr float M_TO_MM = 1000.0;
+
+    const double dx = pose_end.position.x - pose_start.position.x;
+    const double dy = pose_end.position.y - pose_start.position.y;
+    const double dz = pose_end.position.z - pose_start.position.z;
+
+    return static_cast<UA_Float>(std::sqrt(dx * dx + dy * dy + dz * dz) * M_TO_MM);
+}
+
 /*******************************PoseTrajectory live variable*******************************/
 UA_StatusCode OpcuaServer::readCurrentWireRoutingPoseArray(
       UA_Server *server, const UA_NodeId *sessionId, void *sessionContext,
@@ -886,7 +898,7 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   auto *self = static_cast<OpcuaServer *>(methodContext);
 
   constexpr size_t VALS = 6;            // 6 = xyz + euler; must match flattenPose
-  constexpr size_t CAPACITY = 1200;     // = PLC array length, multiple of VALS (170 poses)
+  constexpr size_t CAPACITY = 1900;     // = PLC array length, multiple of VALS (170 poses)
 
   std::vector<int> wire_pre_insert_stages_array;
   wire_pre_insert_stages_array.reserve(20);
@@ -907,6 +919,8 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   std::vector<UA_Float> flat_pre_insertion;
   std::vector<UA_Float> flat_routing;
   std::vector<UA_Float> flat_post_insertion;
+
+  std::vector<UA_Float> distance_between_pose_routing;
 
   const std::string path_pre = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_PRE_INSERT.JBI";
   const std::string path_routing = "/root/ros2_ws/ControlCabinetAutomation/temp/WIRE_ROUTING.JBI";
@@ -946,6 +960,9 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
 
     }
 
+    bool have_prev_routing_pose = false;
+    geometry_msgs::msg::Pose prev_routing_pose;
+
     for (const auto &stage : self->wireRouting_pose_solution) {
       routing_total_points += stage.poses.size();
       if(stage.poses.size() != 0){
@@ -955,6 +972,11 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
       }
       for (const auto &pose : stage.poses){
             flattenPose(pose, flat_routing);
+            if (have_prev_routing_pose) {
+              distance_between_pose_routing.push_back(findDistanceBetweenPose(prev_routing_pose, pose));
+            }
+            prev_routing_pose = pose;
+            have_prev_routing_pose = true;
       }
     }
 
@@ -1025,9 +1047,9 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
   // numeric node IDs as pre-insertion below. Until these are replaced with their
   // own distinct PLC node IDs, the three writes will overwrite each other on the
   // real PLC and only the last one (post-insertion) will stick.
-  UA_NodeId target_pre_insertion = UA_NODEID_NUMERIC(nsIf, 12);
-  UA_NodeId target_routing       = UA_NODEID_NUMERIC(nsIf, 2460);
-  UA_NodeId target_post_insertion = UA_NODEID_NUMERIC(nsIf, 1236);  
+  UA_NodeId target_pre_insertion = UA_NODEID_NUMERIC(nsIf, 3714);
+  UA_NodeId target_routing       = UA_NODEID_NUMERIC(nsIf, 7536);
+  UA_NodeId target_post_insertion = UA_NODEID_NUMERIC(nsIf, 5625);  
   
   UA_NodeId wire_pre_insert_pos_opcua_size_ = UA_NODEID_NUMERIC(nsIf, 1213);
   UA_NodeId wire_pre_insert_stages_        = UA_NODEID_NUMERIC(nsIf, 1215);
