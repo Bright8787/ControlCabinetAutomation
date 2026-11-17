@@ -49,6 +49,8 @@ namespace GlobalPlannerSpace{
                         const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
       geometry_msgs::msg::PoseStamped solveOrientationTowardsNext(const geometry_msgs::msg::PoseStamped &pose,
                         const geometry_msgs::msg::PoseStamped &next_point, const planning_scene::PlanningSceneConstPtr &scene);
+      std::vector<geometry_msgs::msg::PoseStamped> solveCommonOrientation(const std::vector<geometry_msgs::msg::PoseStamped> &poses,
+                        const planning_scene::PlanningSceneConstPtr &scene);
                         
     private:
     

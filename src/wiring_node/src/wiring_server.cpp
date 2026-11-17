@@ -21,6 +21,7 @@
 #include <moveit_visual_tools/moveit_visual_tools.h>
 #include <chrono>
 #include <thread>
+#include <functional>
 #include <tf2_eigen/tf2_eigen.hpp>   
 #include <moveit/task_constructor/container.h>
 #include <moveit/task_constructor/stages/generate_pose.h>
@@ -66,6 +67,54 @@ geometry_msgs::msg::TransformStamped WiringServer::transformFrameXToFrameY(const
     RCLCPP_WARN(this->get_logger(), "Transform failed: %s", ex.what());
   }
   return transformWorkSpaceFrame_;
+}
+
+std::vector<geometry_msgs::msg::PoseStamped> WiringServer::insertIntermediatePoints(
+    const geometry_msgs::msg::PoseStamped &a, const geometry_msgs::msg::PoseStamped &b, int n)
+{
+  std::vector<geometry_msgs::msg::PoseStamped> result;
+  if (n <= 0)
+    return result;
+
+  // recursively bisect, splitting the two halves symmetrically: for an odd
+  // count, the exact midpoint is included and the halves get equal leftover
+  // counts; for an even count, there's no single center point to include - the
+  // two halves each get count/2 and are recursed into directly. This is what
+  // makes n=2 land at 1/4 and 3/4 (not 1/4 and 1/2) - produces exactly n points,
+  // symmetric and in order from a to b.
+  std::function<void(const geometry_msgs::msg::PoseStamped &, const geometry_msgs::msg::PoseStamped &, int)> bisect =
+      [&](const geometry_msgs::msg::PoseStamped &p1, const geometry_msgs::msg::PoseStamped &p2, int remaining)
+  {
+    if (remaining <= 0)
+      return;
+
+    geometry_msgs::msg::PoseStamped mid = p1;
+    mid.pose.position.x = (p1.pose.position.x + p2.pose.position.x) / 2.0;
+    mid.pose.position.y = (p1.pose.position.y + p2.pose.position.y) / 2.0;
+    mid.pose.position.z = (p1.pose.position.z + p2.pose.position.z) / 2.0;
+
+    Eigen::Quaterniond q1, q2;
+    tf2::fromMsg(p1.pose.orientation, q1);
+    tf2::fromMsg(p2.pose.orientation, q2);
+    mid.pose.orientation = tf2::toMsg(q1.slerp(0.5, q2));
+
+    if (remaining % 2 == 1)
+    {
+      const int half = remaining / 2;
+      bisect(p1, mid, half);
+      result.push_back(mid);
+      bisect(mid, p2, half);
+    }
+    else
+    {
+      const int half = remaining / 2;
+      bisect(p1, mid, half);
+      bisect(mid, p2, half);
+    }
+  };
+
+  bisect(a, b, n);
+  return result;
 }
 
 void WiringServer::findTCPPoseFromFlange(){
@@ -1137,6 +1186,38 @@ void WiringServer::wireRoutingService(
         }
       }
 
+  // densify any consecutive pair whose distance exceeds kDensifyMinDistance,
+  // so no single Cartesian hop has to cover more than that much distance at once
+  {
+    constexpr int kIntermediatePointsPerSegment = 2;   // tune as needed
+    constexpr double kDensifyMinDistance = 0.07;       // metres (70mm)
+
+    const size_t n = pose_in_base_link_v.size();
+
+    std::vector<geometry_msgs::msg::PoseStamped> densified;
+    densified.reserve(n * (kIntermediatePointsPerSegment + 1));
+
+    for (size_t i = 0; i + 1 < n; ++i)
+    {
+      densified.push_back(pose_in_base_link_v[i]);
+
+      const double dx = pose_in_base_link_v[i + 1].pose.position.x - pose_in_base_link_v[i].pose.position.x;
+      const double dy = pose_in_base_link_v[i + 1].pose.position.y - pose_in_base_link_v[i].pose.position.y;
+      const double dz = pose_in_base_link_v[i + 1].pose.position.z - pose_in_base_link_v[i].pose.position.z;
+      const double dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+
+      if (dist > kDensifyMinDistance)
+      {
+        std::vector<geometry_msgs::msg::PoseStamped> mids =
+            insertIntermediatePoints(pose_in_base_link_v[i], pose_in_base_link_v[i + 1], kIntermediatePointsPerSegment);
+        densified.insert(densified.end(), mids.begin(), mids.end());
+      }
+    }
+    if (n > 0)
+      densified.push_back(pose_in_base_link_v.back());
+    pose_in_base_link_v = std::move(densified);
+  }
+
   auto tf = transformFrameXToFrameY("base_link", "start_frame");
   double z_start = tf.transform.translation.z;   // metres
   // plate center is offset (200mm, 250mm) from cabinet_frame's origin, in cabinet_frame's own axes
@@ -1251,14 +1332,14 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
         stage->setGoal(translate_pose);
         task.add(std::move(stage));
       }
-      {
-        auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_rotate", cartesian_planner);
-        stage->setGroup(arm_group_name);
-        stage->setIKFrame(tcp);
-        stage->setTimeout(60.0);
-        stage->setGoal(target_poses[i]);   // same position, new orientation
-        task.add(std::move(stage));
-      }
+      // {
+      //   auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_rotate", cartesian_planner);
+      //   stage->setGroup(arm_group_name);
+      //   stage->setIKFrame(tcp);
+      //   stage->setTimeout(60.0);
+      //   stage->setGoal(target_poses[i]);   // same position, new orientation
+      //   task.add(std::move(stage));
+      // }
     }
     else
     {
