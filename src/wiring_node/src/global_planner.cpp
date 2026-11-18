@@ -40,16 +40,32 @@ bool GlobalPlanner::isCollisionFree(const std::array<double, 6> &q,
 {
   moveit::core::RobotState state = scene->getCurrentState();
 //   RCLCPP_INFO(logger_, "current state colliding: %s", scene->isStateColliding(state) ? "YES" : "no");
-   
   state.setJointGroupPositions(arm_group_name, q.data());           
   state.update();                                              
-
   collision_detection::CollisionRequest req;                    
   collision_detection::CollisionResult res;                    
   scene->checkCollision(req, res, state);
   return !res.collision;
 }
 
+// IK-reachable within joint limits; if a scene is given, also collision-free
+bool GlobalPlanner::isValidYaw(const Eigen::Isometry3d &T_base_tool0,
+                               const planning_scene::PlanningSceneConstPtr &scene)
+{
+  const auto *jmg = robot_model_->getJointModelGroup(arm_group_name);
+
+  for (auto s : opw_kinematics::inverse(yaskawa_gp7, T_base_tool0))
+  {
+    if (!opw_kinematics::isValid(s))
+      continue;
+    opw_kinematics::harmonizeTowardZero(s);
+    if (!jmg->satisfiesPositionBounds(s.data()))
+      continue;
+    if (!scene || isCollisionFree(s, scene))
+      return true;
+  }
+  return false;
+}
 
 std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveOrientationOutwards(
     const geometry_msgs::msg::PoseStamped &pose,
@@ -60,7 +76,6 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveOrientationOutw
 
   Eigen::Isometry3d T_base_tcp_nominal;
   tf2::fromMsg(pose.pose, T_base_tcp_nominal);
-  const auto *jmg = robot_model_->getJointModelGroup(arm_group_name);
 
   // tool's current approach axis (local Z) and local Y axis, expressed in base_link
   const Eigen::Vector3d z_axis = T_base_tcp_nominal.linear() * Eigen::Vector3d::UnitZ();
@@ -104,56 +119,89 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveOrientationOutw
   // so no isCollisionFree check here (unlike solveCollisionFreeOrientation) -
   // `scene` is kept in the signature in case that assumption stops holding later.
   (void)scene;
-  constexpr int kMaxStepDeg = 15;
-  for (int step = 0; step <= kMaxStepDeg; ++step)
-  {
-    for (double sign : (step == 0 ? std::vector<double>{0.0} : std::vector<double>{1.0, -1.0}))
+    constexpr int kMaxStepDeg = 15;
+    for (int step = 0; step <= kMaxStepDeg; ++step)
     {
-      const double yaw = target_yaw + sign * step * M_PI / 180.0;
-      const Eigen::Isometry3d T_base_tcp_yaw = T_base_tcp_nominal * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
-      const Eigen::Isometry3d T_base_tool0 = T_base_tcp_yaw * T_tool0_tcp_.inverse();
-
-      bool valid = false;
-      for (auto s : opw_kinematics::inverse(yaskawa_gp7, T_base_tool0))
+      for (double sign : (step == 0 ? std::vector<double>{0.0} : std::vector<double>{1.0, -1.0}))
       {
-        if (!opw_kinematics::isValid(s))
-          continue;
-        opw_kinematics::harmonizeTowardZero(s);
-        valid = false;
-        bool in_limits = false;
-        for (double k : {0.0, 2.0 * M_PI, -2.0 * M_PI})
+        const double yaw = target_yaw + sign * step * M_PI / 180.0;
+        const Eigen::Isometry3d T_base_tcp_yaw = T_base_tcp_nominal * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
+        const Eigen::Isometry3d T_base_tool0 = T_base_tcp_yaw * T_tool0_tcp_.inverse();
+        
+        if (isValidYaw(T_base_tool0, scene))
         {
-          std::array<double, 6> q = s;
-          q[5] += k;
-          if (jmg->satisfiesPositionBounds(q.data())) { in_limits = true; }
+          geometry_msgs::msg::PoseStamped p;
+          p.header = pose.header;
+          p.pose = tf2::toMsg(T_base_tcp_yaw);
+          result.push_back(p);
+          // verification: dot product of the ACHIEVED local Y axis against the
+          // intended outward/perpendicular-to-edge direction - should be close to
+          // 1.0 (>= ~0.97) if this function is actually doing what it's supposed to
+          const Eigen::Vector3d achieved_y_axis = T_base_tcp_yaw.linear() * Eigen::Vector3d::UnitY();
+          
+          return result;
         }
-
-        if (in_limits) { valid = true; break; }
-      }
-
-      if (valid)
-      {
-        geometry_msgs::msg::PoseStamped p;
-        p.header = pose.header;
-        p.pose = tf2::toMsg(T_base_tcp_yaw);
-        result.push_back(p);
-
-        // verification: dot product of the ACHIEVED local Y axis against the
-        // intended outward/perpendicular-to-edge direction - should be close to
-        // 1.0 (>= ~0.97) if this function is actually doing what it's supposed to
-        const Eigen::Vector3d achieved_y_axis = T_base_tcp_yaw.linear() * Eigen::Vector3d::UnitY();
-        RCLCPP_INFO(logger_, "solveOrientationOutwards: found valid orientation %.1f deg from outward target (target yaw %.1f deg) "
-                    "| achieved_Y.dot(outward)=%.4f  outward=(%.3f,%.3f,%.3f)  achieved_Y=(%.3f,%.3f,%.3f)",
-                    sign * step, target_yaw * 180.0 / M_PI, achieved_y_axis.dot(outward),
-                    outward.x(), outward.y(), outward.z(),
-                    achieved_y_axis.x(), achieved_y_axis.y(), achieved_y_axis.z());
-        return result;
       }
     }
-  }
 
-  RCLCPP_WARN(logger_, "solveOrientationOutwards: no valid orientation found within +-%d deg of outward target", kMaxStepDeg);
-  return result;
+  RCLCPP_WARN(logger_, "solveOrientationOutwards: no valid orientation within +-%d deg of outward target, "
+              "falling back to Y towards the next point", kMaxStepDeg);
+
+  // target collides: pick the collision-free yaw whose Y axis points most towards the next point
+    Eigen::Vector3d toward_next = Eigen::Vector3d(next_point.pose.position.x, next_point.pose.position.y, next_point.pose.position.z) -
+                                  T_base_tcp_nominal.translation();
+    toward_next -= toward_next.dot(z_axis) * z_axis;          // only the sideways part
+    const bool has_direction = toward_next.norm() > 1e-6;
+
+    if (has_direction)
+      toward_next.normalize();
+    else
+      RCLCPP_WARN(logger_, "solveOrientationOutwards: next point directly above/below, no preferred direction");
+
+    double best_yaw = 0.0;
+    double best_score = -std::numeric_limits<double>::infinity();
+    bool found = false;
+
+    for (double yaw_deg = 0.0; yaw_deg < 360.0; yaw_deg += 2.0)
+    {
+      const double yaw = yaw_deg * M_PI / 180.0;
+      const Eigen::Isometry3d T_pose_yaw = T_base_tcp_nominal * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
+      const Eigen::Isometry3d T_base_tool0 = T_pose_yaw * T_tool0_tcp_.inverse();
+
+      if (!isValidYaw(T_base_tool0, scene))      // IK + limits + collision
+        continue;
+
+      // 1 = Y points exactly at the next point, -1 = exactly away from it
+      double score = 0.0;
+      if (has_direction)
+      {
+        const Eigen::Vector3d y_axis = T_pose_yaw.linear() * Eigen::Vector3d::UnitY();
+        score = y_axis.dot(toward_next);
+      }
+
+      if (score > best_score)
+      {
+        best_score = score;
+        best_yaw = yaw;
+        found = true;
+      }
+    }
+
+    if (!found)
+    {
+      RCLCPP_WARN(logger_, "solveOrientationOutwards: no collision-free orientation at this point");
+      return result;
+    }
+
+    geometry_msgs::msg::PoseStamped p;
+    p.header = pose.header;
+    p.pose = tf2::toMsg(T_base_tcp_nominal * Eigen::AngleAxisd(best_yaw, Eigen::Vector3d::UnitZ()));
+    result.push_back(p);
+
+    RCLCPP_INFO(logger_, "solveOrientationOutwards: target collides, fallback yaw %.1f deg (Y.dot(toward_next) = %.3f)",
+                best_yaw * 180.0 / M_PI, best_score);
+
+    return result;
 }
 
 std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOrientation(
@@ -164,7 +212,6 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
 
   Eigen::Isometry3d T_base_tcp_nominal;
   tf2::fromMsg(pose.pose, T_base_tcp_nominal);
-  const auto *jmg = robot_model_->getJointModelGroup(arm_group_name);
 
   for (double yaw_deg = 0.0; yaw_deg < 360.0; yaw_deg += 5.0)
   {
@@ -172,28 +219,8 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
     // Rotatiom Matrix 
     const Eigen::Isometry3d T_base_tcp_yaw = T_base_tcp_nominal * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
     const Eigen::Isometry3d T_base_tool0 = T_base_tcp_yaw * T_tool0_tcp_.inverse();
-
-    bool valid = false;
     // RCLCPP_INFO(logger_, "%zu valid TCP orientations before filtering ", opw_kinematics::inverse(yaskawa_gp7, T_base_tool0).size());
-    for (auto s : opw_kinematics::inverse(yaskawa_gp7, T_base_tool0))
-    {
-      if (!opw_kinematics::isValid(s))
-        continue;
-      opw_kinematics::harmonizeTowardZero(s);
-      valid = false;
-      bool in_limits = false;
-      for (double k : {0.0, 2.0 * M_PI, -2.0 * M_PI})
-      {
-        std::array<double, 6> q = s;
-        q[5] += k;
-        if (jmg->satisfiesPositionBounds(q.data())) { in_limits = true;}
-      }
-
-      if (in_limits && isCollisionFree(s, scene)) { valid = true; break; }
-
-    }
-    
-    if (valid)
+    if (isValidYaw(T_base_tool0, scene))
     {
       geometry_msgs::msg::PoseStamped p;
       p.header = pose.header;                 // same frame (base_link) and stamp as the input
@@ -201,20 +228,17 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCollisionFreeOr
       result.push_back(p);
     }
   }
-
   RCLCPP_INFO(logger_, "%zu valid TCP orientations", result.size());
   return result;
 }
 
 std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCommonOrientation(
     const std::vector<geometry_msgs::msg::PoseStamped> &poses,
-    const planning_scene::PlanningSceneConstPtr &scene)
+    const planning_scene::PlanningSceneConstPtr &scene, const bool reverse)
 {
   std::vector<geometry_msgs::msg::PoseStamped> result;
   if (poses.empty())
     return result;
-
-  const auto *jmg = robot_model_->getJointModelGroup(arm_group_name);
 
   std::vector<Eigen::Isometry3d> T_nominal(poses.size());
   for (size_t i = 0; i < poses.size(); ++i)
@@ -225,29 +249,27 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCommonOrientati
   {
     const Eigen::Isometry3d T_pose_yaw = T_nominal[i] * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
     const Eigen::Isometry3d T_base_tool0 = T_pose_yaw * T_tool0_tcp_.inverse();
-
-    for (auto s : opw_kinematics::inverse(yaskawa_gp7, T_base_tool0))
-    {
-      if (!opw_kinematics::isValid(s))
-        continue;
-      opw_kinematics::harmonizeTowardZero(s);
-      bool in_limits = false;
-      for (double k : {0.0, 2.0 * M_PI, -2.0 * M_PI})
-      {
-        std::array<double, 6> q = s;
-        q[5] += k;
-        if (jmg->satisfiesPositionBounds(q.data())) { in_limits = true; }
-      }
-      if (in_limits && isCollisionFree(s, scene))
-        return true;
-    }
-    return false;
+    return isValidYaw(T_base_tool0, scene);
   };
+
+  // overall direction of the window: first pose -> last pose, projected onto the plane
+  // perpendicular to the tool's approach axis
+  const Eigen::Vector3d z_axis = T_nominal.front().linear() * Eigen::Vector3d::UnitZ();
+  Eigen::Vector3d first_to_last = T_nominal.back().translation() - T_nominal.front().translation();
+  first_to_last -= first_to_last.dot(z_axis) * z_axis;
+  const bool has_direction = first_to_last.norm() > 1e-6;   // false for a purely vertical window
+  if (has_direction)
+    first_to_last.normalize();
+  if(reverse) 
+    first_to_last = -first_to_last;
+
+  constexpr double kAxisPreferenceWeight = 0.05;
 
   double best_yaw = 0.0;
   double best_score = -std::numeric_limits<double>::infinity();
-  bool found = false;
 
+  bool found = false;
+  // iterate to find the best yaw towards the next point - Y axis towards the next point is preferred
   for (double yaw_deg = 0.0; yaw_deg < 360.0; yaw_deg += 2.0)
   {
     const double yaw = yaw_deg * M_PI / 180.0;
@@ -261,10 +283,23 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCommonOrientati
       continue;
 
     // among yaws valid at every pose, prefer the one closest to a 0/90/180/270 multiple
-    const double axis_preference = std::cos(4.0 * yaw);
-    if (axis_preference > best_score)
+    // 1 = Y points exactly along first->last, -1 = exactly backwards
+    double alignment = 0.0;
+    if (has_direction)
     {
-      best_score = axis_preference;
+      const Eigen::Vector3d y_axis =
+          T_nominal.front().linear() * Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ()) * Eigen::Vector3d::UnitY();
+      alignment = y_axis.dot(first_to_last);
+    }else{
+      RCLCPP_WARN(logger_, "solveCommonOrientation: no direction towards canal found");
+    }
+
+    // const double score = alignment + kAxisPreferenceWeight * std::cos(4.0 * yaw);
+    const double score = alignment;
+
+    if (score > best_score)
+    {
+      best_score = score;
       best_yaw = yaw;
       found = true;
     }
@@ -291,71 +326,6 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCommonOrientati
   return result;
 }
 
-geometry_msgs::msg::PoseStamped GlobalPlanner::solveOrientationTowardsNext(
-    const geometry_msgs::msg::PoseStamped &pose,
-    const geometry_msgs::msg::PoseStamped &next_point,
-    const planning_scene::PlanningSceneConstPtr &scene)
-{
-  std::vector<geometry_msgs::msg::PoseStamped> valid_poses = solveCollisionFreeOrientation(pose, scene);
-
-  geometry_msgs::msg::PoseStamped chosen;   // empty header.frame_id signals "no valid orientation found"
-  if (valid_poses.empty())
-  {
-    RCLCPP_WARN(logger_, "solveOrientationTowardsNext: no valid tool-down orientation at this point");
-    return chosen;
-  }
-
-  Eigen::Isometry3d T_nominal;
-  tf2::fromMsg(pose.pose, T_nominal);
-  const Eigen::Vector3d z_axis = T_nominal.linear() * Eigen::Vector3d::UnitZ();
-
-  // direction toward the next point, projected onto the plane perpendicular to the approach axis
-  Eigen::Vector3d toward_next = Eigen::Vector3d(next_point.pose.position.x, next_point.pose.position.y, next_point.pose.position.z) -
-                                 T_nominal.translation();
-  toward_next -= toward_next.dot(z_axis) * z_axis;
-
-  if (toward_next.norm() < 1e-6)
-  {
-    RCLCPP_WARN(logger_, "solveOrientationTowardsNext: next point coincides with this point, direction undefined");
-    return valid_poses.front();   // fall back to any valid orientation
-  }
-  toward_next.normalize();
-
-  // empirical correction: observed behavior was off by a quarter turn (clockwise) -
-  // remove this if a clean rebuild+restart turns out to make it unnecessary
-  const Eigen::Vector3d toward_next_corrected = toward_next.cross(z_axis);
-
-  // nominal local X axis, used only to measure each candidate's yaw offset
-  // relative to the starting/nominal orientation (for the 90-degree preference below)
-  const Eigen::Vector3d x_axis_nominal = T_nominal.linear() * Eigen::Vector3d::UnitX();
-
-  // small bonus for candidates whose yaw (relative to the nominal pose) is close to
-  // a multiple of 90 degrees - acts mainly as a tie-breaker, not an override of alignment
-  constexpr double kAxisPreferenceWeight = 0.05;
-
-  // among the collision-free candidates, keep whichever local Y axis points
-  // closest to the (corrected) direction toward the next point (maximize the score),
-  // with a slight preference for a 0/90/180/270 degree start configuration
-  double best_score = -std::numeric_limits<double>::infinity();
-  for (const auto &candidate : valid_poses)
-  {
-    Eigen::Isometry3d T_candidate;
-    tf2::fromMsg(candidate.pose, T_candidate);
-    Eigen::Vector3d y_axis = T_candidate.linear() * Eigen::Vector3d::UnitY();
-    Eigen::Vector3d candidate_x_axis = T_candidate.linear() * Eigen::Vector3d::UnitX();
-
-    double dot = y_axis.dot(toward_next_corrected);
-
-    // candidate's yaw relative to the nominal pose; cos(4*yaw) peaks at 0/90/180/270 deg
-    double yaw_candidate = std::atan2(z_axis.dot(x_axis_nominal.cross(candidate_x_axis)), x_axis_nominal.dot(candidate_x_axis));
-    double axis_preference = std::cos(4.0 * yaw_candidate);
-
-    double score = dot + kAxisPreferenceWeight * axis_preference;
-    if (score > best_score) { best_score = score; chosen = candidate; }
-  }
-
-  return chosen;
-}
 
 std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
     const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point)
@@ -372,14 +342,13 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
   const size_t n = ps_base_link.size();
   constexpr size_t kEdgeCountFront = 4;
   constexpr size_t kEdgeCountBack = 3;
-  // first 4 / last 3 waypoints share one common yaw (solveCommonOrientation); the
-  // rest use the geometry-determined outward orientation. If the path is too short
-  // for the two edge windows to be disjoint, just treat the whole thing as one edge.
+  
+  // For short path
   const bool use_outward_middle = n > kEdgeCountFront + kEdgeCountBack;
 
   if (!use_outward_middle)
   {
-    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(ps_base_link, scene);
+    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(ps_base_link, scene, false);
     if (common.empty()) {
       RCLCPP_WARN(logger_, "no common orientation valid across all %zu waypoints", n);
     } else {
@@ -394,7 +363,7 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
   // front edge window
   {
     std::vector<geometry_msgs::msg::PoseStamped> front(ps_base_link.begin(), ps_base_link.begin() + kEdgeCountFront);
-    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(front, scene);
+    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(front, scene, false);
     if (common.empty()) {
       RCLCPP_WARN(logger_, "no common orientation valid across the first %zu waypoints", kEdgeCountFront);
     } else {
@@ -408,7 +377,7 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
   // back edge window
   {
     std::vector<geometry_msgs::msg::PoseStamped> back(ps_base_link.end() - kEdgeCountBack, ps_base_link.end());
-    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(back, scene);
+    std::vector<geometry_msgs::msg::PoseStamped> common = solveCommonOrientation(back, scene, true);
     if (common.empty()) {
       RCLCPP_WARN(logger_, "no common orientation valid across the last %zu waypoints", kEdgeCountBack);
     } else {
@@ -482,5 +451,3 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRouteOu
 
   return result;
 }
-// void GlobalPlanner::createDecisionGraph();
-// void GlobalPlanner::viterbiSolver();

@@ -47,10 +47,8 @@ namespace GlobalPlannerSpace{
       std::vector<geometry_msgs::msg::PoseStamped> solveOrientationOutwards(const geometry_msgs::msg::PoseStamped &pose,
                         const geometry_msgs::msg::PoseStamped &prev_point, const geometry_msgs::msg::PoseStamped &next_point,
                         const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
-      geometry_msgs::msg::PoseStamped solveOrientationTowardsNext(const geometry_msgs::msg::PoseStamped &pose,
-                        const geometry_msgs::msg::PoseStamped &next_point, const planning_scene::PlanningSceneConstPtr &scene);
       std::vector<geometry_msgs::msg::PoseStamped> solveCommonOrientation(const std::vector<geometry_msgs::msg::PoseStamped> &poses,
-                        const planning_scene::PlanningSceneConstPtr &scene);
+                        const planning_scene::PlanningSceneConstPtr &scene, const bool reverse);
                         
     private:
     
@@ -63,6 +61,8 @@ namespace GlobalPlannerSpace{
       planning_scene_monitor::PlanningSceneMonitorPtr psm_;
 
       bool isCollisionFree(const std::array<double, 6> &q,  const planning_scene::PlanningSceneConstPtr &scene);
+      bool isValidYaw(const Eigen::Isometry3d &T_base_tool0,
+                      const planning_scene::PlanningSceneConstPtr &scene = nullptr);
     
       // void createDecisionGraph();
       // void viterbiSolver();

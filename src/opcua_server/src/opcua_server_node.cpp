@@ -193,8 +193,8 @@ UA_StatusCode OpcuaServer::wiringMethodCallback(
     std::vector<geometry_msgs::msg::PoseStamped> path;
     bool ok = self->callMeshToPathService(stl_file, path) &&
               self->callWireInsertionService(path, true) &&
-              self->callWireRoutingService(path) ;
-              // && self->callWireInsertionService(path, false);
+              self->callWireRoutingService(path) 
+              && self->callWireInsertionService(path, false);
     {
       std::lock_guard<std::mutex> lock(async_mutex_);
       if (cancelled_ops_.erase(output))        // client gave up -> output memory is gone
