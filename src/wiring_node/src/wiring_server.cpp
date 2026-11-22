@@ -518,15 +518,6 @@ void WiringServer::visualizeSolution( const std::vector<wiring_node::msg::StageP
   const moveit::core::LinkModel *tcp_link =
       move_group_interface->getRobotModel()->getLinkModel(tcp);
 
-
-  // // Green poly-line tracing the TCP through every stage of the MTC solution.
-  // for (const auto &sub : solution.sub_trajectory)
-  // {
-  //   if (sub.trajectory.joint_trajectory.points.empty())
-  //     continue;
-  //   visual_tools_solution_->publishTrajectoryLine(sub.trajectory, tcp_link, joint_model_group_ptr, rviz_visual_tools::LIME_GREEN);
-  // }
-
   // Waypoints of each stage 
   for (const wiring_node::msg::StagePoses &stage : stage_poses){
     // Coordinate axes at every waypoint pose so the tool orientation is visible.
@@ -665,17 +656,12 @@ void WiringServer::executePath(moveit::planning_interface::MoveGroupInterface::P
   move_group_interface->execute(plan);
 }
 
-void WiringServer::wireInsertionService(
-    const std::shared_ptr<wiring_node::srv::WireInsert::Request> request,
-    std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
-{
-  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
+std::vector<geometry_msgs::msg::PoseStamped> WiringServer::adjustWayPoints(const std::vector<geometry_msgs::msg::PoseStamped> &pose_in_cabinet_frame_request){
 
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_cabinet_frame_request = request->target_pose;
   std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
   geometry_msgs::msg::PoseStamped pose_in_base_link;
 
-   for (int i = 0; i < pose_in_cabinet_frame_request.size() ; i++) // Insert Pose * 2 + 1 Slit pose (first curve) 
+  for (size_t i = 0; i < pose_in_cabinet_frame_request.size() ; i++) // Insert Pose * 2 + 1 Slit pose (first curve)
   {
       tf2::doTransform(pose_in_cabinet_frame_request[i], pose_in_base_link, transformCabinetFrame);
       // Force TCP Heads down
@@ -691,10 +677,13 @@ void WiringServer::wireInsertionService(
       else if(i == 2){ // transition pose
         pose_in_base_link.pose.position.z += 0.035;
         pose_in_base_link_v.push_back(pose_in_base_link);
-        geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i];
+        // last two pushed poses (index-independent)
+        const geometry_msgs::msg::PoseStamped &prev = pose_in_base_link_v[pose_in_base_link_v.size() - 2];
+        const geometry_msgs::msg::PoseStamped &curr = pose_in_base_link_v.back();
+        geometry_msgs::msg::PoseStamped slit_pose = curr;
         double offset = 0.01;
-        Eigen::Vector3d p1(pose_in_base_link_v[i-1].pose.position.x, pose_in_base_link_v[i-1].pose.position.y, pose_in_base_link_v[i-1].pose.position.z);
-        Eigen::Vector3d p2(pose_in_base_link_v[i].pose.position.x, pose_in_base_link_v[i].pose.position.y, pose_in_base_link_v[i].pose.position.z);
+        Eigen::Vector3d p1(prev.pose.position.x, prev.pose.position.y, prev.pose.position.z);
+        Eigen::Vector3d p2(curr.pose.position.x, curr.pose.position.y, curr.pose.position.z);
         Eigen::Vector3d direction = (p2 - p1).normalized();
         Eigen::Vector3d target_pos = p2 + direction * offset; 
         slit_pose.pose.position.x = target_pos.x();
@@ -704,36 +693,62 @@ void WiringServer::wireInsertionService(
         geometry_msgs::msg::PoseStamped slit_insert_pose = slit_pose;
         slit_insert_pose.pose.position.z -= 0.015;
         pose_in_base_link_v.push_back(slit_insert_pose); 
-
+      }else if(i == 3){
+         continue; // use Slit Pose intead of Pose 5
       }else if (i == pose_in_cabinet_frame_request.size() - 3){
-
-          pose_in_base_link.pose.position.z += 0.025; 
-          pose_in_base_link_v.push_back(pose_in_base_link);
-          // // Add extend Slit pose 
-          geometry_msgs::msg::PoseStamped last_pose_in_base_link;
-          geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i+1];
-          tf2::doTransform(pose_in_cabinet_frame_request.back(), last_pose_in_base_link, transformCabinetFrame);
-          Eigen::Vector2d p1(slit_pose.pose.position.x, slit_pose.pose.position.y);
-          Eigen::Vector2d p2(last_pose_in_base_link.pose.position.x,
-                            last_pose_in_base_link.pose.position.y);
-          double offset = 0.01;   
-          Eigen::Vector2d d = p2 - p1;
-          if (d.norm() > 1e-9)           // p1 == p2 has no direction
-          {
-            Eigen::Vector2d extend_point = p1 + offset * d.normalized();
-            slit_pose.pose.position.x = extend_point.x();
-            slit_pose.pose.position.y = extend_point.y();
-          }
-          slit_pose.pose.position.z -= 0.001;
-          pose_in_base_link_v.push_back(slit_pose);
-        }else if(i == pose_in_cabinet_frame_request.size() - 2){
-          pose_in_base_link.pose.position.z += 0.035; 
-          pose_in_base_link_v.push_back(pose_in_base_link);
-        }else{
-          pose_in_base_link.pose.position.z += 0.025;
-          pose_in_base_link_v.push_back(pose_in_base_link);
-        }
+      pose_in_base_link.pose.position.z += 0.025; 
+      pose_in_base_link_v.push_back(pose_in_base_link);
+      // // Add extend Slit pose 
+      geometry_msgs::msg::PoseStamped last_pose_in_base_link;
+      geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v.back();   // the pose just pushed
+      tf2::doTransform(pose_in_cabinet_frame_request.back(), last_pose_in_base_link, transformCabinetFrame);
+      Eigen::Vector2d p1(slit_pose.pose.position.x, slit_pose.pose.position.y);
+      Eigen::Vector2d p2(last_pose_in_base_link.pose.position.x,
+                        last_pose_in_base_link.pose.position.y);
+      double offset = 0.01;   
+      Eigen::Vector2d d = p2 - p1;
+      if (d.norm() > 1e-9)           // p1 == p2 has no direction
+      {
+        Eigen::Vector2d extend_point = p1 + offset * d.normalized();
+        slit_pose.pose.position.x = extend_point.x();
+        slit_pose.pose.position.y = extend_point.y();
       }
+      slit_pose.pose.position.z -= 0.001;
+      pose_in_base_link_v.push_back(slit_pose);
+    }else if(i == pose_in_cabinet_frame_request.size() - 2){
+      pose_in_base_link.pose.position.z += 0.035; 
+      pose_in_base_link_v.push_back(pose_in_base_link);
+    }else{
+      pose_in_base_link.pose.position.z += 0.025;
+      pose_in_base_link_v.push_back(pose_in_base_link);
+    }
+  }    
+        // densify any consecutive pair whose distance exceeds kDensifyMinDistance,
+        // so no single Cartesian hop has to cover more than that much distance at once
+  {
+    constexpr int kIntermediatePointsPerSegment = 2;   // tune as needed
+    constexpr double kDensifyMinDistance = 0.07;       // metres (70mm)
+    const size_t n = pose_in_base_link_v.size();
+    std::vector<geometry_msgs::msg::PoseStamped> densified;
+    densified.reserve(n * (kIntermediatePointsPerSegment + 1));
+    for (size_t i = 0; i + 1 < n; ++i)
+    {
+      densified.push_back(pose_in_base_link_v[i]);
+      const double dx = pose_in_base_link_v[i + 1].pose.position.x - pose_in_base_link_v[i].pose.position.x;
+      const double dy = pose_in_base_link_v[i + 1].pose.position.y - pose_in_base_link_v[i].pose.position.y;
+      const double dz = pose_in_base_link_v[i + 1].pose.position.z - pose_in_base_link_v[i].pose.position.z;
+      const double dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+      if (dist > kDensifyMinDistance)
+      {
+        std::vector<geometry_msgs::msg::PoseStamped> mids = insertIntermediatePoints(pose_in_base_link_v[i], pose_in_base_link_v[i + 1], kIntermediatePointsPerSegment);
+        densified.insert(densified.end(), mids.begin(), mids.end());
+      }
+    }
+    if (n > 0)
+      densified.push_back(pose_in_base_link_v.back());
+    pose_in_base_link_v = std::move(densified);
+  }
+
       auto tf = transformFrameXToFrameY("base_link", "start_frame");
       double z_start = tf.transform.translation.z;   // metres
       // plate center is offset (200mm, 250mm) from cabinet_frame's origin, in cabinet_frame's own axes
@@ -749,26 +764,36 @@ void WiringServer::wireInsertionService(
       geometry_msgs::msg::PoseStamped start_pose;
       // Start Vorposition
       start_pose = processed_target_pses.front();
-      start_pose.pose.position.z = z_start; 
-      processed_target_pses.insert(processed_target_pses.begin(), start_pose); 
+      start_pose.pose.position.z = z_start;
+      processed_target_pses.insert(processed_target_pses.begin(), start_pose);
       // End Vorposition
       start_pose = processed_target_pses.back();
-      start_pose.pose.position.z = z_start; 
-      processed_target_pses.push_back(start_pose); 
+      start_pose.pose.position.z = z_start;
+      processed_target_pses.push_back(start_pose);
+      return processed_target_pses;
+}
 
-  visualizePath(processed_target_pses, "WireInsertionPath");
 
-  moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses, request->is_start);
-    // Convert back to base Frame
-  geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+void WiringServer::wireInsertionService(
+    const std::shared_ptr<wiring_node::srv::WireInsert::Request> request,
+    std::shared_ptr<wiring_node::srv::WireInsert::Response> response)
+{
+  RCLCPP_INFO(this->get_logger(), "wireInsertionService: planning to target pose");
 
-  for (const auto &subPath : processed_target_pses)
-  {
-    geometry_msgs::msg::PoseStamped pose_in_referece_frame;
-    tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
-    pose_in_ref_frame_v.push_back(pose_in_referece_frame);
-  }
+    std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = adjustWayPoints(request->target_pose);
+    visualizePath(processed_target_pses, "WireInsertionPath");
+
+    moveit_task_constructor_msgs::msg::Solution solution = wireInsertionMTC(processed_target_pses, request->is_start);
+      // Convert back to base Frame
+    geometry_msgs::msg::TransformStamped transformStampedRefFrame_ = transformFrameXToFrameY("reference_frame","base_link");
+    std::vector<geometry_msgs::msg::PoseStamped> pose_in_ref_frame_v;
+
+    for (const auto &subPath : processed_target_pses)
+    {
+      geometry_msgs::msg::PoseStamped pose_in_referece_frame;
+      tf2::doTransform(subPath, pose_in_referece_frame, transformStampedRefFrame_);
+      pose_in_ref_frame_v.push_back(pose_in_referece_frame);
+    }
 
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
 
@@ -1013,159 +1038,8 @@ void WiringServer::wireRoutingService(
 {
 
   RCLCPP_INFO(this->get_logger(), "wireRoutingService: planning to target poses");
-  // std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  // for (size_t i = 0; i < request->target_pose.size()-2; i++) // Skip last insertion Points
-  // {
-  //   geometry_msgs::msg::PoseStamped pose_in_base_link;
-  //   tf2::doTransform(request->target_pose[i], pose_in_base_link, transformCabinetFrame);
-  //   // Force TCP Heads down
-  //   pose_in_base_link.pose.orientation.x = 0;
-  //   pose_in_base_link.pose.orientation.y = 1;
-  //   pose_in_base_link.pose.orientation.z = 0;
-  //   pose_in_base_link.pose.orientation.w = 0;
-  //   if(i == request->target_pose.size()-3){
-  //     pose_in_base_link.pose.position.z += 0.030; 
-  //   }else{
-  //     pose_in_base_link.pose.position.z += 0.025; 
-  //   }
-  //   pose_in_base_link_v.push_back(pose_in_base_link);
-  // }
-  //   // Add extend Slit pose 
-  // geometry_msgs::msg::PoseStamped last_pose_in_base_link;
-    
-  // geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v.back();
-  // tf2::doTransform(request->target_pose.back(), last_pose_in_base_link, transformCabinetFrame);
 
-  // Eigen::Vector2d p1(slit_pose.pose.position.x, slit_pose.pose.position.y);
-  // Eigen::Vector2d p2(last_pose_in_base_link.pose.position.x,
-  //                   last_pose_in_base_link.pose.position.y);
-
-  // const double offset = 0.01;   // 5 mm
-  // Eigen::Vector2d d = p2 - p1;
-  // if (d.norm() > 1e-9)           // p1 == p2 has no direction
-  // {
-  //   Eigen::Vector2d extend_point = p1 + offset * d.normalized();
-  //   slit_pose.pose.position.x = extend_point.x();
-  //   slit_pose.pose.position.y = extend_point.y();
-  // }
-  // slit_pose.pose.position.z -= 0.001;
-  // pose_in_base_link_v.push_back(slit_pose);
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_cabinet_frame_request = request->target_pose;
-  std::vector<geometry_msgs::msg::PoseStamped> pose_in_base_link_v;
-  geometry_msgs::msg::PoseStamped pose_in_base_link;
-
-  for (int i = 0; i < pose_in_cabinet_frame_request.size() ; i++) // Insert Pose * 2 + 1 Slit pose (first curve) 
-  {
-      tf2::doTransform(pose_in_cabinet_frame_request[i], pose_in_base_link, transformCabinetFrame);
-      // Force TCP Heads down
-      pose_in_base_link.pose.orientation.x = 0;
-      pose_in_base_link.pose.orientation.y = 1;
-      pose_in_base_link.pose.orientation.z = 0;
-      pose_in_base_link.pose.orientation.w = 0;
-      
-      if (i == pose_in_cabinet_frame_request.size()-1 || i == 0 ){ // actual insertion pose vs. the 2 transition poses
-         pose_in_base_link.pose.position.z += 0.005;
-         pose_in_base_link_v.push_back(pose_in_base_link);
-      }
-      else if(i == 2){ // transition pose
-        pose_in_base_link.pose.position.z += 0.035;
-        pose_in_base_link_v.push_back(pose_in_base_link);
-        geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i];
-        double offset = 0.01;
-        Eigen::Vector3d p1(pose_in_base_link_v[i-1].pose.position.x, pose_in_base_link_v[i-1].pose.position.y, pose_in_base_link_v[i-1].pose.position.z);
-        Eigen::Vector3d p2(pose_in_base_link_v[i].pose.position.x, pose_in_base_link_v[i].pose.position.y, pose_in_base_link_v[i].pose.position.z);
-        Eigen::Vector3d direction = (p2 - p1).normalized();
-        Eigen::Vector3d target_pos = p2 + direction * offset; 
-        slit_pose.pose.position.x = target_pos.x();
-        slit_pose.pose.position.y = target_pos.y();
-        slit_pose.pose.position.z = target_pos.z();
-        // pose_in_base_link_v.push_back(slit_pose); 
-        geometry_msgs::msg::PoseStamped slit_insert_pose = slit_pose;
-        slit_insert_pose.pose.position.z -= 0.015;
-        pose_in_base_link_v.push_back(slit_insert_pose); 
-
-      }else if (i == pose_in_cabinet_frame_request.size() - 3){
-
-          pose_in_base_link.pose.position.z += 0.025; 
-          pose_in_base_link_v.push_back(pose_in_base_link);
-          // // Add extend Slit pose 
-          geometry_msgs::msg::PoseStamped last_pose_in_base_link;
-          geometry_msgs::msg::PoseStamped slit_pose = pose_in_base_link_v[i+1];
-          tf2::doTransform(pose_in_cabinet_frame_request.back(), last_pose_in_base_link, transformCabinetFrame);
-          Eigen::Vector2d p1(slit_pose.pose.position.x, slit_pose.pose.position.y);
-          Eigen::Vector2d p2(last_pose_in_base_link.pose.position.x,
-                            last_pose_in_base_link.pose.position.y);
-          double offset = 0.01;   
-          Eigen::Vector2d d = p2 - p1;
-          if (d.norm() > 1e-9)           // p1 == p2 has no direction
-          {
-            Eigen::Vector2d extend_point = p1 + offset * d.normalized();
-            slit_pose.pose.position.x = extend_point.x();
-            slit_pose.pose.position.y = extend_point.y();
-          }
-          slit_pose.pose.position.z -= 0.001;
-          pose_in_base_link_v.push_back(slit_pose);
-        }else if(i == pose_in_cabinet_frame_request.size() - 2){
-          pose_in_base_link.pose.position.z += 0.035; 
-          pose_in_base_link_v.push_back(pose_in_base_link);
-        }else{
-          pose_in_base_link.pose.position.z += 0.025;
-          pose_in_base_link_v.push_back(pose_in_base_link);
-        }
-      }
-
-  // densify any consecutive pair whose distance exceeds kDensifyMinDistance,
-  // so no single Cartesian hop has to cover more than that much distance at once
-  {
-    constexpr int kIntermediatePointsPerSegment = 2;   // tune as needed
-    constexpr double kDensifyMinDistance = 0.07;       // metres (70mm)
-
-    const size_t n = pose_in_base_link_v.size();
-
-    std::vector<geometry_msgs::msg::PoseStamped> densified;
-    densified.reserve(n * (kIntermediatePointsPerSegment + 1));
-
-    for (size_t i = 0; i + 1 < n; ++i)
-    {
-      densified.push_back(pose_in_base_link_v[i]);
-
-      const double dx = pose_in_base_link_v[i + 1].pose.position.x - pose_in_base_link_v[i].pose.position.x;
-      const double dy = pose_in_base_link_v[i + 1].pose.position.y - pose_in_base_link_v[i].pose.position.y;
-      const double dz = pose_in_base_link_v[i + 1].pose.position.z - pose_in_base_link_v[i].pose.position.z;
-      const double dist = std::sqrt(dx * dx + dy * dy + dz * dz);
-
-      if (dist > kDensifyMinDistance)
-      {
-        std::vector<geometry_msgs::msg::PoseStamped> mids = insertIntermediatePoints(pose_in_base_link_v[i], pose_in_base_link_v[i + 1], kIntermediatePointsPerSegment);
-        densified.insert(densified.end(), mids.begin(), mids.end());
-      }
-    }
-    if (n > 0)
-      densified.push_back(pose_in_base_link_v.back());
-    pose_in_base_link_v = std::move(densified);
-  }
-
-  auto tf = transformFrameXToFrameY("base_link", "start_frame");
-  double z_start = tf.transform.translation.z;   // metres
-  // plate center is offset (200mm, 250mm) from cabinet_frame's origin, in cabinet_frame's own axes
-  geometry_msgs::msg::PoseStamped plate_center_in_cabinet_frame;
-  plate_center_in_cabinet_frame.header.frame_id = "cabinet_frame";
-  plate_center_in_cabinet_frame.pose.position.x = 0.2;
-  plate_center_in_cabinet_frame.pose.position.y = 0.25;
-  plate_center_in_cabinet_frame.pose.position.z = 0.0;
-  plate_center_in_cabinet_frame.pose.orientation.w = 1.0;
-  geometry_msgs::msg::PoseStamped plate_center;
-  tf2::doTransform(plate_center_in_cabinet_frame, plate_center, transformCabinetFrame);
-  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = global_planner_->processWiringRoute(pose_in_base_link_v, plate_center);
-  geometry_msgs::msg::PoseStamped start_pose;
-  // Start Vorposition
-  start_pose = processed_target_pses.front();
-  start_pose.pose.position.z = z_start; 
-  processed_target_pses.insert(processed_target_pses.begin(), start_pose); 
-  // End Vorposition
-  start_pose = processed_target_pses.back();
-  start_pose.pose.position.z = z_start; 
-  processed_target_pses.push_back(start_pose); 
+  std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = adjustWayPoints(request->target_pose);
 
   visualizePath(processed_target_pses, "RoutingPath");
   // transform it into base_link so MoveIt can plan to it
@@ -1218,57 +1092,15 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   current_state_ptr = stage_state_current.get();
   task.add(std::move(stage_state_current));
 
-  // {
-  //   auto stage = std::make_unique<mtc::stages::MoveTo>("rotate in place", cartesian_planner);
-  //   stage->setGroup(arm_group_name);
-  //   stage->setIKFrame(tcp);
-
-  //   geometry_msgs::msg::PoseStamped rotate_pose = move_group_interface->getCurrentPose(tcp);  // same position as right now
-  //   rotate_pose.pose.orientation.x = target_poses[6].pose.orientation.x;
-  //   rotate_pose.pose.orientation.y = target_poses[6].pose.orientation.y;
-  //   rotate_pose.pose.orientation.z = target_poses[6].pose.orientation.z;
-  //   rotate_pose.pose.orientation.w = target_poses[6].pose.orientation.w;
-
-  //   stage->setGoal(rotate_pose);
-  //   stage->setTimeout(60.0);
-  //   task.add(std::move(stage));
-  // }
-
   // Stage 3: Move along sub paths
   constexpr double kMaxOrientationJumpRad = 20.0 * M_PI / 180.0;   // above this, split translate from rotate
-  for (size_t i = 6; i < target_poses.size() - 3; i++) // Skip Both insertion Points Start and End
+  for (size_t i = 5; i < target_poses.size() - 3; i++) // Skip Both insertion Points Start and End
   {
     Eigen::Quaterniond q_prev, q_next;
     tf2::fromMsg(target_poses[i - 1].pose.orientation, q_prev);
     tf2::fromMsg(target_poses[i].pose.orientation, q_next);
     const double orientation_gap = q_prev.angularDistance(q_next);
 
-    // if (orientation_gap > kMaxOrientationJumpRad)
-    // {
-    //   // large reorientation (e.g. a corner): translate first while keeping the
-    //   // OLD orientation, then rotate in place at the new position - never combine
-    //   // a big rotation with translation in a single Cartesian hop
-    //   {
-    //     auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_translate", cartesian_planner);
-    //     stage->setGroup(arm_group_name);
-    //     stage->setIKFrame(tcp);
-    //     stage->setTimeout(60.0);
-
-    //     geometry_msgs::msg::PoseStamped translate_pose = target_poses[i];
-    //     translate_pose.pose.orientation = target_poses[i - 1].pose.orientation;   // keep old heading
-    //     stage->setGoal(translate_pose);
-    //     task.add(std::move(stage));
-    //   }
-    //   // {
-    //   //   auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i) + "_rotate", cartesian_planner);
-    //   //   stage->setGroup(arm_group_name);
-    //   //   stage->setIKFrame(tcp);
-    //   //   stage->setTimeout(60.0);
-    //   //   stage->setGoal(target_poses[i]);   // same position, new orientation
-    //   //   task.add(std::move(stage));
-    //   // }
-    // }
-    // else
     {
       auto stage = std::make_unique<mtc::stages::MoveTo>("wiring" + std::to_string(i), cartesian_planner);
       stage->setGroup(arm_group_name);
@@ -1277,6 +1109,7 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
       stage->setGoal(target_poses[i]);
       task.add(std::move(stage));
     }
+    
   }
   try
   {

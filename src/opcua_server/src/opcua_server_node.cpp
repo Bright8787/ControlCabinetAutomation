@@ -168,7 +168,7 @@ void OpcuaServer::updateWireRoutingStageIDsArray()
   wireRoutingStageIDsArray.clear();
   for (const auto &sub_traj : wireRouting_solution.sub_trajectory)
   {
-    RCLCPP_INFO(this->get_logger(), "stage %u: %zu points",
+    RCLCPP_INFO(this->get_logger(), "Wire Routing stage %u: %zu points",
                 sub_traj.info.stage_id, sub_traj.trajectory.joint_trajectory.points.size());
     wireRoutingStageIDsArray.push_back(sub_traj.info.stage_id);
   }

@@ -74,6 +74,9 @@ private:
   geometry_msgs::msg::TransformStamped transformFrameXToFrameY(const std::string &object_frame_ref, const std::string &object_frame);
   std::vector<geometry_msgs::msg::PoseStamped> insertIntermediatePoints(
       const geometry_msgs::msg::PoseStamped &a, const geometry_msgs::msg::PoseStamped &b, int n);
+
+  std::vector<geometry_msgs::msg::PoseStamped> adjustWayPoints(const std::vector<geometry_msgs::msg::PoseStamped> &pose_in_cabinet_frame_request);
+
   void findTCPPoseFromFlange();
   rclcpp::Service<wiring_node::srv::WireInsert>::SharedPtr wire_insertion_service_;
   rclcpp::Service<wiring_node::srv::PlanPath>::SharedPtr wire_routing_service_;

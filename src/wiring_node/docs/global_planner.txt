@@ -1,0 +1,169 @@
+GlobalPlanner (global_planner.cpp)
+==================================
+
+
+Zweck
+-----
+
+Der GlobalPlanner bestimmt für jeden Wegpunkt einer Verdrahtungsroute die
+Orientierung des Werkzeugs, bevor die Route an MoveIt Task Constructor zur
+kartesischen Bahnplanung übergeben wird. Die Position jedes Wegpunkts ist durch
+die Route vorgegeben. Die Orientierung ist auf "Werkzeug zeigt nach unten"
+festgelegt, mit Ausnahme eines Freiheitsgrads: der Drehung um die eigene
+Z-Achse des Werkzeugs (Gierwinkel, Yaw). Der GlobalPlanner wählt diesen Winkel
+so, dass jeder Wegpunkt:
+
+  - vom Roboter (Yaskawa GP7) erreichbar ist,
+  - innerhalb der Gelenkgrenzen liegt,
+  - frei von Kollisionen mit der Planungsszene ist,
+  - zum Verlauf der Route passt (geometrische Vorgaben, siehe unten).
+
+Die Erreichbarkeit wird mit der OPW-Kinematik geprüft. Das ist eine analytische
+inverse Kinematik für 6-achsige Industrieroboter. Sie liefert alle
+Armkonfigurationen (bis zu acht) einer Pose auf einmal, ohne iteratives Lösen
+und ohne Startwert. Dadurch ist sie schnell genug, um viele Gierwinkel pro
+Wegpunkt zu testen.
+
+
+Initialisierung (Konstruktor)
+-----------------------------
+
+Der Konstruktor erhält den ROS-Knoten, das MoveIt-Robotermodell, den Namen des
+TCP-Links und den Namen der Armgruppe. Er führt folgende Schritte aus:
+
+  1. TCP-Versatz berechnen. Die feste Transformation vom Roboterflansch (tool0)
+     zum TCP wird gespeichert. OPW arbeitet mit dem Flansch, daher wird jede
+     TCP-Pose vor der inversen Kinematik umgerechnet:
+     T_base_tool0 = T_base_tcp * T_tool0_tcp^-1
+
+  2. GP7-Kinematik laden. makeGP7() liefert die OPW-Parameter: Gliedlängen und
+     Versätze, Gelenk-Offsets sowie Vorzeichenkorrekturen passend zur URDF.
+
+  3. Planning Scene Monitor starten. Er hält eine aktuelle Kopie der
+     MoveIt-Planungsszene, einschließlich Schaltschrank und weiterer
+     Kollisionsobjekte.
+
+  4. Kontakt zwischen "adapter" und "base_link" erlauben. Diese beiden Körper
+     berühren sich konstruktionsbedingt immer. Ohne diesen Eintrag würde jeder
+     Roboterzustand als kollidierend gelten.
+
+
+Gültigkeitsprüfung
+------------------
+
+Zwei Hilfsfunktionen entscheiden, ob eine Orientierung verwendet werden kann:
+
+  isValidYaw(T_base_tool0, scene)
+    Berechnet alle OPW-Lösungen für die Flanschpose. Jede Lösung wird auf den
+    Bereich [-pi, pi] normiert. Die Pose gilt als gültig, wenn mindestens eine
+    Lösung innerhalb der Gelenkgrenzen liegt. Wird eine Planungsszene
+    übergeben, muss diese Lösung zusätzlich kollisionsfrei sein. Ohne Szene
+    werden nur Erreichbarkeit und Gelenkgrenzen geprüft.
+
+  isCollisionFree(q, scene)
+    Überträgt eine Gelenkkonfiguration auf den Roboterzustand der Szene und
+    führt eine MoveIt-Kollisionsprüfung durch.
+
+
+Strategien zur Orientierungswahl
+--------------------------------
+
+solveCollisionFreeOrientation
+
+  Tastet für einen einzelnen Wegpunkt den vollen Kreis in 5°-Schritten ab und
+  gibt alle Gierwinkel zurück, die erreichbar und kollisionsfrei sind. Diese
+  Funktion ist der Grundbaustein für Suchen über alle Kandidaten.
+
+solveCommonOrientation
+
+  Sucht einen einzigen Gierwinkel, der für alle Posen einer Gruppe von
+  Wegpunkten gültig ist. So dreht sich das Werkzeug innerhalb dieser Gruppe
+  nicht. Der Kreis wird in 2°-Schritten abgetastet. Es bleiben nur Winkel
+  übrig, die an jeder Pose gültig sind. Unter diesen wird der Winkel bevorzugt,
+  bei dem die Y-Achse des Werkzeugs möglichst genau in Richtung von der ersten
+  zur letzten Pose zeigt. Berücksichtigt wird nur der horizontale Anteil dieser
+  Richtung, also die Projektion auf die Ebene senkrecht zur Werkzeugachse. Mit
+  reverse = true wird die bevorzugte Richtung umgekehrt: von der letzten zurück
+  zur ersten Pose.
+
+solveOrientationOutwards
+
+  Richtet das Werkzeug relativ zur Kante der Montageplatte aus, entlang der der
+  Draht verläuft:
+
+    1. Die lokale Verlaufsrichtung der Route ist der Vektor vom vorherigen zum
+       nächsten Wegpunkt, projiziert auf die Ebene senkrecht zur Werkzeugachse.
+
+    2. Senkrecht dazu gibt es zwei Richtungen. Gewählt wird diejenige, die vom
+       Mittelpunkt der Platte weg zeigt.
+
+    3. Es wird der Gierwinkel berechnet, der die Y-Achse des Werkzeugs auf
+       diese nach außen gerichtete Richtung dreht.
+
+    4. Ist dieser Winkel nicht gültig, werden Winkel bis zu +-15° um ihn herum
+       in 1°-Schritten geprüft.
+
+    5. Ist auch davon keiner gültig, wird der volle Kreis in 2°-Schritten
+       abgetastet. Gewählt wird der gültige Winkel, bei dem die Y-Achse am
+       direktesten zum nächsten Wegpunkt zeigt.
+
+  Alle drei Stufen prüfen Erreichbarkeit, Gelenkgrenzen und Kollisionen.
+
+
+Verarbeitung der Route
+----------------------
+
+processWiringRoute
+
+  Dies ist die zentrale Funktion. Sie erhält die Wegpunkte im Koordinatensystem
+  base_link sowie den Mittelpunkt der Platte und teilt die Route in drei
+  Abschnitte:
+
+    Abschnitt   Wegpunkte     Verfahren
+    ---------   -----------   -----------------------------------------------
+    Anfang      erste 4       solveCommonOrientation, bevorzugte Richtung von
+                              der ersten zur letzten Pose
+    Ende        letzte 3      solveCommonOrientation mit reverse = true
+    Mitte       alle übrigen  solveOrientationOutwards, Punkt für Punkt
+
+  Der gemeinsame Gierwinkel am Anfang und am Ende verhindert, dass sich das
+  Werkzeug beim Einführen und beim Herausziehen des Drahtes dreht. Besteht die
+  Route aus höchstens sieben Wegpunkten, würden sich die Abschnitte
+  überschneiden. In diesem Fall wird die gesamte Route als eine Gruppe mit
+  einem gemeinsamen Gierwinkel behandelt.
+
+  Alle Prüfungen verwenden eine einzige Kopie der Planungsszene, die zu Beginn
+  erstellt wird. Dadurch wird jeder Wegpunkt gegen denselben Stand der Szene
+  geprüft.
+
+processWiringRouteOutward
+
+  Eine Alternative, die solveOrientationOutwards auf jeden Wegpunkt anwendet,
+  ohne Anfangs- und Endabschnitt. Am ersten und letzten Wegpunkt wird der
+  fehlende Nachbarpunkt durch den Punkt selbst ersetzt.
+
+
+Einschränkungen
+---------------
+
+  - Fehler werden nicht an den Aufrufer gemeldet. Wird für einen Abschnitt
+    oder einen Wegpunkt keine gültige Orientierung gefunden, wird eine Warnung
+    ausgegeben, und der Wegpunkt behält seine ursprüngliche, ungeprüfte
+    Orientierung. Am Ergebnis ist nicht erkennbar, dass etwas fehlgeschlagen
+    ist.
+
+  - Jede Entscheidung ist lokal. Abschnitte und Punkte werden unabhängig
+    voneinander gelöst. Der Gierwinkel kann sich zwischen benachbarten
+    Wegpunkten stark ändern, besonders an den Abschnittsgrenzen und an Ecken.
+    Auch die Armkonfiguration (OPW-Lösungszweig) wird zwischen den Wegpunkten
+    nicht einheitlich gehalten. Eine globale Optimierung über die gesamte
+    Route, zum Beispiel mit dem Viterbi-Algorithmus, ist vorgesehen
+    (createDecisionGraph, viterbiSolver).
+
+  - Gelenkkonfigurationen werden nicht zurückgegeben. Die Funktionen liefern
+    nur Posen. Die inverse Kinematik von MoveIt berechnet die
+    Gelenkkonfiguration bei der Planung erneut und kann dabei eine andere
+    Armkonfiguration wählen als die hier geprüfte.
+
+  - Geprüft werden nur die Wegpunkte selbst. Kollisionen entlang der Bewegung
+    zwischen den Wegpunkten prüft später der kartesische Planer.
