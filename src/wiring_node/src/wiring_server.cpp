@@ -796,10 +796,20 @@ void WiringServer::wireInsertionService(
     }
 
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
-
+  std::vector<geometry_msgs::msg::PoseStamped> planned_path_wireInsertion;
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
+  if(request->is_start){
+    for (size_t i = 0; i < 4; ++i){
+      planned_path_wireInsertion.push_back(processed_target_pses[i]);
+    }
+  }else{
+    for (size_t i = processed_target_pses.size() - 3; i < processed_target_pses.size(); ++i){
+      planned_path_wireInsertion.push_back(processed_target_pses[i]);
+    }
+  }
 
+  response->planned_path_solution = planned_path_wireInsertion;
 
   if (solution.sub_trajectory.empty())
   {
@@ -1040,15 +1050,19 @@ void WiringServer::wireRoutingService(
   RCLCPP_INFO(this->get_logger(), "wireRoutingService: planning to target poses");
 
   std::vector<geometry_msgs::msg::PoseStamped> processed_target_pses = adjustWayPoints(request->target_pose);
-
   visualizePath(processed_target_pses, "RoutingPath");
   // transform it into base_link so MoveIt can plan to it
   moveit_task_constructor_msgs::msg::Solution solution = wireRoutingServiceMTC(processed_target_pses);
   const std::vector<wiring_node::msg::StagePoses> stagesPose = convertJointTrajToPoseTraj(solution, "reference_frame");
-
+  std::vector<geometry_msgs::msg::PoseStamped> planned_path_wireRouting; 
   response->solution = solution;
   response->stage_pose_solution = stagesPose;
 
+  for (size_t i = 5; i < processed_target_pses.size() - 3; i++) // Skip Both insertion Points Start and End
+  {
+      planned_path_wireRouting.push_back(processed_target_pses[i]);
+  }
+  response->planned_path_solution = planned_path_wireRouting;
   if (solution.sub_trajectory.empty())
   {
     response->success = false;

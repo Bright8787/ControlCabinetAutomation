@@ -3,5 +3,6 @@ bool is_start
 ---
 moveit_task_constructor_msgs/Solution solution
 wiring_node/StagePoses[] stage_pose_solution
+geometry_msgs/PoseStamped[] planned_path_solution
 bool success
 string message

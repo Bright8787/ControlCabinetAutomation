@@ -69,25 +69,27 @@ bool OpcuaServer::callWireInsertionService(const std::vector<geometry_msgs::msg:
     }
     RCLCPP_INFO(this->get_logger(), "wire_insertion service not available, waiting...");
   }
-
   auto future = wireInsert_client->async_send_request(request);
   // Safe to block here: this callback runs on the OPC UA server's own thread
   // (main thread, via UA_Server_runUntilInterrupt), while the ROS executor
   // spins this node on a separate thread and will fulfill this future.
   auto response = future.get();
-
   {
     std::scoped_lock lock(cache_mutex_wirePreInsertion_pose_solution,
                           cache_mutex_wirePostInsertion_pose_solution,
                           cache_mutex_wirePreInsertion_solution,
-                          cache_mutex_wirePostInsertion_solution
+                          cache_mutex_wirePostInsertion_solution,
+                          cache_mutex_wirePreInsertion_planned_path_solution,
+                          cache_mutex_wirePostInsertion_planned_path_solution
                           );
     if(is_start){
       wirePreInsertion_solution = response->solution;
       wirePreInsertion_pose_solution = response->stage_pose_solution;
+      wirePreInsertion_planned_path_solution = response->planned_path_solution;
     }else{
       wirePostInsertion_solution = response->solution;
       wirePostInsertion_pose_solution = response->stage_pose_solution;
+      wirePostInsertion_planned_path_solution = response->planned_path_solution; 
     }
   }
 
@@ -124,11 +126,12 @@ bool OpcuaServer::callWireRoutingService(const std::vector<geometry_msgs::msg::P
   {
 
     std::scoped_lock lock(cache_mutex_wireRouting_pose_solution,
-                          cache_mutex_wireRouting_solution);
+                          cache_mutex_wireRouting_solution,
+                          cache_mutex_wireRouting_planned_path_solution);
 
     wireRouting_solution = response->solution;
     wireRouting_pose_solution = response->stage_pose_solution;
-
+    wireRouting_planned_path_solution = response->planned_path_solution;
   }
 
   if (!response->success)
@@ -189,7 +192,8 @@ UA_StatusCode OpcuaServer::wiringMethodCallback(
   std::string stl_file(reinterpret_cast<const char *>(ua_str->data), ua_str->length);
 
   // Long work in a worker thread; the server loop keeps running
-  std::thread([self, server, output, stl_file]() {
+    std::thread([self, server, output, stl_file]() {
+      
     std::vector<geometry_msgs::msg::PoseStamped> path;
     bool ok = self->callMeshToPathService(stl_file, path) &&
               self->callWireInsertionService(path, true) &&
@@ -963,22 +967,29 @@ UA_StatusCode OpcuaServer::transferTrajectoryMethodCallback(
     bool have_prev_routing_pose = false;
     geometry_msgs::msg::Pose prev_routing_pose;
 
-    for (const auto &stage : self->wireRouting_pose_solution) {
-      routing_total_points += stage.poses.size();
-      if(stage.poses.size() != 0){
-        wire_routing_total_stage += 1;
-        wire_routing_stages_array.push_back(stage.poses.size());
-        printf("Routing: added %zu points, total_stage %d\n", stage.poses.size(), wire_routing_total_stage );
-      }
-      for (const auto &pose : stage.poses){
-            flattenPose(pose, flat_routing);
-            if (have_prev_routing_pose) {
-              distance_between_pose_routing.push_back(findDistanceBetweenPose(prev_routing_pose, pose));
-            }
-            prev_routing_pose = pose;
-            have_prev_routing_pose = true;
-      }
+    routing_total_points = self->wireRouting_planned_path_solution.size();
+    for (const auto &posestamped : self->wireRouting_planned_path_solution) {
+            flattenPose(posestamped.pose, flat_routing);
     }
+
+    printf("Routing: added %zu points\n", routing_total_points);
+          
+    // for (const auto &stage : self->wireRouting_pose_solution) {
+    //   routing_total_points += stage.poses.size();
+    //   if(stage.poses.size() != 0){
+    //     wire_routing_total_stage += 1;
+    //     wire_routing_stages_array.push_back(stage.poses.size());
+    //     printf("Routing: added %zu points, total_stage %d\n", stage.poses.size(), wire_routing_total_stage );
+    //   }
+    //   for (const auto &pose : stage.poses){
+    //         flattenPose(pose, flat_routing);
+    //         if (have_prev_routing_pose) {
+    //           distance_between_pose_routing.push_back(findDistanceBetweenPose(prev_routing_pose, pose));
+    //         }
+    //         prev_routing_pose = pose;
+    //         have_prev_routing_pose = true;
+    //   }
+    // }
 
     if(writeJbiFlatten(path_routing,"wireRouting",flat_routing,4)){
         printf("JBI Exported\n");

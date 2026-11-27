@@ -238,7 +238,7 @@ def corner_waypoints(path, dia, return_kind=False):
     eps = 1 diameter: real direction changes deviate far more than that,
     axis-point noise stays below it. Two clean-up rules handle split bends
     (a rounded bend or a mesh hole producing two points for one bend):
-      - a waypoint where the route turns by less than 30 degrees is dropped,
+      - a waypoint where the route turns by less than 45 degrees is dropped,
       - two interior waypoints closer than 2 diameters are merged,
     but only if the path still stays within eps of the remaining polyline.
     That guard keeps the points on genuinely curved wires, where every

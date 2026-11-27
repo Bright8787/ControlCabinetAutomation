@@ -44,11 +44,18 @@ private:
   std::mutex cache_mutex_wirePostInsertion_pose_solution;
   std::mutex cache_mutex_wireRouting_pose_solution;
 
+  std::mutex cache_mutex_wirePreInsertion_planned_path_solution;
+  std::mutex cache_mutex_wirePostInsertion_planned_path_solution;
+  std::mutex cache_mutex_wireRouting_planned_path_solution;
+
   // opcua_server_node.hpp
   static inline std::mutex async_mutex_;
   static void onAsyncCancelled(UA_Server *server, const void *out);
   static inline std::set<const void *> cancelled_ops_;
 
+  std::vector<geometry_msgs::msg::PoseStamped> wirePreInsertion_planned_path_solution;
+  std::vector<geometry_msgs::msg::PoseStamped> wirePostInsertion_planned_path_solution;
+  std::vector<geometry_msgs::msg::PoseStamped> wireRouting_planned_path_solution;
 
   std::vector<wiring_node::msg::StagePoses>  wirePreInsertion_pose_solution;
   std::vector<wiring_node::msg::StagePoses>  wirePostInsertion_pose_solution;
