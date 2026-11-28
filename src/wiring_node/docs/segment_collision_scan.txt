@@ -1,0 +1,110 @@
+Segment Collision Check with Angular Scan
+=========================================
+
+
+Idea
+----
+
+Before two consecutive waypoints are handed to the Cartesian planner, check
+whether the straight connection between them is free. The connection is
+modelled as a cylinder ("thick ray") from the first point to the second point.
+If the cylinder touches an object in the planning scene, the second point is
+rotated around the first point in small steps (for example -10 to +10 degrees,
+horizontally) until a direction is found where the cylinder is free.
+
+The robot is not part of this check. Only the cylinder and the world objects
+of the planning scene (cabinet, wire ducts, terminals, ...) are tested against
+each other.
+
+
+Collision check: cylinder between two points
+--------------------------------------------
+
+Input:  p1, p2 (in base_link), cylinder radius, planning scene
+
+  1. Transform p1 and p2 into the planning frame ("world"), because the world
+     objects are stored in that frame.
+
+  2. Build the cylinder:
+       - length   = |p2 - p1| minus a small margin at both ends
+       - centre   = midpoint of p1 and p2
+       - rotation = rotates the cylinder's local Z axis onto (p2 - p1)
+
+  3. Create an FCL collision object for the cylinder (fcl::Cylinderd).
+
+  4. For every object in scene->getWorld() and every shape of that object:
+       - get its FCL geometry with collision_detection::createCollisionGeometry
+         (cached by MoveIt, so repeated calls are cheap)
+       - place it at its global pose (global_shape_poses_)
+       - call fcl::collide(cylinder, shape)
+     Any contact means the segment collides.
+
+The end margin shortens the cylinder so that points lying directly on a
+surface are not reported as collisions.
+
+
+Angular scan: find a free second point
+--------------------------------------
+
+Input:  p1, p2, radius, scene, maximum angle (10 deg), step (1 deg)
+
+  1. Rotation axis: the normal of the mounting plate (base_link Z).
+
+  2. Test the angles in this order:
+       0, +1, -1, +2, -2, ... , +10, -10 degrees
+     Each candidate is  p2' = p1 + R(angle) * (p2 - p1),  so the hop length
+     stays the same.
+
+  3. The first candidate whose cylinder is collision-free is used as the new
+     second point. Because the angles grow from 0, the smallest possible
+     deviation from the original route is chosen.
+
+  4. If no angle is free, the segment is reported (warning) and the original
+     point is kept.
+
+
+Use in the route
+----------------
+
+The scan is applied to consecutive waypoint pairs (i, i+1), using the single
+scene copy that processWiringRoute already creates. When point i+1 is moved,
+the following segment (i+1, i+2) changes as well, so the moved point is used
+as the start point of the next check.
+
+
+Parameters
+----------
+
+  radius       Half the width of the volume that moves along the segment,
+               for example the gripper fingers or the wire.
+  end_margin   Shortening at both ends (default 2 mm).
+  max angle    Largest allowed deviation (default 10 deg).
+  step         Angular resolution of the scan (default 1 deg).
+
+
+Limitations
+-----------
+
+  - The cylinder represents only the volume swept along the segment (tool /
+    wire). Collisions of the robot arm are still checked later by the
+    Cartesian planner.
+
+  - If p1 or p2 lies on or inside an object (terminal, duct floor), every
+    direction collides. Points must lie above surfaces, or end_margin /
+    radius must be chosen accordingly.
+
+  - Rotating keeps the hop length but changes the direction of the next
+    segment. Shifting the point sideways is an alternative if the next point
+    should stay on the original line.
+
+  - The scan is horizontal only (around the plate normal). Obstacles that can
+    only be avoided by moving up or down are not handled.
+
+
+Build requirements
+------------------
+
+  - Headers: geometric_shapes/shapes.h,
+             moveit/collision_detection_fcl/collision_common.h,
+             fcl/narrowphase/collision.h
+  - Link: moveit_core::moveit_collision_detection_fcl (target wiring_server)

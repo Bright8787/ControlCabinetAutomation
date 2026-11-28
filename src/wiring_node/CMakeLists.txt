@@ -20,7 +20,7 @@ find_package(tf2_geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(opw_kinematics REQUIRED)
 find_package(tf2_eigen REQUIRED)
-
+find_package(visualization_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/StagePoses.msg"
   "srv/PlanPath.srv"
@@ -60,8 +60,7 @@ ament_target_dependencies(wiring_server
   tf2_ros
 )
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
-target_link_libraries(wiring_server "${cpp_typesupport_target}" opw_kinematics::opw_kinematics job_exporter)
-
+target_link_libraries(wiring_server "${cpp_typesupport_target}" opw_kinematics::opw_kinematics job_exporter moveit_core::moveit_collision_detection_fcl)
 install(TARGETS wiring_server
   DESTINATION lib/${PROJECT_NAME})
 

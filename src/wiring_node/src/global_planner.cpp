@@ -15,7 +15,8 @@ GlobalPlanner::GlobalPlanner(const rclcpp::Node::SharedPtr &node, moveit::core::
   state.setToDefaultValues();
   state.update();
   T_tool0_tcp_ = state.getGlobalLinkTransform("tool0").inverse() * state.getGlobalLinkTransform(tcp_link_);
-
+  sweep_pub_ = node->create_publisher<visualization_msgs::msg::MarkerArray>(
+      "free_point_sweep", rclcpp::QoS(1).transient_local());
 
   psm_ = std::make_shared<planning_scene_monitor::PlanningSceneMonitor>(node, "robot_description");
   psm_->startSceneMonitor("/monitored_planning_scene");      // updates published by move_group
@@ -176,9 +177,10 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveOrientationOutw
       if (has_direction)
       {
         const Eigen::Vector3d y_axis = T_pose_yaw.linear() * Eigen::Vector3d::UnitY();
-        score = y_axis.dot(toward_next);
+        score = 1.0 - std::abs(y_axis.dot(toward_next));
+        // tie-break: among equally perpendicular yaws prefer the one closest to the outward target
+        score += 1e-3 * std::cos(yaw - target_yaw);
       }
-
       if (score > best_score)
       {
         best_score = score;
@@ -326,6 +328,185 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::solveCommonOrientati
   return result;
 }
 
+void GlobalPlanner::visualizeSweep(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                                   const Eigen::Vector3d &n, const Eigen::Vector3d &side,
+                                   const std::vector<Eigen::Vector3d> &collided,
+                                   bool found, const Eigen::Vector3d &p2_out,
+                                   double radius, double max_offset)
+{
+  using visualization_msgs::msg::Marker;
+  visualization_msgs::msg::MarkerArray arr;
+  const int base_id = 100 * sweep_vis_count_++;
+
+  auto make = [&](int id, int type, float r, float g, float b, float a) {
+    Marker m;
+    m.header.frame_id = "base_link";
+    m.header.stamp = rclcpp::Time(0);
+    m.ns = "free_point_sweep";
+    m.id = base_id + id;
+    m.type = type;
+    m.action = Marker::ADD;
+    m.pose.orientation.w = 1.0;
+    m.color.r = r; m.color.g = g; m.color.b = b; m.color.a = a;
+    return m;
+  };
+  auto pt = [](const Eigen::Vector3d &v) {
+    geometry_msgs::msg::Point p; p.x = v.x(); p.y = v.y(); p.z = v.z(); return p;
+  };
+  // cylinder marker from a to b (Marker::CYLINDER is centred, axis = local Z)
+  auto cylinder = [&](int id, const Eigen::Vector3d &a, const Eigen::Vector3d &b,
+                      float r, float g, float bl) {
+    Marker m = make(id, Marker::CYLINDER, r, g, bl, 0.35f);
+    const Eigen::Vector3d d = b - a;
+    const Eigen::Quaterniond q = Eigen::Quaterniond::FromTwoVectors(Eigen::Vector3d::UnitZ(), d.normalized());
+    m.pose.position = pt(0.5 * (a + b));
+    m.pose.orientation = tf2::toMsg(q);
+    m.scale.x = m.scale.y = 2.0 * radius;
+    m.scale.z = d.norm();
+    return m;
+  };
+
+  // plane: thin box at p2, thin side along n, wide along side, tall along Z
+  {
+    Marker m = make(0, Marker::CUBE, 0.2f, 0.4f, 1.0f, 0.25f);
+    Eigen::Matrix3d R;
+    R.col(0) = n; R.col(1) = side; R.col(2) = Eigen::Vector3d::UnitZ();
+    m.pose.position = pt(p2);
+    m.pose.orientation = tf2::toMsg(Eigen::Quaterniond(R));
+    m.scale.x = 0.0005;
+    m.scale.y = 2.0 * max_offset + 0.004;
+    m.scale.z = 0.02;
+    arr.markers.push_back(m);
+  }
+  // sweep line
+  {
+    Marker m = make(1, Marker::LINE_STRIP, 1.0f, 0.9f, 0.0f, 1.0f);
+    m.scale.x = 0.0005;                                   // line width
+    m.points = {pt(p2 - max_offset * side), pt(p2 + max_offset * side)};
+    arr.markers.push_back(m);
+  }
+  // collided candidates
+  if (!collided.empty())
+  {
+    Marker m = make(2, Marker::SPHERE_LIST, 1.0f, 0.1f, 0.1f, 1.0f);
+    m.scale.x = m.scale.y = m.scale.z = 0.001;
+    for (const auto &c : collided) m.points.push_back(pt(c));
+    arr.markers.push_back(m);
+  }
+  // p1 (white), p2 (blue)
+  {
+    Marker m = make(3, Marker::SPHERE_LIST, 1.0f, 1.0f, 1.0f, 1.0f);
+    m.scale.x = m.scale.y = m.scale.z = 0.003;
+    m.points = {pt(p1)};
+    arr.markers.push_back(m);
+    Marker m2 = make(4, Marker::SPHERE_LIST, 0.2f, 0.4f, 1.0f, 1.0f);
+    m2.scale = m.scale;
+    m2.points = {pt(p2)};
+    arr.markers.push_back(m2);
+  }
+  // original segment (red) and, if found, the free one (green)
+  arr.markers.push_back(cylinder(5, p1, p2, 1.0f, 0.1f, 0.1f));
+  if (found)
+  {
+    arr.markers.push_back(cylinder(6, p1, p2_out, 0.1f, 1.0f, 0.1f));
+    Marker m = make(7, Marker::SPHERE_LIST, 0.1f, 1.0f, 0.1f, 1.0f);
+    m.scale.x = m.scale.y = m.scale.z = 0.002;
+    m.points = {pt(p2_out)};
+    arr.markers.push_back(m);
+  }
+
+  sweep_pub_->publish(arr);
+}
+
+// Returns false if every angle in [-max_deg, +max_deg] collides.
+// Candidates lie on the plane through p2 with normal (p2 - p1):
+// p2 is shifted sideways only, never along the route.
+bool GlobalPlanner::findFreeSecondPoint(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                                        double radius,
+                                        Eigen::Vector3d &p2_out,
+                                        double max_offset, double step)   // metres, e.g. 0.010 / 0.0005
+{
+  planning_scene::PlanningScenePtr scene;
+  {
+    planning_scene_monitor::LockedPlanningSceneRO locked(psm_);
+    scene = planning_scene::PlanningScene::clone(locked);
+  }
+  // plane through p2, vertical, normal faces p1 horizontally (no z component)
+  Eigen::Vector3d n = p1 - p2;
+  n.z() = 0.0;
+  if (n.norm() < 1e-6)                       // p1 directly above/below p2: no horizontal direction
+  {
+    if (segmentCollides(p1, p2, radius, scene)) return false;
+    p2_out = p2;
+    return true;
+  }
+  n.normalize();
+
+  const Eigen::Vector3d side = Eigen::Vector3d::UnitZ().cross(n);
+
+  std::vector<Eigen::Vector3d> collided;                       // for RViz
+  for (double s = 0.0; s <= max_offset + 1e-9; s += step)
+  {
+    for (double sign : {+1.0, -1.0})
+    {
+      if (s == 0.0 && sign < 0) continue;
+      const Eigen::Vector3d cand = p2 + sign * s * side;
+      if (!segmentCollides(p1, cand, radius, scene))
+      {
+        p2_out = cand;
+        visualizeSweep(p1, p2, n, side, collided, true, p2_out, radius, max_offset);
+        return true;
+      }
+      collided.push_back(cand);
+    }
+  }
+  visualizeSweep(p1, p2, n, side, collided, false, p2, radius, max_offset);
+  return false;
+}
+
+bool GlobalPlanner::segmentCollides(const Eigen::Vector3d &p1_base, const Eigen::Vector3d &p2_base,
+                                    double radius,
+                                    const planning_scene::PlanningSceneConstPtr &scene,
+                                    double end_margin)
+{
+
+  // world objects live in the planning frame ("world"), so move the points there
+  const Eigen::Isometry3d &T_world_base = scene->getFrameTransform("base_link");
+  const Eigen::Vector3d p1 = T_world_base * p1_base;
+  const Eigen::Vector3d p2 = T_world_base * p2_base;
+
+  Eigen::Vector3d d = p2 - p1;
+  const double len = d.norm() - 2.0 * end_margin;
+  if (len <= 1e-6) return false;
+  d.normalize();
+
+  // fcl::Cylinder is centred at its origin, axis = local Z
+  Eigen::Isometry3d T_cyl = Eigen::Isometry3d::Identity();
+  T_cyl.translation() = 0.5 * (p1 + p2);
+  T_cyl.linear() = Eigen::Quaterniond::FromTwoVectors(Eigen::Vector3d::UnitZ(), d).toRotationMatrix();
+
+  auto cyl_geom = std::make_shared<fcl::Cylinderd>(radius, len);
+  fcl::CollisionObjectd cyl(cyl_geom, collision_detection::transform2fcl(T_cyl));
+
+  fcl::CollisionRequestd req;          // defaults: stop at first contact
+  for (const auto &[id, obj] : *scene->getWorld())
+  {
+    for (size_t k = 0; k < obj->shapes_.size(); ++k)
+    {
+      auto g = collision_detection::createCollisionGeometry(obj->shapes_[k], obj.get());
+      if (!g) continue;                 // unsupported shape type
+      fcl::CollisionObjectd other(g->collision_geometry_,
+                                  collision_detection::transform2fcl(obj->global_shape_poses_[k]));
+      fcl::CollisionResultd res;
+      if (fcl::collide(&cyl, &other, req, res) > 0)
+      {
+        RCLCPP_DEBUG(logger_, "segment hits '%s'", id.c_str());
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
 std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
     const std::vector<geometry_msgs::msg::PoseStamped> &ps_base_link, const geometry_msgs::msg::PoseStamped &center_point)
@@ -340,7 +521,7 @@ std::vector<geometry_msgs::msg::PoseStamped> GlobalPlanner::processWiringRoute(
   }
 
   const size_t n = ps_base_link.size();
-  constexpr size_t kEdgeCountFront = 4;
+  constexpr size_t kEdgeCountFront = 3;
   constexpr size_t kEdgeCountBack = 3;
   
   // For short path

@@ -1,0 +1,193 @@
+Waypoint Extraction: bend_waypoints vs. corner_waypoints
+=========================================================
+(stl_path_planner/stl_to_path_helper.py)
+
+
+Common input
+------------
+
+Both functions take the same input:
+
+  path   Ordered points along the wire axis, from one wire end to the other.
+         Produced by axis_points() (inward ray casting on the tube surface)
+         and order_points() (voxel downsampling + longest path in a minimum
+         spanning tree). Units are those of the STL file (mm).
+  dia    Wire diameter, measured by axis_points() (median ray length).
+
+Both return a short list of waypoints that describe the route for the robot.
+computePathFromSTL() currently uses bend_waypoints().
+
+
+Background: what a bend looks like
+----------------------------------
+
+A real wire does not change direction at a sharp point. It follows a curve
+with a radius of roughly 10 to 40 mm (3 to 12 wire diameters). In addition,
+the straight runs are not perfectly straight; they sag by a few millimetres.
+At both wire ends the wire rises a few millimetres into the terminal.
+
+A good waypoint list therefore needs:
+  - exactly one point per bend, independent of the bend radius,
+  - no points in the middle of straight runs,
+  - a fixed layout at the wire ends, because wiring_server uses fixed
+    indices there.
+
+
+corner_waypoints (previous method)
+----------------------------------
+
+  1. Ramer-Douglas-Peucker (RDP) with tolerance eps = 1 wire diameter.
+     RDP keeps a point wherever the path deviates more than eps from the
+     straight chord between the points already kept.
+
+  2. _refine_corners: for every kept point, straight lines are fitted to
+     the two adjacent legs and intersected. The gap between intersection and
+     wire gives an estimated bend radius r.
+       r <= 3 * dia  -> 'corner': the leg intersection is used
+       r >  3 * dia  -> 'curve':  the wire point nearest to it is used
+
+  3. Clean-up loop:
+       - points where the route turns less than 45 degrees are dropped,
+       - two points closer than 2 diameters are merged,
+     but only if the path still stays within eps of the remaining polyline.
+
+Problems with rounded bends:
+
+  - A bend with a radius of several diameters deviates from its chord by
+    more than eps, so RDP keeps two (sometimes three) points per bend.
+
+  - The clean-up cannot remove them: the two points are about one bend
+    radius apart (more than 2 diameters), and dropping one would break the
+    eps guard for the same reason RDP kept it.
+
+  - Point positions are unstable: RDP picks the point farthest from the
+    chord, which depends on the lengths of the neighbouring legs. The switch
+    between 'corner' and 'curve' at r = 3 * dia then gives one point at the
+    corner and one on the arc, or vice versa.
+
+  - Sagging straight runs (about 4 mm > eps) produce extra points in the
+    middle of a leg.
+
+  - The number of points per route varies, so the indices used later in
+    wiring_server do not always refer to the same physical point.
+
+
+bend_waypoints (current method)
+-------------------------------
+
+The idea is to detect bends by how fast the wire direction changes
+(curvature), instead of by how far it deviates from a straight line.
+
+  1. Smooth and resample.
+     The axis path is fitted with a smoothing B-spline (resample()) and
+     sampled every dia/2. This also gives the unit tangent at every sample.
+
+  2. Mark bending samples.
+     For every sample, the angle between the tangent 2 diameters before and
+     2 diameters after it is computed. A bend of radius R turns by
+     (window length / R) over that window. A sample is marked as "bending"
+     if it turns faster than a bend of radius max_bend_radius
+     (default 20 * dia, about 68 mm).
+     Straight and slightly sagging runs turn far slower and stay unmarked.
+
+  3. Group into bends.
+     Every contiguous run of marked samples is one bend, however long the
+     run is. This is what guarantees one point per bend.
+
+  4. One point per bend.
+     A straight line is fitted to each leg next to the bend (leg_fit_len,
+     default 6 * dia). If the two legs turn by less than min_turn_deg
+     (default 20 degrees), the run is ignored as noise. Otherwise:
+       mode = "corner": the intersection of the two leg lines is used.
+                        The legs of the route stay exactly on the wire; on
+                        rounded bends the point lies outside the wire.
+       mode = "apex":   the wire point nearest to that intersection is used.
+                        The point lies on the wire, but the straight
+                        connections between points cut inside the legs.
+     Runs that touch a wire end (legs too short to fit) are skipped; the
+     wire ends are handled in step 5.
+
+  5. Wire ends.
+     The exact first and last axis points are used as start and end (the
+     spline slightly shortens the ends). Between each end and its nearest
+     bend, exactly one extra point is added: the point of the raw path that
+     is farthest from the straight chord, which is the tip of the rise into
+     the terminal. If that section is straight (deviation <= dia/2), no
+     point is added.
+
+Result layout (fixed):
+
+  index 0            start  (terminal)
+  index 1            tip    (rise into the terminal)
+  index 2 ... n-3    one point per bend
+  index n-2          tip
+  index n-1          end    (terminal)
+
+Parameters:
+
+  max_bend_radius  default 20 * dia   Curves tighter than this count as
+                                      bends. Increase if a wide bend gets no
+                                      point.
+  min_turn_deg     default 20         Bends turning less in total are
+                                      ignored. Lower if small direction
+                                      changes are missed; raise if a sagging
+                                      leg gets a point.
+  leg_fit_len      default 6 * dia    Length of each leg used for the line
+                                      fit.
+  mode             default "corner"   "corner" or "apex", see step 4.
+
+
+Results on Route1 to Route6
+---------------------------
+
+  Route   corner_waypoints   bend_waypoints   max. deviation (corner mode)
+  1       13 points          8 points          5.6 mm
+  2        9 points          6 points          5.5 mm
+  3       15 points          8 points          5.6 mm
+  4       14 points          8 points          5.6 mm
+  5       15 points         10 points          4.6 mm
+  6       15 points         10 points          4.4 mm
+
+  (Max. deviation = largest distance between the wire axis and the
+  polyline through the waypoints.) In "apex" mode the deviation is up to
+  8.6 mm.
+
+
+Summary of the differences
+--------------------------
+
+                       corner_waypoints            bend_waypoints
+  Bend detection       deviation from a chord      tangent turning rate
+                       (RDP, eps = 1 dia)          (curvature, window +-2 dia)
+  Points per bend      1 to 3, depends on radius   exactly 1
+                       and leg lengths
+  Sagging straights    can produce extra points    ignored
+  Point position       switches between leg        fixed by mode
+                       intersection and wire       ("corner" or "apex")
+                       point at r = 3 * dia
+  Wire ends            whatever RDP keeps          start, one tip, ..., one
+                                                   tip, end
+  Layout               varies per route            fixed
+  Bend radius output   yes (third return value)    no
+
+
+Known limitations of bend_waypoints
+-----------------------------------
+
+  - Where the wire comes down the slope from the terminal and reaches the
+    duct floor shortly before a horizontal corner, the gentle slope change
+    and the corner fall into one bend. The robot then moves in a straight
+    line from the tip down to the corner (most of the 5.6 mm deviation).
+    Detecting turns in the plate plane and slope changes separately would
+    give that point its own waypoint.
+
+  - The end tip is the point farthest from the chord, not necessarily the
+    highest point. On Route2 and Route3 it lies partway up the rise. Using
+    the point with maximum z gives the very top instead.
+
+  - Two bends closer together than the detection window merge into one
+    (for example a very short U-turn).
+
+  - wiring_server (adjustWayPoints, wireInsertionMTC, wireRoutingServiceMTC)
+    uses fixed indices that were tuned to the output of corner_waypoints.
+    They must match the layout above.

@@ -16,7 +16,10 @@
 #include <rclcpp/logger.hpp>
 #include <rclcpp/logging.hpp>
 #include <rclcpp/node.hpp>
-
+#include <geometric_shapes/shapes.h>
+#include <moveit/collision_detection_fcl/collision_common.h>   
+#include <fcl/narrowphase/collision.h>
+#include <visualization_msgs/msg/marker_array.hpp>
 namespace GlobalPlannerSpace{
     inline opw_kinematics::Parameters<double> makeGP7()
     {
@@ -35,6 +38,7 @@ namespace GlobalPlannerSpace{
     class GlobalPlanner
     {
     public:
+
       GlobalPlanner(const rclcpp::Node::SharedPtr &node,
                     moveit::core::RobotModelConstPtr robot_model,
                     const std::string &tcp_link, const std::string &arm_group);
@@ -49,9 +53,24 @@ namespace GlobalPlannerSpace{
                         const planning_scene::PlanningSceneConstPtr &scene, const geometry_msgs::msg::PoseStamped &center_point);
       std::vector<geometry_msgs::msg::PoseStamped> solveCommonOrientation(const std::vector<geometry_msgs::msg::PoseStamped> &poses,
                         const planning_scene::PlanningSceneConstPtr &scene, const bool reverse);
-                        
+
+      bool segmentCollides(const Eigen::Vector3d &p1_base, const Eigen::Vector3d &p2_base, double radius,  
+                           const planning_scene::PlanningSceneConstPtr &scene, double end_margin = 0.002);
+
+      bool findFreeSecondPoint(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                               double radius,
+                               Eigen::Vector3d &p2_out,
+                               double max_offset = 0.01,   // metres, ±20 mm sideways
+                               double step = 0.0005);       // metres, 0.5 mm steps
     private:
-    
+
+      rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr sweep_pub_;
+      int sweep_vis_count_ = 0;     // one marker set per call, so several segments stay visible
+      void visualizeSweep(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                          const Eigen::Vector3d &n, const Eigen::Vector3d &side,
+                          const std::vector<Eigen::Vector3d> &collided,
+                          bool found, const Eigen::Vector3d &p2_out,
+                          double radius, double max_offset);         
       std::string arm_group_name;
       rclcpp::Logger logger_ = rclcpp::get_logger("global_planner");
       moveit::core::RobotModelConstPtr robot_model_;
