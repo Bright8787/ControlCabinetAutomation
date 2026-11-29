@@ -703,6 +703,9 @@ std::vector<geometry_msgs::msg::PoseStamped> WiringServer::adjustWayPoints(const
          p2_solution.pose.position.z += 0.025;
          pose_in_base_link_v.push_back(p2_solution);
 
+      }else if(i == 2){
+        // Skip the worng transition pose
+        continue; 
       }else if (i == pose_in_cabinet_frame_request.size() - 3){
 
         geometry_msgs::msg::PoseStamped next;
