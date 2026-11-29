@@ -703,26 +703,6 @@ std::vector<geometry_msgs::msg::PoseStamped> WiringServer::adjustWayPoints(const
          p2_solution.pose.position.z += 0.025;
          pose_in_base_link_v.push_back(p2_solution);
 
-      }
-      else if(i == 2){ 
-        // transition pose
-        const geometry_msgs::msg::PoseStamped &prev = pose_in_base_link_v[pose_in_base_link_v.size() - 2];
-        const geometry_msgs::msg::PoseStamped &curr = pose_in_base_link_v.back();
-        geometry_msgs::msg::PoseStamped slit_pose = curr;
-        // double offset = 0.005;
-        // Eigen::Vector3d p1(prev.pose.position.x, prev.pose.position.y, prev.pose.position.z);
-        // Eigen::Vector3d p2(curr.pose.position.x, curr.pose.position.y, curr.pose.position.z);
-        // Eigen::Vector3d direction = (p2 - p1).normalized();
-        // Eigen::Vector3d target_pos = p2 + direction * offset; 
-        // slit_pose.pose.position.x = target_pos.x();
-        // slit_pose.pose.position.y = target_pos.y();
-        // slit_pose.pose.position.z = target_pos.z();
-        // pose_in_base_link_v.push_back(slit_pose); 
-        geometry_msgs::msg::PoseStamped slit_insert_pose = slit_pose;
-        // slit_insert_pose.pose.position.z -= 0.015;
-        // pose_in_base_link_v.push_back(slit_insert_pose); 
-      // }else if(i == 3){
-        //  continue; // use Slit Pose intead of Pose 5
       }else if (i == pose_in_cabinet_frame_request.size() - 3){
 
         geometry_msgs::msg::PoseStamped next;
@@ -1220,7 +1200,6 @@ moveit_task_constructor_msgs::msg::Solution WiringServer::wireRoutingServiceMTC(
   task.add(std::move(stage_state_current));
 
   // Stage 3: Move along sub paths
-  constexpr double kMaxOrientationJumpRad = 20.0 * M_PI / 180.0;   // above this, split translate from rotate
   for (size_t i = 4; i < target_poses.size() - 3; i++) // Skip Both insertion Points Start and End
   {
     Eigen::Quaterniond q_prev, q_next;
