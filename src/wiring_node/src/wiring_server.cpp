@@ -687,7 +687,7 @@ std::vector<geometry_msgs::msg::PoseStamped> WiringServer::adjustWayPoints(const
         Eigen::Vector3d p2_free;
         geometry_msgs::msg::PoseStamped p2_solution = pose_in_base_link; // default dummy
         
-        if (global_planner_->findFreeSecondPoint(p1, p2, 0.0015, p2_free))
+        if (global_planner_->findFreeSecondPointAvg(p1, p2, 0.0015, p2_free))
         {
           p2_solution.pose.position.x = p2_free.x();
           p2_solution.pose.position.y = p2_free.y();
@@ -720,7 +720,7 @@ std::vector<geometry_msgs::msg::PoseStamped> WiringServer::adjustWayPoints(const
         Eigen::Vector3d p2_correction_free;
         geometry_msgs::msg::PoseStamped p2_correction_solution = pose_in_base_link; // default dummy
         
-        if (global_planner_->findFreeSecondPoint(p1_correction, p2_correction, 0.0015, p2_correction_free))
+        if (global_planner_->findFreeSecondPointAvg(p1_correction, p2_correction, 0.0015, p2_correction_free))
         {
           p2_correction_solution.pose.position.x = p2_correction_free.x();
           p2_correction_solution.pose.position.y = p2_correction_free.y();

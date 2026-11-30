@@ -62,6 +62,11 @@ namespace GlobalPlannerSpace{
                                Eigen::Vector3d &p2_out,
                                double max_offset = 0.01,   // metres, ±20 mm sideways
                                double step = 0.0005);       // metres, 0.5 mm steps
+      bool findFreeSecondPointAvg(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                               double radius,
+                               Eigen::Vector3d &p2_out,
+                               double max_offset = 0.01,   // metres, ±20 mm sideways
+                               double step = 0.0005);       // metres, 0.5 mm steps
     private:
 
       rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr sweep_pub_;
@@ -70,7 +75,14 @@ namespace GlobalPlannerSpace{
                           const Eigen::Vector3d &n, const Eigen::Vector3d &side,
                           const std::vector<Eigen::Vector3d> &collided,
                           bool found, const Eigen::Vector3d &p2_out,
-                          double radius, double max_offset);         
+                          double radius, double max_offset);
+      void visualizeSweepAvg(const Eigen::Vector3d &p1, const Eigen::Vector3d &p2,
+                          const Eigen::Vector3d &n, const Eigen::Vector3d &side,
+                          const std::vector<Eigen::Vector3d> &collided,
+                          bool found,
+                          const Eigen::Vector3d &cand_first, const Eigen::Vector3d &cand_sec,
+                          const Eigen::Vector3d &p2_out,
+                          double radius, double max_offset);
       std::string arm_group_name;
       rclcpp::Logger logger_ = rclcpp::get_logger("global_planner");
       moveit::core::RobotModelConstPtr robot_model_;
